@@ -9,7 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptComboBox" id="cmbResize" value="5.0"/>
+            <Control type="ScriptComboBox" id="cmbResize" value="5"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
@@ -26,8 +26,8 @@
                            FontSize="0.0" parentComponent="MainUI"/>
                 <Component type="ScriptPanel" id="pnlTopHandler" x="0" y="0" width="800"
                            height="40" itemColour="0" itemColour2="0" borderSize="0" bgColour="0"
-                           textColour="0" parentComponent="MainUI" holdIsRightClick="0"
-                           popupOnRightClick="0" borderRadius="10"/>
+                           textColour="0" holdIsRightClick="0" popupOnRightClick="0" borderRadius="10"
+                           parentComponent="MainUI"/>
               </Component>
               <Component type="ScriptLabel" id="lblTopHandlerInstrumentLabel" x="5" y="0"
                          text="SYNCHRON PIANOS" fontName="Boxed Round" fontStyle="Book"
@@ -36,10 +36,14 @@
               <Component type="ScriptLabel" id="lblTopHandlerVersionLabel" x="5" y="0"
                          width="30" height="35" editable="0" fontName="Inria Sans" fontStyle="Light"
                          alignment="bottomLeft" fontSize="8" text="1.230" textColour="1275068416"/>
-              <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="7" itemColour="-2133930290"
-                         itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;200%&#10;Reset"
+              <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="9" itemColour="-2133930290"
+                         itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;200%&#10;Reset"
                          useCustomPopup="1" fontName="Rajdhani" fontSize="17" fontStyle="Regular"
                          defaultValue="5"/>
+              <Component type="ScriptPanel" id="pnlVelocityMeterShadow" x="180" y="0"
+                         width="137" height="35" borderSize="0" borderRadius="5"/>
+              <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="127"
+                         height="25" borderSize="0" borderRadius="5"/>
             </ContentProperties>
           </UIData>
         </Processor>

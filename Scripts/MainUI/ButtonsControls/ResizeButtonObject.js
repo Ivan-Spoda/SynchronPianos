@@ -78,7 +78,7 @@ cmbResize.set("itemColour", Colours.withAlpha(0xcecece, 0.50));
 cmbResize.set("itemColour2", cmbResize.get("itemColour"));
 cmbResize.set("width", 70);
 cmbResize.set("height", 35);
-cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n200%\nReset");
+cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n175%\n180%\n200%\nReset");
 cmbResize.set("useCustomPopup", true);
 cmbResize.set("fontName", "Rajdhani");
 cmbResize.set("fontSize", 17);
@@ -93,7 +93,6 @@ const var cmbResizeLaf = Content.createLocalLookAndFeel();
 cmbResizeLaf.registerFunction("getIdealPopupMenuItemSize", function(obj)
 {		 
 	// "return[w, h];" for set W/H sise of popup.
-	 
 	return [25, 15];
 });
 
@@ -142,10 +141,10 @@ cmbResizeLaf.registerFunction("drawComboBox", function(g, obj)
 cmbResizeLaf.registerFunction("drawPopupMenuBackground", function(g, obj)
 {
 	
-	// Draw a bg.
+	// Draw bg.
 	g.fillAll(Colours.black);
 	g.setColour(0xCECECECE);
-	g.fillRoundedRectangle([0, 0, obj.width, obj.height], 0);
+	g.fillRoundedRectangle([0, 0, obj.width, obj.height], 5);
 	
 	
 });
@@ -156,17 +155,29 @@ cmbResizeLaf.registerFunction("drawPopupMenuItem", function(g, obj)
 	    
     if(obj.isTicked)
     {
-        g.setColour(0xCECECECE);
+		
+		// Draw ticked style.
+        g.setColour(Colours.withAlpha(0xffffff, 0.80));
         g.fillEllipse([obj.area[0] + obj.area[3] / 3, obj.area[1] + obj.area[3] / 3, obj.area[3] / 3, obj.area[3] / 3]);
+        
+        // Set text style.
+        g.setColour(Colours.withAlpha(0xffffff, 1));
+       	g.setFont("Rajdhani", 15);
+       	g.drawAlignedText(obj.text, obj.area, "centred");
     }
     
     if(obj.isHighlighted)
     {
         g.setColour(Colours.withAlpha(0xcecece, 0.20));
         g.fillRect(obj.area);
+        
+        // Draw highlighted text
+        g.setColour(Colours.withAlpha(0xffffff, 0.80));
+      	g.setFont("Rajdhani", 15);
+      	g.drawAlignedText(obj.text, obj.area, "centred");
     }
     
-    g.setColour(Colours.withAlpha(0xffffff, 0.8));
+    g.setColour(Colours.withAlpha(0xffffff, 0.5));
 	g.setFont("Rajdhani", 15);
 	g.drawAlignedText(obj.text, obj.area, "centred");
 });
@@ -180,52 +191,40 @@ inline function oncmbResizeControl(component, value)
 	// Set UI scaling.
 	switch (value)
 	{
-	    case 1:
-	        Settings.setZoomLevel(0.75);
-	        break;
-	    case 2:
-	        Settings.setZoomLevel(0.80);
-	        break;
-		case 3:
-		    Settings.setZoomLevel(1.00);
-		    break;
-		case 4:
-		    Settings.setZoomLevel(1.25);
-		    break;
-   	    case 5:
-	        Settings.setZoomLevel(1.50);
-	        break;
-        case 6:
-            Settings.setZoomLevel(2.00);
-            break;
-        case 7:
-            cmbResize.setValue(5);
-            Settings.setZoomLevel(1.50);
-            break;
+	case 1:
+		Settings.setZoomLevel(0.75);
+		break;
+	case 2:
+		Settings.setZoomLevel(0.80);
+		break;
+	case 3:
+		Settings.setZoomLevel(1.00);
+		break;
+	case 4:
+		Settings.setZoomLevel(1.25);
+		break;
+	case 5:
+		Settings.setZoomLevel(1.50);
+		break;
+	case 6:
+		Settings.setZoomLevel(1.75);
+		break;
+	case 7:
+		Settings.setZoomLevel(1.80);
+		break;
+	case 8:
+		Settings.setZoomLevel(2.00);
+		break;
+	case 9:
+		cmbResize.setValue(5);
+		Settings.setZoomLevel(1.50);
+		break;
 	}
 };
 Content.getComponent("cmbResize").setControlCallback(oncmbResizeControl);
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+// Old shit-code... Old non actually idea!
 
 
 /*
