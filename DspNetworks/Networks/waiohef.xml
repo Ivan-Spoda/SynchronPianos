@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<Network ID="waiohef" AllowPolyphonic="1" Version="0.0.0">
+  <Node FactoryPath="container.chain" ID="waiohef" Bypassed="0" Name="waiohef">
+    <Nodes/>
+    <Parameters/>
+  </Node>
+</Network>
