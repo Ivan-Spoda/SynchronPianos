@@ -9,7 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptComboBox" id="cmbResize" value="5"/>
+            <Control type="ScriptComboBox" id="cmbResize" value="5.0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
@@ -41,8 +41,8 @@
                          useCustomPopup="1" fontName="Rajdhani" fontSize="17" fontStyle="Regular"
                          defaultValue="5"/>
               <Component type="ScriptPanel" id="pnlVelocityMeterShadow" x="180" y="0"
-                         width="137" height="35" borderSize="0" borderRadius="5"/>
-              <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="127"
+                         width="138" height="35" borderSize="0" borderRadius="5"/>
+              <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="128"
                          height="25" borderSize="0" borderRadius="5"/>
             </ContentProperties>
           </UIData>

@@ -1,15 +1,21 @@
+// Init.
+var pnlVelocityMeterWidth = 128;
+
+// Declare shadow panel.
 const var pnlVelocityMeterShadow = Content.addPanel("pnlVelocityMeterShadow", 185 - 5, 5 - 5);
-pnlVelocityMeterShadow.set("width", 127 + 10);
+pnlVelocityMeterShadow.set("width", pnlVelocityMeterWidth + 10);
 pnlVelocityMeterShadow.set("height", 35);
 pnlVelocityMeterShadow.set("borderSize", 0);
 pnlVelocityMeterShadow.set("borderRadius", 5);
 
+// Declare velocity meter panel.
 const var pnlVelocityMeter = Content.addPanel("pnlVelocityMeter", 185, 5);
-pnlVelocityMeter.set("width", 127);
+pnlVelocityMeter.set("width", pnlVelocityMeterWidth);
 pnlVelocityMeter.set("height", 25);
 pnlVelocityMeter.set("borderSize", 0);
 pnlVelocityMeter.set("borderRadius", 5);
 
+// Declare uses variables.
 reg pnlVelocityMeterCornersSize = 5;
 reg velocityValue;
 reg yCenter = 12;
@@ -85,6 +91,10 @@ tmrFadeVelocityIndicator.setTimerCallback(function()
 	{
 		indicatorAlpha = indicatorAlpha - 0.0050;
 		widthness = widthness - 0.25;
+		if (pnlVelocityMeterCornersSize < 5)
+		{
+			pnlVelocityMeterCornersSize = pnlVelocityMeterCornersSize + 0.050;
+		}
 	}
 });	
 
