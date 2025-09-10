@@ -9,7 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptComboBox" id="cmbResize" value="5.0"/>
+            <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
@@ -36,14 +36,16 @@
               <Component type="ScriptLabel" id="lblTopHandlerVersionLabel" x="5" y="0"
                          width="30" height="35" editable="0" fontName="Inria Sans" fontStyle="Light"
                          alignment="bottomLeft" fontSize="8" text="1.230" textColour="1275068416"/>
-              <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="9" itemColour="-2133930290"
-                         itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;200%&#10;Reset"
-                         useCustomPopup="1" fontName="Rajdhani" fontSize="17" fontStyle="Regular"
-                         defaultValue="5"/>
+              <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="8" itemColour="-2133930290"
+                         itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
+                         saveInPreset="0" useCustomPopup="1" fontName="Rajdhani" fontSize="17"
+                         fontStyle="Regular" bgColour="0" textColour="0" text="" defaultValue="0"/>
               <Component type="ScriptPanel" id="pnlVelocityMeterShadow" x="180" y="0"
-                         width="138" height="35" borderSize="0" borderRadius="5"/>
-              <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="128"
+                         width="139" height="35" borderSize="0" borderRadius="5"/>
+              <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="129"
                          height="25" borderSize="0" borderRadius="5"/>
+              <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
+                         height="35" enableMidiLearn="0"/>
             </ContentProperties>
           </UIData>
         </Processor>
@@ -209,7 +211,7 @@
                 <Processor Type="StreamingSampler" ID="02.RoomMixSamples" Bypassed="0" Gain="1.0"
                            Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
                            PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="1.0" RRGroupAmount="1.0" PitchTracking="1.0"
+                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
                            OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
                            NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
                            Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""

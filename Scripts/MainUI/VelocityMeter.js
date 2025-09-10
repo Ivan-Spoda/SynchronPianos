@@ -1,5 +1,5 @@
 // Init.
-var pnlVelocityMeterWidth = 128;
+var pnlVelocityMeterWidth = 129;
 
 // Declare shadow panel.
 const var pnlVelocityMeterShadow = Content.addPanel("pnlVelocityMeterShadow", 185 - 5, 5 - 5);
@@ -27,11 +27,11 @@ pnlVelocityMeterShadow.setPaintRoutine(function(g)
 {
 	
 	// Declare path.
-	var ShadowPath = Content.createPath();
-	ShadowPath.addRoundedRectangle(this.getLocalBounds(0), pnlVelocityMeterCornersSize);
+	var veloMeterShadowPath = Content.createPath();
+	veloMeterShadowPath.addRoundedRectangle(this.getLocalBounds(0), pnlVelocityMeterCornersSize);
 	
 	// Draw shadow.
-	g.drawDropShadowFromPath(ShadowPath, [this.getLocalBounds(0)[0] + 5, this.getLocalBounds(0)[1] + 5, this.getLocalBounds(0)[2] - 10, this.getLocalBounds(0)[3] - 10], Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+	g.drawDropShadowFromPath(veloMeterShadowPath, [this.getLocalBounds(0)[0] + 5, this.getLocalBounds(0)[1] + 5, this.getLocalBounds(0)[2] - 10, this.getLocalBounds(0)[3] - 10], Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
 });
 
 // Start drawing.
@@ -39,10 +39,10 @@ pnlVelocityMeter.setPaintRoutine(function(g)
 {
 	
 	// Declare areas.
-	var textBgArea = [this.getLocalBounds(0)[0] + 30, this.getLocalBounds(0)[1] + 10, this.getLocalBounds(0)[2] - 40, this.getLocalBounds(0)[3] - 21];
-	var resizeIconWH = 24;
-	var resizeIconXY = resizeIconWH / 2;
-	var lineCornerData = 0.5;
+	var veloMetertextBgArea = [this.getLocalBounds(0)[0] + 30, this.getLocalBounds(0)[1] + 10, this.getLocalBounds(0)[2] - 40, this.getLocalBounds(0)[3] - 21];
+	var veloMeterResizeIconWH = 24;
+	var veloMeterResizeIconXY = veloMeterResizeIconWH / 2;
+	var veloMeterLineCornerData = 0.5;
 	
 	// Draw bg.
 	g.setColour(Colours.withAlpha(0xcecece, 0.50));
@@ -50,28 +50,28 @@ pnlVelocityMeter.setPaintRoutine(function(g)
 	
 	// Draw broder lines and velocity numbers.
 	g.setColour(Colours.withAlpha(0x000000, 0.30)); // 24.
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], lineCornerData);
+	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], veloMeterLineCornerData);
 	g.setFont("RajdHani", 10);
 	g.drawAlignedText("24", [this.getLocalBounds(0)[0] + 24, this.getLocalBounds(0)[3] - 9, 12, 9], "centred");
 	
 	g.setColour(Colours.withAlpha(0x000000, 0.30)); // 56.
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], lineCornerData);
+	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], veloMeterLineCornerData);
 	g.setFont("RajdHani", 10);
 	g.drawAlignedText("56", [this.getLocalBounds(0)[0] + 24 + 32, this.getLocalBounds(0)[3] - 9, 12, 9], "centred");
 	
 	g.setColour(Colours.withAlpha(0x000000, 0.30)); // 89.
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32 + 33, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], lineCornerData);
+	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32 + 33, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], veloMeterLineCornerData);
 	g.setFont("RajdHani", 10);
 	g.drawAlignedText("89", [this.getLocalBounds(0)[0] + 24 + 32 + 33, this.getLocalBounds(0)[3] - 9, 12, 9], "centred");
 	
 	g.setColour(Colours.withAlpha(0x000000, 0.30)); // 109.
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32 + 33 + 20, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], lineCornerData);
+	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + 24 + 32 + 33 + 20, this.getLocalBounds(0)[1] + 2, 1, this.getLocalBounds(0)[3] - 4], veloMeterLineCornerData);
 	g.setFont("RajdHani", 10);
 	g.drawAlignedText("109", [this.getLocalBounds(0)[0] + 24 + 32 + 33 + 20, this.getLocalBounds(0)[3] - 9, 14, 9], "centred");
 	
 	// Draw velocity indicator.
 	g.setColour(Colours.withAlpha(0x000000, indicatorAlpha));
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + velocityValue, yCenter - widthness / 2.1, 1, widthness], lineCornerData);
+	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + velocityValue, yCenter - widthness / 2.1, 1, widthness], veloMeterLineCornerData);
 	
 });
 
@@ -93,7 +93,7 @@ tmrFadeVelocityIndicator.setTimerCallback(function()
 		widthness = widthness - 0.25;
 		if (pnlVelocityMeterCornersSize < 5)
 		{
-			pnlVelocityMeterCornersSize = pnlVelocityMeterCornersSize + 0.050;
+			pnlVelocityMeterCornersSize = pnlVelocityMeterCornersSize + 0.040;
 		}
 	}
 });	

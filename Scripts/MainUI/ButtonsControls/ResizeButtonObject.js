@@ -1,6 +1,6 @@
 // Create resize icon path. 
-const var pathData = Content.createPath(); // Icon from Phosphor. Icon name: arrows-out-simple. Settings: 32px, Regular.
-pathData.loadFromData([110,109,0,128,69,68,210,69,75,67,108,0,128,69,68,93,116,135,67,108,0,128,69,68,93,116,135,67,108,25,127,69,68,122,188,135,67,108,101,124,69,68,106,4,136,67,108,230,119,69,68,253,75,136,67,108,158,113,69,68,6,147,136,67,108,146,105,69,68,88,217,136,67,
+const var resizeIconPathData = Content.createPath(); // Icon from Phosphor. Icon name: arrows-out-simple. Settings: 32px, Regular.
+resizeIconPathData.loadFromData([110,109,0,128,69,68,210,69,75,67,108,0,128,69,68,93,116,135,67,108,0,128,69,68,93,116,135,67,108,25,127,69,68,122,188,135,67,108,101,124,69,68,106,4,136,67,108,230,119,69,68,253,75,136,67,108,158,113,69,68,6,147,136,67,108,146,105,69,68,88,217,136,67,
 	108,199,95,69,68,198,30,137,67,108,66,84,69,68,34,99,137,67,108,12,71,69,68,66,166,137,67,108,45,56,69,68,250,231,137,67,108,174,39,69,68,34,40,138,67,108,154,21,69,68,142,102,138,67,108,252,1,69,68,23,163,138,67,108,226,236,68,68,152,221,138,67,108,
 	88,214,68,68,233,21,139,67,108,109,190,68,68,232,75,139,67,108,48,165,68,68,114,127,139,67,108,178,138,68,68,100,176,139,67,108,2,111,68,68,162,222,139,67,108,52,82,68,68,12,10,140,67,108,89,52,68,68,136,50,140,67,108,133,21,68,68,250,87,140,67,108,203,
 	245,67,68,76,122,140,67,108,64,213,67,68,102,153,140,67,108,248,179,67,68,54,181,140,67,108,9,146,67,68,170,205,140,67,108,136,111,67,68,177,226,140,67,108,140,76,67,68,62,244,140,67,108,43,41,67,68,71,2,141,67,108,124,5,67,68,194,12,141,67,108,148,225,
@@ -69,8 +69,7 @@ btnResizeButton.setPopupData("C3\nC4\nC5\nReset Size", [0, 0, 100, 50]);
 
 */
 
-
-Settings.setZoomLevel(1.50);
+// Console.print(trace(zoomSizes));
 
 // Declare combobox.
 const var cmbResize = Content.addComboBox("cmbResize", 474, 0);
@@ -78,13 +77,16 @@ cmbResize.set("itemColour", Colours.withAlpha(0xcecece, 0.50));
 cmbResize.set("itemColour2", cmbResize.get("itemColour"));
 cmbResize.set("width", 70);
 cmbResize.set("height", 35);
-cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n175%\n180%\n200%\nReset");
+cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n175%\n180%\nReset");
+cmbResize.set("saveInPreset", false);
 cmbResize.set("useCustomPopup", true);
 cmbResize.set("fontName", "Rajdhani");
 cmbResize.set("fontSize", 17);
 cmbResize.set("fontStyle", "Regular");
 cmbResize.set("popupAlignment", "bottom");
-cmbResize.set("defaultValue", 5);
+cmbResize.set("defaultValue", 0);
+
+
 
 // Create Laf object and start draw.
 const var cmbResizeLaf = Content.createLocalLookAndFeel();
@@ -101,38 +103,38 @@ cmbResizeLaf.registerFunction("drawComboBox", function(g, obj)
 {
 	
 	// Declare areas.
-	var Area = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
-	var CornersSize = 5;
-	var textBgArea = [obj.area[0] + 30, obj.area[1] + 10, obj.area[2] - 40, obj.area[3] - 21];
-	var resizeIconWH = 24;
-	var resizeIconXY = resizeIconWH / 2;
-	var PathArea = [obj.area[0] + resizeIconXY, obj.area[1] + resizeIconXY, obj.area[2] - resizeIconWH - 35, obj.area[3] - resizeIconWH];
-	var TextArea = [obj.area[0] + 10, obj.area[1], obj.area[2], obj.area[3]];
+	var scalebtnArea = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
+	var scalebtnCornersSize = 5;
+	var scalebtnTextBgArea = [obj.area[0] + 30, obj.area[1] + 10, obj.area[2] - 40, obj.area[3] - 21];
+	var scalebtnResizeIconWH = 24;
+	var scalebtnResizeIconXY = scalebtnResizeIconWH / 2;
+	var scalebtnPathArea = [obj.area[0] + scalebtnResizeIconXY, obj.area[1] + scalebtnResizeIconXY, obj.area[2] - scalebtnResizeIconWH - 35, obj.area[3] - scalebtnResizeIconWH];
+	var scalebtnTextArea = [obj.area[0] + 10, obj.area[1], obj.area[2], obj.area[3]];
 	
 	// Declare shadow path.
-	var ShadowPath = Content.createPath();
-	ShadowPath.addRoundedRectangle(obj.area, CornersSize);
+	var scalebtnShadowPath = Content.createPath();
+	scalebtnShadowPath.addRoundedRectangle(obj.area, scalebtnCornersSize);
 		
 	// Draw shadow.
-	g.drawDropShadowFromPath(ShadowPath, Area, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+	g.drawDropShadowFromPath(scalebtnShadowPath, scalebtnArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
 	
 	// Draw bg.
 	g.setColour(Colours.withAlpha(0xcecece, 0.50));
-	g.fillRoundedRectangle(Area, CornersSize);
+	g.fillRoundedRectangle(scalebtnArea, scalebtnCornersSize);
 	
 	// Draw icon.
 	g.setColour(Colours.withAlpha(0x000000, 0.50));
-	g.fillPath(pathData, PathArea);
+	g.fillPath(resizeIconPathData, scalebtnPathArea);
 	
 	// Draw text bg.
 	g.setColour(Colours.withAlpha(0x000000, 0.20));
-	g.fillRoundedRectangle(textBgArea, CornersSize / 2);
+	g.fillRoundedRectangle(scalebtnTextBgArea, scalebtnCornersSize / 2);
 	
 	if (obj.text)
 	{
 		g.setColour(0xffcecece);
 		g.setFont("Rajdhani", 15);
-		g.drawAlignedText(obj.text, TextArea, "centred");
+		g.drawAlignedText(obj.text, scalebtnTextArea, "centred");
 	}
 	
 });
@@ -184,12 +186,12 @@ cmbResizeLaf.registerFunction("drawPopupMenuItem", function(g, obj)
 
 cmbResize.setLocalLookAndFeel(cmbResizeLaf);
 
-
+// Set zoom levels from popup.
 inline function oncmbResizeControl(component, value)
 {
-	
+
 	// Set UI scaling.
-	switch (value)
+	switch (cmbResize.getValue())
 	{
 	case 1:
 		Settings.setZoomLevel(0.75);
@@ -213,12 +215,9 @@ inline function oncmbResizeControl(component, value)
 		Settings.setZoomLevel(1.80);
 		break;
 	case 8:
-		Settings.setZoomLevel(2.00);
-		break;
-	case 9:
-		cmbResize.setValue(5);
 		Settings.setZoomLevel(1.50);
-		break;
+		cmbResize.setValue(5);
+	break;
 	}
 };
 Content.getComponent("cmbResize").setControlCallback(oncmbResizeControl);
