@@ -13,6 +13,10 @@ include("MainControls.js");
 include("MainUI/ButtonsControls/ResizeButtonObject.js");
 include("MainUI/VelocityMeter.js");
 include("MainUI/ButtonsControls/SettingsButtonObject.js");
+include("MainUI/Logic/SettingsLogic/SettingsObject.js");
+
+// Declare animation time control value.
+reg animationFadeTime = 100;
 
 // Update after init phase declares. 
 function updateByInit()

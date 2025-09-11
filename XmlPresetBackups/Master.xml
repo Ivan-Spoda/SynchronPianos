@@ -9,7 +9,12 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
+            <Control type="ScriptButton" id="btnSettingsObject" value="0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="1.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderOther" value="0.0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
@@ -46,6 +51,32 @@
                          height="25" borderSize="0" borderRadius="5"/>
               <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
                          height="35" enableMidiLearn="0"/>
+              <Component type="ScriptPanel" id="pnlMainSettingsPanel" x="215" y="50" width="370"
+                         height="260" visible="0">
+                <Component type="ScriptPanel" id="mainSettingsHeader" x="5" y="5" width="360"
+                           height="51" parentComponent="pnlMainSettingsPanel">
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderClose" x="338" y="8"
+                             width="14" height="14" isMomentary="1" parentComponent="mainSettingsHeader"/>
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderInterface" x="94"
+                             y="29" width="40" height="14" radioGroup="1" defaultValue="1"
+                             parentComponent="mainSettingsHeader"/>
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderEngine" x="138"
+                             y="29" width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderData" x="182" y="29"
+                             width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderOther" x="226" y="29"
+                             width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
+                </Component>
+                <Component type="ScriptPanel" id="pnlMainInterfaceSettings" x="5" y="51"
+                           width="360" height="204" parentComponent="pnlMainSettingsPanel"
+                           visible="0"/>
+                <Component type="ScriptPanel" id="pnlMainEngineSettings" x="5" y="51" width="360"
+                           height="204" parentComponent="pnlMainSettingsPanel" visible="0"/>
+                <Component type="ScriptPanel" id="pnlMainDataSettings" x="5" y="51" width="360"
+                           height="204" parentComponent="pnlMainSettingsPanel"/>
+                <Component type="ScriptPanel" id="pnlMainOtherSettings" x="5" y="51" width="360"
+                           height="204" parentComponent="pnlMainSettingsPanel" visible="0"/>
+              </Component>
             </ContentProperties>
           </UIData>
         </Processor>

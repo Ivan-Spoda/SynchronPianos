@@ -211,6 +211,21 @@ btnSettingsObjectLaf.registerFunction("drawToggleButton", function(g, obj)
 });
 
 btnSettingsObject.setLocalLookAndFeel(btnSettingsObjectLaf);
+
+// On settimgs button.
+inline function onbtnSettingsObjectControl(component, value)
+{
+	if (value)
+	{
+		btnMainSettingsHeaderInterface.setValue(true);
+		pnlMainSettingsPanel.fadeComponent(true, animationFadeTime);
+	}
+	else
+	{	
+		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
+	}
+};
+Content.getComponent("btnSettingsObject").setControlCallback(onbtnSettingsObjectControl);
 	
 	
 	
