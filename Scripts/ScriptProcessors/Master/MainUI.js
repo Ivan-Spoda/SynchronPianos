@@ -79,10 +79,10 @@ updateByInit();
 
 
 
+
 function onNoteOn()
 {
 	// Message.setVelocity(127);
-
 	setVelocityIndicatorParameters();
 }
 
@@ -99,7 +99,7 @@ function setVelocityIndicatorParameters()
 	indicatorAlpha = 0.80;
 	
 	// Changes the size of the corners if the velocity indicator is nearby.
-	if (velocityValue < 4 || velocityValue > 124)
+	if (velocityValue < 5 || velocityValue > 120)
 	{
 		pnlVelocityMeterCornersSize = 5 / 4;
 	}
