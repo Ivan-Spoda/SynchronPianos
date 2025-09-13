@@ -9,12 +9,20 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
+            <Control type="ScriptButton" id="btnSettingsObject" value="0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1.0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0.0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0.0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderOther" value="0.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0"/>
+            <Control type="ScriptSlider" id="knbSettingsInterfaceMiddleC" value="4.0"/>
+            <Control type="ScriptSlider" id="knbSettingsInterfaceSoftPedalCC" value="67.0"/>
+            <Control type="ScriptSlider" id="knbSettingsInterfaceSostenutoPedalCC"
+                     value="66.0"/>
+            <Control type="ScriptSlider" id="knbSettingsInterfaceSustainPedalCC" value="64.0"/>
+            <Control type="ScriptSlider" id="knbSettingsEngineDefaultPreloadSize"
+                     value="8192.0"/>
+            <Control type="ScriptSlider" id="knbSettingsEngineBufferSize" value="4096.0"/>
+            <Control type="ScriptSlider" id="knbSettingsEngineSetDriveType" value="0.0"/>
           </Content>
           <UIData>
             <ContentProperties DeviceType="Desktop">
@@ -51,30 +59,68 @@
                          height="25" borderSize="0" borderRadius="5"/>
               <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
                          height="35" enableMidiLearn="0"/>
-              <Component type="ScriptPanel" id="pnlMainSettingsPanel" x="215" y="50" width="370"
-                         height="260" visible="0">
-                <Component type="ScriptPanel" id="mainSettingsHeader" x="5" y="5" width="360"
+              <Component type="ScriptPanel" id="pnlMainSettingsPanel" x="285" y="50" width="230"
+                         height="249" visible="0">
+                <Component type="ScriptPanel" id="mainSettingsHeader" x="5" y="5" width="220"
                            height="51" parentComponent="pnlMainSettingsPanel">
-                  <Component type="ScriptButton" id="btnMainSettingsHeaderClose" x="338" y="8"
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderClose" x="198" y="8"
                              width="14" height="14" isMomentary="1" parentComponent="mainSettingsHeader"/>
-                  <Component type="ScriptButton" id="btnMainSettingsHeaderInterface" x="94"
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderInterface" x="46"
                              y="29" width="40" height="14" radioGroup="1" defaultValue="1"
                              parentComponent="mainSettingsHeader"/>
-                  <Component type="ScriptButton" id="btnMainSettingsHeaderEngine" x="138"
-                             y="29" width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
-                  <Component type="ScriptButton" id="btnMainSettingsHeaderData" x="182" y="29"
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderEngine" x="90" y="29"
                              width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
-                  <Component type="ScriptButton" id="btnMainSettingsHeaderOther" x="226" y="29"
+                  <Component type="ScriptButton" id="btnMainSettingsHeaderData" x="134" y="29"
                              width="40" height="14" radioGroup="1" parentComponent="mainSettingsHeader"/>
                 </Component>
                 <Component type="ScriptPanel" id="pnlMainInterfaceSettings" x="5" y="51"
-                           width="360" height="204" parentComponent="pnlMainSettingsPanel"/>
-                <Component type="ScriptPanel" id="pnlMainEngineSettings" x="5" y="51" width="360"
-                           height="204" parentComponent="pnlMainSettingsPanel" visible="0"/>
-                <Component type="ScriptPanel" id="pnlMainDataSettings" x="5" y="51" width="360"
-                           height="204" parentComponent="pnlMainSettingsPanel" visible="0"/>
-                <Component type="ScriptPanel" id="pnlMainOtherSettings" x="5" y="51" width="360"
-                           height="204" parentComponent="pnlMainSettingsPanel" visible="0"/>
+                           width="220" height="193" parentComponent="pnlMainSettingsPanel">
+                  <Component type="ScriptSlider" id="knbSettingsInterfaceMiddleC" x="10" y="10"
+                             middlePosition="4.0" stepSize="1.0" min="3" max="5" width="200"
+                             height="33" defaultValue="4.0" showTextBox="0" enableMidiLearn="0"
+                             mouseSensitivity="0.1" parentComponent="pnlMainInterfaceSettings"/>
+                  <Component type="ScriptSlider" id="knbSettingsInterfaceSoftPedalCC" x="10"
+                             y="47" middlePosition="67.0" stepSize="1.0" min="1" max="127"
+                             width="200" height="33" defaultValue="67.0" showTextBox="0" enableMidiLearn="0"
+                             mouseSensitivity="0.5" parentComponent="pnlMainInterfaceSettings"/>
+                  <Component type="ScriptSlider" id="knbSettingsInterfaceSostenutoPedalCC"
+                             x="10" y="84" middlePosition="66.0" stepSize="1.0" min="1" max="127"
+                             width="200" height="33" defaultValue="66.0" showTextBox="0" enableMidiLearn="0"
+                             mouseSensitivity="0.5" parentComponent="pnlMainInterfaceSettings"/>
+                  <Component type="ScriptSlider" id="knbSettingsInterfaceSustainPedalCC" x="10"
+                             y="121" middlePosition="64.0" stepSize="1.0" min="1" max="127"
+                             width="200" height="33" defaultValue="64.0" showTextBox="0" enableMidiLearn="0"
+                             mouseSensitivity="0.5" parentComponent="pnlMainInterfaceSettings"/>
+                  <Component type="ScriptButton" id="btnSettingsInterfaceSustainPedalActivate"
+                             x="10" y="158" width="200" height="22" defaultValue="1" enableMidiLearn="0"
+                             saveInPreset="0" parentComponent="pnlMainInterfaceSettings"/>
+                </Component>
+                <Component type="ScriptPanel" id="pnlMainEngineSettings" x="5" y="51" width="220"
+                           height="145" parentComponent="pnlMainSettingsPanel" visible="0">
+                  <Component type="ScriptSlider" id="knbSettingsEngineDefaultPreloadSize"
+                             x="10" y="10" middlePosition="8192.0" stepSize="512.0" min="1536"
+                             max="32768" width="200" height="33" defaultValue="8192.0" showTextBox="0"
+                             enableMidiLearn="0" mouseSensitivity="0.5" parentComponent="pnlMainEngineSettings"/>
+                  <Component type="ScriptSlider" id="knbSettingsEngineBufferSize" x="10" y="48"
+                             middlePosition="4096.0" stepSize="512.0" min="1024" max="32768"
+                             width="200" height="33" defaultValue="4096.0" showTextBox="0"
+                             enableMidiLearn="0" mouseSensitivity="0.5" parentComponent="pnlMainEngineSettings"/>
+                  <Component type="ScriptButton" id="btnSettingsEngineDeleteDuplicateVoices"
+                             x="10" y="86" width="200" height="22" defaultValue="1" enableMidiLearn="0"
+                             saveInPreset="0" parentComponent="pnlMainEngineSettings"/>
+                  <Component type="ScriptButton" id="btnSettingsEngineUnloadSamplesWidthMixerChannels"
+                             x="10" y="113" width="200" height="22" defaultValue="1" enableMidiLearn="0"
+                             saveInPreset="0" parentComponent="pnlMainEngineSettings"/>
+                </Component>
+                <Component type="ScriptPanel" id="pnlMainDataSettings" x="5" y="51" width="220"
+                           height="79" parentComponent="pnlMainSettingsPanel" visible="0">
+                  <Component type="ScriptSlider" id="knbSettingsEngineSetDriveType" x="10"
+                             y="10" middlePosition="0.5" width="200" height="33" stepSize="1.0"
+                             showTextBox="0" enableMidiLearn="0" mouseSensitivity="0.05" parentComponent="pnlMainDataSettings"/>
+                  <Component type="ScriptButton" id="btnSettingsEngineSetSamplesFolder" x="10"
+                             y="48" width="200" height="22" enableMidiLearn="0" saveInPreset="0"
+                             parentComponent="pnlMainDataSettings" isMomentary="1"/>
+                </Component>
               </Component>
             </ContentProperties>
           </UIData>
@@ -167,7 +213,7 @@
         </Processor>
         <Processor Type="EffectChain" ID="FX" Bypassed="0">
           <ChildProcessors>
-            <Processor Type="SendFX" ID="ConcertDReciveSend" Bypassed="0" Gain="0.0"
+            <Processor Type="SendFX" ID="ConcertDReciveSend" Bypassed="0" Gain="-6.0"
                        ChannelOffset="0.0" SendIndex="1.0" Smoothing="1.0">
               <ChildProcessors>
                 <Processor Type="ModulatorChain" ID="Send Modulation" Bypassed="0" Intensity="1.0">
@@ -242,9 +288,9 @@
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
                         <Processor Type="FlexAHDSR" ID="ConcertDRoomMixGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="0.000513191451318562"
-                                   Hold="0.0" Decay="0.0" Sustain="1.0" Release="500.0" Mode="1.0"
-                                   AttackLevel="1.0" AttackCurve="1.0" DecayCurve="0.0" ReleaseCurve="0.5">
+                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
+                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
+                                   DecayCurve="0.0" ReleaseCurve="0.5">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>

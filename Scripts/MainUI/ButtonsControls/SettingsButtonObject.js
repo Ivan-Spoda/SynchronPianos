@@ -216,8 +216,7 @@ btnSettingsObject.setLocalLookAndFeel(btnSettingsObjectLaf);
 inline function onbtnSettingsObjectControl(component, value)
 {
 	if (value)
-	{
-		btnMainSettingsHeaderInterface.setValue(true);
+	{	
 		pnlMainSettingsPanel.fadeComponent(true, animationFadeTime);
 	}
 	else
