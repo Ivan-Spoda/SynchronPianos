@@ -10,10 +10,13 @@ const var Master = Synth.getChildSynth("Master");
 include("Keyboard.js");
 include("TopHandler.js");
 include("MainControls.js");
-include("MainUI/ButtonsControls/ResizeButtonObject.js");
 include("MainUI/VelocityMeter.js");
+include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
 include("MainUI/ButtonsControls/SettingsButtonObject.js");
+include("MainUI/ButtonsControls/ResizeButtonObject.js");
 include("MainUI/Logic/SettingsLogic/SettingsObject.js");
+include("MainUI/LoadingControl/LoadingControlProgressBar.js");
+
 
 // Declare animation time control value.
 reg animationFadeTime = 100;
@@ -77,9 +80,6 @@ updateByInit();
 
 
 
-
-
-
 function onNoteOn()
 {
 	// Message.setVelocity(127);
@@ -110,9 +110,10 @@ function setVelocityIndicatorParameters()
 	
 	// Start repaint timers.
 	tmrVelocityMeterRepaint.startTimer(20);
-	tmrFadeVelocityIndicator.startTimer(20);
+	tmrFadeVelocityIndicator.startTimer(20);	
+	
 }
- function onNoteOff()
+function onNoteOff()
 {
 	
 	// Stop all velocity meter repaint timers.
@@ -121,8 +122,86 @@ function setVelocityIndicatorParameters()
  function onController()
 {
 	
+	// Set custom CC to Soft pedal. (In custom_valueCC, Out 67CC).
+	setSoftPedalCC();
+	
+	// Set custom CC to Sostenuto pedal. (In custom_valueCC, Out 66CC).
+	setSostPedalCC();
+	
+	// Set custom CC to Sustain pedal. (In custom_valueCC, Out 64CC).
+	setSostPedalCC();
+		
+	// Set activate Sustain pedal.
+	activateContinuousSustainPedal();
+	
 }
- function onTimer()
+
+// Set Soft pedal CC.
+function setSoftPedalCC()
+{	
+	Message.ignoreEvent(false);
+	
+	if (Message.getControllerNumber() == knbSettingsInterfaceSoftPedalCC.getValue() &&  Message.getControllerNumber() != knbSettingsInterfaceSoftPedalCC.get("defaultValue"))
+	{
+		if (knbSettingsInterfaceSoftPedalCC.getValue() != knbSettingsInterfaceSoftPedalCC.get("defaultValue"))
+		{
+			Message.ignoreEvent(true);
+			Message.setControllerNumber(knbSettingsInterfaceSoftPedalCC.get("defaultValue"));
+			Message.setControllerValue(Message.getControllerValue());
+		}
+	}
+}
+
+// Set Sostenuto pedal CC.
+function setSostPedalCC()
+{	
+	Message.ignoreEvent(false);
+	
+	if (Message.getControllerNumber() == knbSettingsInterfaceSostenutoPedalCC.getValue() &&  Message.getControllerNumber() != knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"))
+	{
+		if (knbSettingsInterfaceSostenutoPedalCC.getValue() != knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"))
+		{
+			Message.ignoreEvent(true);
+			Message.setControllerNumber(knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"));
+			Message.setControllerValue(Message.getControllerValue());
+		}
+	}
+}
+
+// Set Sustain pedal CC.
+function setSostPedalCC()
+{	
+	Message.ignoreEvent(false);
+	
+	if (Message.getControllerNumber() == knbSettingsInterfaceSustainPedalCC.getValue() &&  Message.getControllerNumber() != knbSettingsInterfaceSustainPedalCC.get("defaultValue"))
+	{
+		if (knbSettingsInterfaceSustainPedalCC.getValue() != knbSettingsInterfaceSustainPedalCC.get("defaultValue"))
+		{
+			Message.ignoreEvent(true);
+			Message.setControllerNumber(knbSettingsInterfaceSustainPedalCC.get("defaultValue"));
+			Message.setControllerValue(Message.getControllerValue());
+		}
+	}
+}
+
+// Set activate sustain pedal
+function activateContinuousSustainPedal()
+{
+	
+	if (btnSettingsInterfaceSustainPedalActivate.getValue() == 0)
+	{
+		if (Message.getControllerNumber() == knbSettingsInterfaceSustainPedalCC.get("defaultValue"))
+		{
+			Message.ignoreEvent(true);
+		}
+	}
+	else
+	{
+		Message.ignoreEvent(false);
+	}
+}
+
+function onTimer()
 {
 	
 }

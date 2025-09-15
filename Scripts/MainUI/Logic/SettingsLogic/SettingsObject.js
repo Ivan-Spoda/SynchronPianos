@@ -91,13 +91,13 @@ mainSettingsHeader.set("height", 41 + 10);
 // Declare "Interface" settings panel.
 const var pnlMainInterfaceSettings = Content.addPanel("pnlMainInterfaceSettings", 0 + 5, 51);
 pnlMainInterfaceSettings.set("width", 210 + 10);
-pnlMainInterfaceSettings.set("height", 183 + 10);
+pnlMainInterfaceSettings.set("height", 238 + 10);
 pnlMainInterfaceSettings.set("visible", false);
 
 // Declare "Engine" settings panel.
 const var pnlMainEngineSettings = Content.addPanel("pnlMainEngineSettings", 0 + 5, 51);
 pnlMainEngineSettings.set("width", 210 + 10);
-pnlMainEngineSettings.set("height", 135 + 10);
+pnlMainEngineSettings.set("height", 162 + 10);
 pnlMainEngineSettings.set("visible", false);
 
 // Declare "Data" settings panel.
@@ -125,6 +125,7 @@ btnMainSettingsHeaderClose.setLocalLookAndFeel(btnMainSettingsHeaderCloseLaf);
 btnMainSettingsHeaderClose.set("radioGroup", 0);
 btnMainSettingsHeaderClose.set("isMomentary", true);
 btnMainSettingsHeaderClose.set("defaultValue", 0);
+btnMainSettingsHeaderClose.set("enableMidiLearn", false);
 
 // "Interface" button.
 const var btnMainSettingsHeaderInterface = Content.addButton("btnMainSettingsHeaderInterface", 41 + 5, 24 + 5);
@@ -135,6 +136,7 @@ btnMainSettingsHeaderInterface.setLocalLookAndFeel(btnMainSettingsHeaderInterfac
 btnMainSettingsHeaderInterface.set("radioGroup", 1);
 btnMainSettingsHeaderInterface.set("isMomentary", false);
 btnMainSettingsHeaderInterface.set("defaultValue", 1);
+btnMainSettingsHeaderInterface.set("enableMidiLearn", false);
 
 // "Engine" button.
 const var btnMainSettingsHeaderEngine = Content.addButton("btnMainSettingsHeaderEngine", 85 + 5, 24 + 5);
@@ -144,6 +146,7 @@ const var btnMainSettingsHeaderEngineLaf = Content.createLocalLookAndFeel();
 btnMainSettingsHeaderEngine.setLocalLookAndFeel(btnMainSettingsHeaderEngineLaf);
 btnMainSettingsHeaderEngine.set("radioGroup", 1);
 btnMainSettingsHeaderEngine.set("isMomentary", false);
+btnMainSettingsHeaderEngine.set("enableMidiLearn", false);
 
 // "Data" button.
 const var btnMainSettingsHeaderData = Content.addButton("btnMainSettingsHeaderData", 129 + 5, 24 + 5);
@@ -153,6 +156,7 @@ const var btnMainSettingsHeaderDataLaf = Content.createLocalLookAndFeel();
 btnMainSettingsHeaderData.setLocalLookAndFeel(btnMainSettingsHeaderDataLaf);
 btnMainSettingsHeaderData.set("radioGroup", 1);
 btnMainSettingsHeaderData.set("isMomentary", false);
+btnMainSettingsHeaderData.set("enableMidiLearn", false);
 
 
 ////////////////////////////////////////////////////////////
@@ -182,9 +186,13 @@ knbSettingsInterfaceMiddleC.set("mouseSensitivity", 0.10);
 knbSettingsInterfaceMiddleC.set("dragDirection", "Diagonal");
 const var knbSettingsInterfaceMiddleCLaf = Content.createLocalLookAndFeel();
 knbSettingsInterfaceMiddleC.setLocalLookAndFeel(knbSettingsInterfaceMiddleCLaf);
+const var knbSettingsInterfaceMiddleCMod = knbSettingsInterfaceMiddleC.createModifiers();
+knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.ResetToDefault, knbSettingsInterfaceMiddleCMod.ctrlDown);
+knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.TextInput, knbSettingsInterfaceMiddleCMod.doubleClick);
+knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.FineTune, knbSettingsInterfaceMiddleCMod.shiftDown);
 
 // Soft pedal CC.
-const var knbSettingsInterfaceSoftPedalCC = Content.addKnob("knbSettingsInterfaceSoftPedalCC", 5 + 5, 42 + 5);
+const var knbSettingsInterfaceSoftPedalCC = Content.addKnob("knbSettingsInterfaceSoftPedalCC", 5 + 5, 43 + 5);
 knbSettingsInterfaceSoftPedalCC.set("width", 200);
 knbSettingsInterfaceSoftPedalCC.set("height", 33);
 knbSettingsInterfaceSoftPedalCC.set("min", 1);
@@ -198,13 +206,17 @@ knbSettingsInterfaceSoftPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSoftPedalCC.set("enableMidiLearn", false);
 knbSettingsInterfaceSoftPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSoftPedalCC.set("showValuePopup", "No");
-knbSettingsInterfaceSoftPedalCC.set("mouseSensitivity", 0.50);
+knbSettingsInterfaceSoftPedalCC.set("mouseSensitivity", 1);
 knbSettingsInterfaceSoftPedalCC.set("dragDirection", "Diagonal");
 const var knbSettingsInterfaceSoftPedalCCLaf = Content.createLocalLookAndFeel();
 knbSettingsInterfaceSoftPedalCC.setLocalLookAndFeel(knbSettingsInterfaceSoftPedalCCLaf);
+const var knbSettingsInterfaceSoftPedalCCMod = knbSettingsInterfaceSoftPedalCC.createModifiers();
+knbSettingsInterfaceSoftPedalCC.setModifiers(knbSettingsInterfaceSoftPedalCCMod.ResetToDefault, knbSettingsInterfaceSoftPedalCCMod.ctrlDown);
+knbSettingsInterfaceSoftPedalCC.setModifiers(knbSettingsInterfaceSoftPedalCCMod.TextInput, knbSettingsInterfaceSoftPedalCCMod.doubleClick);
+knbSettingsInterfaceSoftPedalCC.setModifiers(knbSettingsInterfaceSoftPedalCCMod.FineTune, knbSettingsInterfaceSoftPedalCCMod.shiftDown);
 
 // Sostenuto pedal CC.
-const var knbSettingsInterfaceSostenutoPedalCC = Content.addKnob("knbSettingsInterfaceSostenutoPedalCC", 5 + 5, 79 + 5);
+const var knbSettingsInterfaceSostenutoPedalCC = Content.addKnob("knbSettingsInterfaceSostenutoPedalCC", 5 + 5, 81 + 5);
 knbSettingsInterfaceSostenutoPedalCC.set("width", 200);
 knbSettingsInterfaceSostenutoPedalCC.set("height", 33);
 knbSettingsInterfaceSostenutoPedalCC.set("min", 1);
@@ -218,13 +230,17 @@ knbSettingsInterfaceSostenutoPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSostenutoPedalCC.set("enableMidiLearn", false);
 knbSettingsInterfaceSostenutoPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSostenutoPedalCC.set("showValuePopup", "No");
-knbSettingsInterfaceSostenutoPedalCC.set("mouseSensitivity", 0.50);
+knbSettingsInterfaceSostenutoPedalCC.set("mouseSensitivity", 1);
 knbSettingsInterfaceSostenutoPedalCC.set("dragDirection", "Diagonal");
 const var knbSettingsInterfaceSostenutoPedalCCLaf = Content.createLocalLookAndFeel();
 knbSettingsInterfaceSostenutoPedalCC.setLocalLookAndFeel(knbSettingsInterfaceSostenutoPedalCCLaf);
+const var knbSettingsInterfaceSostenutoPedalCCMod = knbSettingsInterfaceSostenutoPedalCC.createModifiers();
+knbSettingsInterfaceSostenutoPedalCC.setModifiers(knbSettingsInterfaceSostenutoPedalCCMod.ResetToDefault, knbSettingsInterfaceSostenutoPedalCCMod.ctrlDown);
+knbSettingsInterfaceSostenutoPedalCC.setModifiers(knbSettingsInterfaceSostenutoPedalCCMod.TextInput, knbSettingsInterfaceSostenutoPedalCCMod.doubleClick);
+knbSettingsInterfaceSostenutoPedalCC.setModifiers(knbSettingsInterfaceSostenutoPedalCCMod.FineTune, knbSettingsInterfaceSostenutoPedalCCMod.shiftDown);
 
 // Sustain pedal CC.
-const var knbSettingsInterfaceSustainPedalCC = Content.addKnob("knbSettingsInterfaceSustainPedalCC", 5 + 5, 116 + 5);
+const var knbSettingsInterfaceSustainPedalCC = Content.addKnob("knbSettingsInterfaceSustainPedalCC", 5 + 5, 119 + 5);
 knbSettingsInterfaceSustainPedalCC.set("width", 200);
 knbSettingsInterfaceSustainPedalCC.set("height", 33);
 knbSettingsInterfaceSustainPedalCC.set("min", 1);
@@ -238,13 +254,17 @@ knbSettingsInterfaceSustainPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSustainPedalCC.set("enableMidiLearn", false);
 knbSettingsInterfaceSustainPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSustainPedalCC.set("showValuePopup", "No");
-knbSettingsInterfaceSustainPedalCC.set("mouseSensitivity", 0.50);
+knbSettingsInterfaceSustainPedalCC.set("mouseSensitivity", 1);
 knbSettingsInterfaceSustainPedalCC.set("dragDirection", "Diagonal");
 const var knbSettingsInterfaceSustainPedalCCLaf = Content.createLocalLookAndFeel();
 knbSettingsInterfaceSustainPedalCC.setLocalLookAndFeel(knbSettingsInterfaceSustainPedalCCLaf);
+const var knbSettingsInterfaceSustainPedalCCMod = knbSettingsInterfaceSustainPedalCC.createModifiers();
+knbSettingsInterfaceSustainPedalCC.setModifiers(knbSettingsInterfaceSustainPedalCCMod.ResetToDefault, knbSettingsInterfaceSustainPedalCCMod.ctrlDown);
+knbSettingsInterfaceSustainPedalCC.setModifiers(knbSettingsInterfaceSustainPedalCCMod.TextInput, knbSettingsInterfaceSustainPedalCCMod.doubleClick);
+knbSettingsInterfaceSustainPedalCC.setModifiers(knbSettingsInterfaceSustainPedalCCMod.FineTune, knbSettingsInterfaceSustainPedalCCMod.shiftDown);
 
 // Sustain pedal active.
-const var btnSettingsInterfaceSustainPedalActivate = Content.addButton("btnSettingsInterfaceSustainPedalActivate", 5 + 5, 153 + 5);
+const var btnSettingsInterfaceSustainPedalActivate = Content.addButton("btnSettingsInterfaceSustainPedalActivate", 5 + 5, 157 + 5);
 btnSettingsInterfaceSustainPedalActivate.set("width", 200);
 btnSettingsInterfaceSustainPedalActivate.set("height", 22);
 btnSettingsInterfaceSustainPedalActivate.set("defaultValue", 1);
@@ -252,6 +272,26 @@ btnSettingsInterfaceSustainPedalActivate.set("enableMidiLearn", false);
 btnSettingsInterfaceSustainPedalActivate.set("saveInPreset", false);
 const var btnSettingsInterfaceSustainPedalActivateLaf = Content.createLocalLookAndFeel();
 btnSettingsInterfaceSustainPedalActivate.setLocalLookAndFeel(btnSettingsInterfaceSustainPedalActivateLaf);
+
+// Use OpenGL.
+const var btnSettingsInterfaceUseOpenGLRenderer = Content.addButton("btnSettingsInterfaceUseOpenGLRenderer", 5 + 5, 184 + 5);
+btnSettingsInterfaceUseOpenGLRenderer.set("width", 200);
+btnSettingsInterfaceUseOpenGLRenderer.set("height", 22);
+btnSettingsInterfaceUseOpenGLRenderer.set("defaultValue", 0);
+btnSettingsInterfaceUseOpenGLRenderer.set("enableMidiLearn", false);
+btnSettingsInterfaceUseOpenGLRenderer.set("saveInPreset", false);
+const var btnSettingsInterfaceUseOpenGLRendererLaf = Content.createLocalLookAndFeel();
+btnSettingsInterfaceUseOpenGLRenderer.setLocalLookAndFeel(btnSettingsInterfaceUseOpenGLRendererLaf);
+
+// Dynamic interface scaling.
+const var btnSettingsInterfaceDynamicUIScaling = Content.addButton("btnSettingsInterfaceDynamicUIScaling", 5 + 5, 211 + 5);
+btnSettingsInterfaceDynamicUIScaling.set("width", 200);
+btnSettingsInterfaceDynamicUIScaling.set("height", 22);
+btnSettingsInterfaceDynamicUIScaling.set("defaultValue", 0);
+btnSettingsInterfaceDynamicUIScaling.set("enableMidiLearn", false);
+btnSettingsInterfaceDynamicUIScaling.set("saveInPreset", false);
+const var btnSettingsInterfaceDynamicUIScalingLaf = Content.createLocalLookAndFeel();
+btnSettingsInterfaceDynamicUIScaling.setLocalLookAndFeel(btnSettingsInterfaceDynamicUIScalingLaf);
 
 // Default preload size. (1536, 2048, 3072, 4096, 8192, 16384, 32768).
 const var knbSettingsEngineDefaultPreloadSize = Content.addKnob("knbSettingsEngineDefaultPreloadSize", 5 + 5, 5 + 5);
@@ -272,13 +312,17 @@ knbSettingsEngineDefaultPreloadSize.set("mouseSensitivity", 0.50);
 knbSettingsEngineDefaultPreloadSize.set("dragDirection", "Diagonal");
 const var knbSettingsEngineDefaultPreloadSizeLaf = Content.createLocalLookAndFeel();
 knbSettingsEngineDefaultPreloadSize.setLocalLookAndFeel(knbSettingsEngineDefaultPreloadSizeLaf);
+const var knbSettingsEngineDefaultPreloadSizeMod = knbSettingsEngineDefaultPreloadSize.createModifiers();
+knbSettingsEngineDefaultPreloadSize.setModifiers(knbSettingsEngineDefaultPreloadSizeMod.ResetToDefault, knbSettingsEngineDefaultPreloadSizeMod.ctrlDown);
+knbSettingsEngineDefaultPreloadSize.setModifiers(knbSettingsEngineDefaultPreloadSizeMod.TextInput, knbSettingsEngineDefaultPreloadSizeMod.doubleClick);
+knbSettingsEngineDefaultPreloadSize.setModifiers(knbSettingsEngineDefaultPreloadSizeMod.FineTune, knbSettingsEngineDefaultPreloadSizeMod.shiftDown);
 
 // Buffer size. (1024, 1536, 2028, 3072, 4096, 8192, 16384).
 const var knbSettingsEngineBufferSize = Content.addKnob("knbSettingsEngineBufferSize", 5 + 5, 43 + 5);
 knbSettingsEngineBufferSize.set("width", 200);
 knbSettingsEngineBufferSize.set("height", 33);
 knbSettingsEngineBufferSize.set("min", 1024);
-knbSettingsEngineBufferSize.set("max", 32768);
+knbSettingsEngineBufferSize.set("max", 16384);
 knbSettingsEngineBufferSize.set("mode", "Linear");
 knbSettingsEngineBufferSize.set("style", "Knob");
 knbSettingsEngineBufferSize.set("stepSize", 512.0);
@@ -292,19 +336,33 @@ knbSettingsEngineBufferSize.set("mouseSensitivity", 0.50);
 knbSettingsEngineBufferSize.set("dragDirection", "Diagonal");
 const var knbSettingsEngineBufferSizeLaf = Content.createLocalLookAndFeel();
 knbSettingsEngineBufferSize.setLocalLookAndFeel(knbSettingsEngineBufferSizeLaf);
+const var knbSettingsEngineBufferSizeMod = knbSettingsEngineBufferSize.createModifiers();
+knbSettingsEngineBufferSize.setModifiers(knbSettingsEngineBufferSizeMod.ResetToDefault, knbSettingsEngineBufferSizeMod.ctrlDown);
+knbSettingsEngineBufferSize.setModifiers(knbSettingsEngineBufferSizeMod.TextInput, knbSettingsEngineBufferSizeMod.doubleClick);
+knbSettingsEngineBufferSize.setModifiers(knbSettingsEngineBufferSizeMod.FineTune, knbSettingsEngineBufferSizeMod.shiftDown);
 
-// Delete duplicate voices (Releases).
-const var btnSettingsEngineDeleteDuplicateVoices = Content.addButton("btnSettingsEngineDeleteDuplicateVoices", 5 + 5, 81 + 5);
-btnSettingsEngineDeleteDuplicateVoices.set("width", 200);
-btnSettingsEngineDeleteDuplicateVoices.set("height", 22);
-btnSettingsEngineDeleteDuplicateVoices.set("defaultValue", 1);
-btnSettingsEngineDeleteDuplicateVoices.set("enableMidiLearn", false);
-btnSettingsEngineDeleteDuplicateVoices.set("saveInPreset", false);
-const var btnSettingsEngineDeleteDuplicateVoicesLaf = Content.createLocalLookAndFeel();
-btnSettingsEngineDeleteDuplicateVoices.setLocalLookAndFeel(btnSettingsEngineDeleteDuplicateVoicesLaf);
+// Delete duplicate voices (Release).
+const var btnSettingsEngineDeleteDuplicateVoicesRel = Content.addButton("btnSettingsEngineDeleteDuplicateVoicesRel", 5 + 5, 81 + 5);
+btnSettingsEngineDeleteDuplicateVoicesRel.set("width", 200);
+btnSettingsEngineDeleteDuplicateVoicesRel.set("height", 22);
+btnSettingsEngineDeleteDuplicateVoicesRel.set("defaultValue", 1);
+btnSettingsEngineDeleteDuplicateVoicesRel.set("enableMidiLearn", false);
+btnSettingsEngineDeleteDuplicateVoicesRel.set("saveInPreset", false);
+const var btnSettingsEngineDeleteDuplicateVoicesRelLaf = Content.createLocalLookAndFeel();
+btnSettingsEngineDeleteDuplicateVoicesRel.setLocalLookAndFeel(btnSettingsEngineDeleteDuplicateVoicesRelLaf);
+
+// Delete duplicate voices (Mic).
+const var btnSettingsEngineDeleteDuplicateVoicesMic = Content.addButton("btnSettingsEngineDeleteDuplicateVoicesMic", 5 + 5, 108 + 5);
+btnSettingsEngineDeleteDuplicateVoicesMic.set("width", 200);
+btnSettingsEngineDeleteDuplicateVoicesMic.set("height", 22);
+btnSettingsEngineDeleteDuplicateVoicesMic.set("defaultValue", 0);
+btnSettingsEngineDeleteDuplicateVoicesMic.set("enableMidiLearn", false);
+btnSettingsEngineDeleteDuplicateVoicesMic.set("saveInPreset", false);
+const var btnSettingsEngineDeleteDuplicateVoicesMicLaf = Content.createLocalLookAndFeel();
+btnSettingsEngineDeleteDuplicateVoicesMic.setLocalLookAndFeel(btnSettingsEngineDeleteDuplicateVoicesMicLaf);
 
 // Unload samples with mixer channels.
-const var btnSettingsEngineUnloadSamplesWidthMixerChannels = Content.addButton("btnSettingsEngineUnloadSamplesWidthMixerChannels", 5 + 5, 108 + 5);
+const var btnSettingsEngineUnloadSamplesWidthMixerChannels = Content.addButton("btnSettingsEngineUnloadSamplesWidthMixerChannels", 5 + 5, 135 + 5);
 btnSettingsEngineUnloadSamplesWidthMixerChannels.set("width", 200);
 btnSettingsEngineUnloadSamplesWidthMixerChannels.set("height", 22);
 btnSettingsEngineUnloadSamplesWidthMixerChannels.set("defaultValue", 1);
@@ -332,6 +390,10 @@ knbSettingsEngineSetDriveType.set("mouseSensitivity", 0.05);
 knbSettingsEngineSetDriveType.set("dragDirection", "Diagonal");
 const var knbSettingsEngineSetDriveTypeLaf = Content.createLocalLookAndFeel();
 knbSettingsEngineSetDriveType.setLocalLookAndFeel(knbSettingsEngineSetDriveTypeLaf);
+const var knbSettingsEngineSetDriveTypeMod = knbSettingsEngineSetDriveType.createModifiers();
+knbSettingsEngineSetDriveType.setModifiers(knbSettingsEngineSetDriveTypeMod.ResetToDefault, knbSettingsEngineSetDriveTypeMod.ctrlDown);
+knbSettingsEngineSetDriveType.setModifiers(knbSettingsEngineSetDriveTypeMod.TextInput, knbSettingsEngineSetDriveTypeMod.doubleClick);
+knbSettingsEngineSetDriveType.setModifiers(knbSettingsEngineSetDriveTypeMod.FineTune, knbSettingsEngineSetDriveTypeMod.shiftDown);
 
 // Set samples folder.
 const var btnSettingsEngineSetSamplesFolder = Content.addButton("btnSettingsEngineSetSamplesFolder", 5 + 5, 43 + 5);
@@ -689,6 +751,8 @@ btnMainSettingsHeaderDataLaf.registerFunction("drawToggleButton", function(g, ob
 	}
 });
 
+
+// Middle C customize.
 knbSettingsInterfaceMiddleCLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -775,6 +839,8 @@ knbSettingsInterfaceMiddleCLaf.registerFunction("drawRotarySlider", function(g, 
 	
 });
 
+
+// Soft pedal CC customize.
 knbSettingsInterfaceSoftPedalCCLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -861,6 +927,8 @@ knbSettingsInterfaceSoftPedalCCLaf.registerFunction("drawRotarySlider", function
 	
 });
 
+
+// Sostenuto pedal CC customize.
 knbSettingsInterfaceSostenutoPedalCCLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -947,6 +1015,8 @@ knbSettingsInterfaceSostenutoPedalCCLaf.registerFunction("drawRotarySlider", fun
 	
 });
 
+
+// Sustain pedal CC customize.
 knbSettingsInterfaceSustainPedalCCLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -1033,6 +1103,8 @@ knbSettingsInterfaceSustainPedalCCLaf.registerFunction("drawRotarySlider", funct
 	
 });
 
+
+// Sustain pedal activate customize.
 btnSettingsInterfaceSustainPedalActivateLaf.registerFunction("drawToggleButton", function(g, obj)
 {
 	
@@ -1118,6 +1190,180 @@ btnSettingsInterfaceSustainPedalActivateLaf.registerFunction("drawToggleButton",
 	
 });
 
+
+// Use OpenGL renderer customize.
+btnSettingsInterfaceUseOpenGLRendererLaf.registerFunction("drawToggleButton", function(g, obj)
+{
+	if (obj.value == false)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Use OpenGL Renderer", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == false && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Use OpenGL Renderer", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Use OpenGL Renderer", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Use OpenGL Renderer", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+});
+
+
+// Dynamic interface Scaling
+btnSettingsInterfaceDynamicUIScalingLaf.registerFunction("drawToggleButton", function(g, obj)
+{
+	if (obj.value == false)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Dynamic interface scaling", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == false && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Dynamic interface scaling", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Dynamic interface scaling", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Dynamic interface scaling", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+});
+
+
+// Default preload size customize.
 knbSettingsEngineDefaultPreloadSizeLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -1204,6 +1450,8 @@ knbSettingsEngineDefaultPreloadSizeLaf.registerFunction("drawRotarySlider", func
 	
 });
 
+
+// Buffer size customize.
 knbSettingsEngineBufferSizeLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -1290,7 +1538,8 @@ knbSettingsEngineBufferSizeLaf.registerFunction("drawRotarySlider", function(g, 
 	
 });
 
-btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", function(g, obj)
+// Delete duplicate voices (Release) customize.
+btnSettingsEngineDeleteDuplicateVoicesRelLaf.registerFunction("drawToggleButton", function(g, obj)
 {
 	
 	if (obj.value == false)
@@ -1304,7 +1553,7 @@ btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", f
 		g.fillRoundedRectangle([22, 3, 175, 16], 3);
 		g.setColour(Colours.withAlpha(0x000000, 0.80));
 		g.setFont("Rajdhani", 12);
-		g.drawText("Delete duplicate voices (Releases)", [22, 3, 175, 16]);
+		g.drawText("Delete duplicate voices (Release)", [22, 3, 175, 16]);
 		
 		// Draw checkbox.
 		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
@@ -1324,7 +1573,7 @@ btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", f
 		g.fillRoundedRectangle([22, 3, 175, 16], 3);
 		g.setColour(Colours.withAlpha(0x000000, 0.80));
 		g.setFont("Rajdhani", 12);
-		g.drawText("Delete duplicate voices (Releases)", [22, 3, 175, 16]);
+		g.drawText("Delete duplicate voices (Release)", [22, 3, 175, 16]);
 		
 		// Draw checkbox.
 		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
@@ -1344,7 +1593,7 @@ btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", f
 		g.fillRoundedRectangle([22, 3, 175, 16], 3);
 		g.setColour(Colours.withAlpha(0x000000, 0.80));
 		g.setFont("Rajdhani", 12);
-		g.drawText("Delete duplicate voices (Releases)", [22, 3, 175, 16]);
+		g.drawText("Delete duplicate voices (Release)", [22, 3, 175, 16]);
 		
 		// Draw checkbox.
 		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
@@ -1364,7 +1613,7 @@ btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", f
 		g.fillRoundedRectangle([22, 3, 175, 16], 3);
 		g.setColour(Colours.withAlpha(0x000000, 0.80));
 		g.setFont("Rajdhani", 12);
-		g.drawText("Delete duplicate voices (Releases)", [22, 3, 175, 16]);
+		g.drawText("Delete duplicate voices (Release)", [22, 3, 175, 16]);
 		
 		// Draw checkbox.
 		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
@@ -1375,6 +1624,95 @@ btnSettingsEngineDeleteDuplicateVoicesLaf.registerFunction("drawToggleButton", f
 	
 });
 
+
+// Delete duplicate voices (Mic) customize.
+btnSettingsEngineDeleteDuplicateVoicesMicLaf.registerFunction("drawToggleButton", function(g, obj)
+{
+	
+	if (obj.value == false)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Delete duplicate voices (Mic)", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == false && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Delete duplicate voices (Mic)", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.00));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Delete duplicate voices (Mic)", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+	if (obj.value == true && obj.over)
+	{
+		// Draw background.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle(obj.area, 5);
+		
+		// Draw settings title.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([22, 3, 175, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.setFont("Rajdhani", 12);
+		g.drawText("Delete duplicate voices (Mic)", [22, 3, 175, 16]);
+		
+		// Draw checkbox.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRoundedRectangle([3, 3, 16, 16], 3);
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(checkIconPath, [7, 8, 8, 6]);
+	}
+	
+});
+
+
+// Unload samples with mixer channels customize.
 btnSettingsEngineUnloadSamplesWidthMixerChannelsLaf.registerFunction("drawToggleButton", function(g, obj)
 {
 	
@@ -1455,6 +1793,8 @@ btnSettingsEngineUnloadSamplesWidthMixerChannelsLaf.registerFunction("drawToggle
 	
 });
 
+
+// Set drive type customize.
 knbSettingsEngineSetDriveTypeLaf.registerFunction("drawRotarySlider", function(g, obj)
 {
 	
@@ -1581,6 +1921,8 @@ knbSettingsEngineSetDriveTypeLaf.registerFunction("drawRotarySlider", function(g
 	
 });
 
+
+// Set samples folder customize.
 btnSettingsEngineSetSamplesFolderLaf.registerFunction("drawToggleButton", function(g, obj)
 {
 	
@@ -1653,23 +1995,27 @@ inline function onbtnMainSettingsHeaderInterfaceControl(component, value)
 {
 	if (value)
 	{
-	
+		
 		// Set visible for our panels.
 		local mainSettingsInterfaceSlaveComponents = [Content.getComponent("pnlMainEngineSettings"), Content.getComponent("pnlMainDataSettings")];
 		for (i = 0; i < mainSettingsInterfaceSlaveComponents.length; i++)
 		{
 			mainSettingsInterfaceSlaveComponents[i].set("visible", false);
 		}
+		
+		// Set settings for main panel.
+		mainSettingsPanelHeight = 294 + 10;
+		pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);		
+		
+		// Set visible this panel.
+		pnlMainInterfaceSettings.set("visible", true);
+		pnlMainSettingsPanel.repaint();
+		
 	}
-	
-	// Set settings for main panel.
-	mainSettingsPanelHeight = 239 + 10;
-	pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);
-	
-	// Set visible this panel.
-	pnlMainInterfaceSettings.set("visible", true);
-	pnlMainSettingsPanel.repaint();
-	
+	else
+	{
+		break;
+	}
 };
 Content.getComponent("btnMainSettingsHeaderInterface").setControlCallback(onbtnMainSettingsHeaderInterfaceControl);
 
@@ -1686,16 +2032,20 @@ inline function onbtnMainSettingsHeaderEngineControl(component, value)
 		{
 			mainSettingsEngineSlaveComponents[i].set("visible", false);
 		}
+		
+		// Set settings for main panel.
+		mainSettingsPanelHeight = 218 + 10;
+		pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);
+		
+		// Set visible this panel.
+		pnlMainEngineSettings.set("visible", true);
+		pnlMainSettingsPanel.repaint();
+		
 	}
-	
-	// Set settings for main panel.
-	mainSettingsPanelHeight = 191 + 10;
-	pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);
-	
-	// Set visible this panel.
-	pnlMainEngineSettings.set("visible", true);
-	pnlMainSettingsPanel.repaint();
-	
+	else
+	{
+		break;
+	}	
 };
 Content.getComponent("btnMainSettingsHeaderEngine").setControlCallback(onbtnMainSettingsHeaderEngineControl);
 
@@ -1709,16 +2059,19 @@ inline function onbtnMainSettingsHeaderDataControl(component, value)
 		{
 			mainSettingsDataSlaveComponents[i].set("visible", false);
 		}
+		
+		// Set settings for main panel.
+		mainSettingsPanelHeight = 126 + 10;
+		pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);
+		
+		// Set visible this panel.
+		pnlMainDataSettings.set("visible", true);
+		pnlMainSettingsPanel.repaint();
 	}
-	
-	// Set settings for main panel.
-	mainSettingsPanelHeight = 126 + 10;
-	pnlMainSettingsPanel.set("height", mainSettingsPanelHeight);
-	
-	// Set visible this panel.
-	pnlMainDataSettings.set("visible", true);
-	pnlMainSettingsPanel.repaint();
-	
+	else
+	{
+		break;
+	}	
 };
 Content.getComponent("btnMainSettingsHeaderData").setControlCallback(onbtnMainSettingsHeaderDataControl);
 
@@ -1735,31 +2088,146 @@ Content.getComponent("btnMainSettingsHeaderData").setControlCallback(onbtnMainSe
 // Miidle C setting.
 inline function onknbSettingsInterfaceMiddleCControl(component, value)
 {
-	switch (value)
-	{
-		case 3:
-		{
-			octCenter = 0;
-			fltKeyboard.sendRepaintMessage();
-			break;
-		}
-		
-		case 4:
-		{
-			octCenter = 1;
-			fltKeyboard.sendRepaintMessage();
-			break;
-		}
-		
-		case 5:
-		{
-			octCenter = 2;
-			fltKeyboard.sendRepaintMessage();
-			break;
-		}
-	}
+	octCenter = value - 3;
+	fltKeyboard.sendRepaintMessage();
 };
 Content.getComponent("knbSettingsInterfaceMiddleC").setControlCallback(onknbSettingsInterfaceMiddleCControl);
+
+// Use OpenGL Renderer.
+inline function onbtnSettingsInterfaceUseOpenGLRendererControl(component, value)
+{
+	Settings.setEnableOpenGL(value);
+};
+Content.getComponent("btnSettingsInterfaceUseOpenGLRenderer").setControlCallback(onbtnSettingsInterfaceUseOpenGLRendererControl);
+
+// Dynamic interface scaling.
+inline function onbtnSettingsInterfaceDynamicUIScalingControl(component, value)
+{
+	
+	// Now this settings only apply visibility for UI elements, later i planned to add future for this settings: Move other header controls.
+	if (value)
+	{
+		
+		// Hide static zoom control.
+		cmbResize.set("visible", false);
+		
+		// Show dynamic zoom control.
+		ZoomPanel.set("visible", true);
+		
+	}
+	else
+	{
+	
+		// Hide dynamic zoom control.
+		ZoomPanel.set("visible", false);
+		
+		// Show static zoom control.
+		cmbResize.set("visible", true);
+		Settings.setZoomLevel(1.50);
+		cmbResize.setValue(5);
+		
+	}
+	
+};
+
+Content.getComponent("btnSettingsInterfaceDynamicUIScaling").setControlCallback(onbtnSettingsInterfaceDynamicUIScalingControl);
+
+// Set default preload size (samples).
+inline function onknbSettingsEngineDefaultPreloadSizeControl(component, value)
+{
+	
+	// Setings a default preload size.
+	for (i = 1; i < 14; i++)
+	{
+		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(4, value);
+		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(4, value);
+	}
+	
+};
+Content.getComponent("knbSettingsEngineDefaultPreloadSize").setControlCallback(onknbSettingsEngineDefaultPreloadSizeControl);
+
+// Set default buffer size (samples).
+inline function onknbSettingsEngineBufferSizeControl(component, value)
+{
+	// Setings a default preload size.
+	for (i = 1; i < 14; i++)
+	{
+		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(5, value);
+		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(5, value);
+	}
+};
+Content.getComponent("knbSettingsEngineBufferSize").setControlCallback(onknbSettingsEngineBufferSizeControl);
+
+// Delete duplicate voices (Release).
+inline function onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, value)
+{
+	
+	if (value)
+	{
+		for (i = 1; i < 14; i++)
+		{
+			Synth.getChildSynth("Mic" + i + "Releases").setAttribute(8, 3.00);
+		}
+	}
+	else
+	{
+		for (i = 1; i < 14; i++)
+		{
+			Synth.getChildSynth("Mic" + i + "Releases").setAttribute(8, 2.00);
+		}
+	}
+
+};
+Content.getComponent("btnSettingsEngineDeleteDuplicateVoicesRel").setControlCallback(onbtnSettingsEngineDeleteDuplicateVoicesRelControl);
+
+// Delete duplicate voices (Mic).
+inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, value)
+{
+	
+	if (value)
+	{
+		for (i = 1; i < 14; i++)
+		{
+			Synth.getChildSynth("Mic" + i + "Samples").setAttribute(8, 3.00);
+		}
+	}
+	else
+	{
+		for (i = 1; i < 14; i++)
+		{
+			Synth.getChildSynth("Mic" + i + "Samples").setAttribute(8, 2.00);
+		}
+	}
+
+};
+
+Content.getComponent("btnSettingsEngineDeleteDuplicateVoicesMic").setControlCallback(onbtnSettingsEngineDeleteDuplicateVoicesMicControl);
+
+// Select drive type.
+inline function onknbSettingsEngineSetDriveTypeControl(component, value)
+{
+	Settings.setDiskMode(value);
+};
+Content.getComponent("knbSettingsEngineSetDriveType").setControlCallback(onknbSettingsEngineSetDriveTypeControl);
+
+// Select samples folder.
+inline function onbtnSettingsEngineSetSamplesFolderControl(component, value)
+{
+	
+	// Browse for sample path.
+	if (value)
+	{
+		
+		FileSystem.browseForDirectory(FileSystem.Documents, function(folderPath)
+		{
+			Settings.setSampleFolder(folderPath);
+		});
+	}
+	
+};
+Content.getComponent("btnSettingsEngineSetSamplesFolder").setControlCallback(onbtnSettingsEngineSetSamplesFolderControl);
+
+
 
 
 function initializeSettings()
@@ -1770,22 +2238,22 @@ function initializeSettings()
 
 /* EXAMPLE
 
-
+### SAVE ###
 
 reg setting1 = ["### SETTINGS1 ###",
 {
 
-"1": 123,
-"2": 321,
-"3": 000
+"set1": 123,
+"set2": 321,
+"set3": 000
 
 }];
 		
 reg setting2 = ["### SETTINGS2 ###", {
 
-"A": 1,
-"B": 2,
-"C": 3
+"setA": 1,
+"setB": 2,
+"setC": 3
 
 }];
 				
@@ -1796,6 +2264,38 @@ const var PluginSettingsPath = "../PluginSettings.json";
 // Console.print(trace(PluginSettings));
 
 Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
+
+### LOAD ###
+
+PluginSettings = Engine.loadFromJSON(PluginSettingsPath);
+
+Control.setValue(PluginSettings.set1);
+
+*/
+
+
+
+/* EXAMPLE FROM FORUM.
+
+reg myJSONObj = Engine.loadFromJSON("..//MySettings.js") ;
+if(myJSONObj == "")
+{
+    myJSONObj = {
+             "setting1": 1,
+              "setting2": "Hello",
+              "setting3":27 
+               };
+     Engine.dumpAsJSON(myJSONObj , "..//MySettings.js");
+};
+
+inline function onSETTING1Control(component, value)
+{
+    Panel1.showControl(value);
+    myJSONObj.setting1 = value;
+    Engine.dumpAsJSON(myJSONObj, "..//MySettings.js");
+    
+};
+
 
 */
 				

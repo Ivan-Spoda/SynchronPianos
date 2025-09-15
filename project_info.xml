@@ -6,16 +6,16 @@
   <Description value="This is a VSL Synchron Pianos port"/>
   <BundleIdentifier value="com.ItUsed.SynchronPianos"/>
   <PluginCode value="Abcd"/>
-  <EmbedAudioFiles value="Yes"/>
-  <EmbedImageFiles value="Yes"/>
+  <EmbedAudioFiles value="1"/>
+  <EmbedImageFiles value="1"/>
   <SupportFullDynamicsHLAC value="1"/>
   <AdditionalDspLibraries value=""/>
   <OSXStaticLibs value=""/>
   <WindowsStaticLibFolder value=""/>
-  <ExtraDefinitionsWindows value=""/>
-  <ExtraDefinitionsOSX value=""/>
-  <ExtraDefinitionsIOS value=""/>
-  <ExtraDefinitionsLinux value=""/>
+  <ExtraDefinitionsWindows value="HISE_SAMPLE_DIALOG_SHOW_INSTALL_BUTTON=0&#10;HISE_SAMPLE_DIALOG_SHOW_LOCATE_BUTTON=0&#10;HISE_DEACTIVATE_OVERLAY=1&#10;"/>
+  <ExtraDefinitionsOSX value="HISE_SAMPLE_DIALOG_SHOW_INSTALL_BUTTON=0&#10;HISE_SAMPLE_DIALOG_SHOW_LOCATE_BUTTON=0&#10;HISE_DEACTIVATE_OVERLAY=1&#10;"/>
+  <ExtraDefinitionsIOS value="HISE_SAMPLE_DIALOG_SHOW_INSTALL_BUTTON=0&#10;HISE_SAMPLE_DIALOG_SHOW_LOCATE_BUTTON=0&#10;HISE_DEACTIVATE_OVERLAY=1&#10;"/>
+  <ExtraDefinitionsLinux value="HISE_SAMPLE_DIALOG_SHOW_INSTALL_BUTTON=0&#10;HISE_SAMPLE_DIALOG_SHOW_LOCATE_BUTTON=0&#10;HISE_DEACTIVATE_OVERLAY=1&#10;"/>
   <ExtraDefinitionsNetworkDll value=""/>
   <AppGroupID value=""/>
   <RedirectSampleFolder value=""/>

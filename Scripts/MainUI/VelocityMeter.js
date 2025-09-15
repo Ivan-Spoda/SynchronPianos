@@ -71,7 +71,7 @@ pnlVelocityMeter.setPaintRoutine(function(g)
 	
 	// Draw velocity indicator.
 	g.setColour(Colours.withAlpha(0x000000, indicatorAlpha));
-	g.fillRoundedRectangle([this.getLocalBounds(0)[0] + velocityValue, yCenter - widthness / 2.1, 1, widthness], veloMeterLineCornerData);
+	g.fillRoundedRectangle([velocityValue, yCenter - widthness / 2.1, 1, widthness], veloMeterLineCornerData);
 	
 });
 
