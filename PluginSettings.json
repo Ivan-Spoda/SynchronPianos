@@ -1,18 +1,15 @@
-[
-  [
-    "### SETTINGS1 ###",
-    {
-      "1": 123,
-      "2": 321,
-      "3": 0
-    }
-  ],
-  [
-    "### SETTINGS2 ###",
-    {
-      "A": 1,
-      "B": 2,
-      "C": 3
-    }
-  ]
-]
+{
+  "MiddleCdefaultValue": 4.0,
+  "SoftPedalCCdefaultValue": 67.0,
+  "SostenutoPedalCCdefaultValue": 66.0,
+  "SustainPedalCCdefaultValue": 64.0,
+  "ActivateSustainPedaldefaultValue": 1,
+  "UseOpenGLdefaultValue": 0,
+  "DynammicUIScalingdefaultValue": 0,
+  "PreloadSizedefaultValue": 8192.0,
+  "BufferSizedefaultValue": 4096.0,
+  "DeleteDupVoicesRTdefaultValue": 1,
+  "DeleteDupVoicesMicdefaultValue": 0,
+  "UnloadSamplesWithMixerChannelsdefaultValue": 1,
+  "SetDriveTypedefaultValue": 0.0
+}

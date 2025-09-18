@@ -1,21 +1,32 @@
-// Init.
+
+// Set screen proprt.
 var ScrW = 800;
 var ScrH = 545;
 Content.makeFrontInterface(ScrW, ScrH);
 
-// Declare master channel.
-const var Master = Synth.getChildSynth("Master");
-
-// Includes.
-include("Keyboard.js");
+// Init.
 include("TopHandler.js");
-include("MainControls.js");
 include("MainUI/VelocityMeter.js");
-include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
 include("MainUI/ButtonsControls/SettingsButtonObject.js");
-include("MainUI/ButtonsControls/ResizeButtonObject.js");
-include("MainUI/Logic/SettingsLogic/SettingsObject.js");
+include("MainUI/ButtonsControls/SettingsUIObject.js");
 include("MainUI/LoadingControl/LoadingControlProgressBar.js");
+
+/*
+
+inline function resetPurge()
+{
+	for (i = 1; i < 14; i++)
+	{
+		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(12, 0.0);
+		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(12, 0.0);
+	}
+}
+
+
+
+resetPurge();
+
+*/
 
 
 // Declare animation time control value.
@@ -75,11 +86,71 @@ tmrStopVelocityMeterRepaintTimers.setTimerCallback(function()
 
 updateByInit();
 
+// Load settings before init.
+SettingsValidation();
+
+/* EXAMPLE
+
+### SAVE ###
+
+reg setting1 = ["### SETTINGS1 ###",
+{
+
+"set1": 123,
+"set2": 321,
+"set3": 000
+
+}];
+		
+reg setting2 = ["### SETTINGS2 ###", {
+
+"setA": 1,
+"setB": 2,
+"setC": 3
+
+}];
+				
+reg PluginSettings = [setting1, setting2];
+
+const var PluginSettingsPath = "../PluginSettings.json";		
+				
+// Console.print(trace(PluginSettings));
+
+Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
+
+### LOAD ###
+
+PluginSettings = Engine.loadFromJSON(PluginSettingsPath);
+
+Control.setValue(PluginSettings.set1);
+
+*/
 
 
 
+/* EXAMPLE FROM FORUM.
+
+reg myJSONObj = Engine.loadFromJSON("..//MySettings.js") ;
+if(myJSONObj == "")
+{
+    myJSONObj = {
+             "setting1": 1,
+              "setting2": "Hello",
+              "setting3":27 
+               };
+     Engine.dumpAsJSON(myJSONObj , "..//MySettings.js");
+};
+
+inline function onSETTING1Control(component, value)
+{
+    Panel1.showControl(value);
+    myJSONObj.setting1 = value;
+    Engine.dumpAsJSON(myJSONObj, "..//MySettings.js");
+    
+};
 
 
+*/
 function onNoteOn()
 {
 	// Message.setVelocity(127);

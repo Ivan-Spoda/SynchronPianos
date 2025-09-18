@@ -1,4 +1,5 @@
 // Init.
+
 const var btnSettingsObject = Content.addButton("btnSettingsObject", 540, 0);
 btnSettingsObject.set("width", 35);
 btnSettingsObject.set("height", btnSettingsObject.get("width"));
@@ -215,6 +216,7 @@ btnSettingsObject.setLocalLookAndFeel(btnSettingsObjectLaf);
 // On settimgs button.
 inline function onbtnSettingsObjectControl(component, value)
 {
+
 	if (value)
 	{	
 		pnlMainSettingsPanel.fadeComponent(true, animationFadeTime);
@@ -223,8 +225,12 @@ inline function onbtnSettingsObjectControl(component, value)
 	{	
 		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
 	}
+	
 };
 Content.getComponent("btnSettingsObject").setControlCallback(onbtnSettingsObjectControl);
+
+
+
 	
 	
 	

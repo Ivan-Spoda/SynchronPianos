@@ -1,4 +1,8 @@
 // Init
+include("MainUI/Logic/SettingsValidateObject.js");
+include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
+include("MainUI/ButtonsControls/ResizeButtonObject.js");
+include("Keyboard.js");
 
 // Declare main panel WH variables.
 reg mainSettingsPanelWidth = 220 + 10;
@@ -126,6 +130,7 @@ btnMainSettingsHeaderClose.set("radioGroup", 0);
 btnMainSettingsHeaderClose.set("isMomentary", true);
 btnMainSettingsHeaderClose.set("defaultValue", 0);
 btnMainSettingsHeaderClose.set("enableMidiLearn", false);
+btnMainSettingsHeaderClose.set("saveInPreset", true);
 
 // "Interface" button.
 const var btnMainSettingsHeaderInterface = Content.addButton("btnMainSettingsHeaderInterface", 41 + 5, 24 + 5);
@@ -137,6 +142,7 @@ btnMainSettingsHeaderInterface.set("radioGroup", 1);
 btnMainSettingsHeaderInterface.set("isMomentary", false);
 btnMainSettingsHeaderInterface.set("defaultValue", 1);
 btnMainSettingsHeaderInterface.set("enableMidiLearn", false);
+btnMainSettingsHeaderInterface.set("saveInPreset", true);
 
 // "Engine" button.
 const var btnMainSettingsHeaderEngine = Content.addButton("btnMainSettingsHeaderEngine", 85 + 5, 24 + 5);
@@ -147,6 +153,7 @@ btnMainSettingsHeaderEngine.setLocalLookAndFeel(btnMainSettingsHeaderEngineLaf);
 btnMainSettingsHeaderEngine.set("radioGroup", 1);
 btnMainSettingsHeaderEngine.set("isMomentary", false);
 btnMainSettingsHeaderEngine.set("enableMidiLearn", false);
+btnMainSettingsHeaderEngine.set("saveInPreset", true);
 
 // "Data" button.
 const var btnMainSettingsHeaderData = Content.addButton("btnMainSettingsHeaderData", 129 + 5, 24 + 5);
@@ -157,6 +164,7 @@ btnMainSettingsHeaderData.setLocalLookAndFeel(btnMainSettingsHeaderDataLaf);
 btnMainSettingsHeaderData.set("radioGroup", 1);
 btnMainSettingsHeaderData.set("isMomentary", false);
 btnMainSettingsHeaderData.set("enableMidiLearn", false);
+btnMainSettingsHeaderData.set("saveInPreset", true);
 
 
 ////////////////////////////////////////////////////////////
@@ -180,6 +188,7 @@ knbSettingsInterfaceMiddleC.set("middlePosition", 4);
 knbSettingsInterfaceMiddleC.set("defaultValue", 4);
 knbSettingsInterfaceMiddleC.set("showTextBox", false);
 knbSettingsInterfaceMiddleC.set("enableMidiLearn", false);
+knbSettingsInterfaceMiddleC.set("saveInPreset", false);
 knbSettingsInterfaceMiddleC.set("sendValueOnDrag", true);
 knbSettingsInterfaceMiddleC.set("showValuePopup", "No");
 knbSettingsInterfaceMiddleC.set("mouseSensitivity", 0.10);
@@ -191,6 +200,8 @@ knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.ResetToD
 knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.TextInput, knbSettingsInterfaceMiddleCMod.doubleClick);
 knbSettingsInterfaceMiddleC.setModifiers(knbSettingsInterfaceMiddleCMod.FineTune, knbSettingsInterfaceMiddleCMod.shiftDown);
 
+
+
 // Soft pedal CC.
 const var knbSettingsInterfaceSoftPedalCC = Content.addKnob("knbSettingsInterfaceSoftPedalCC", 5 + 5, 43 + 5);
 knbSettingsInterfaceSoftPedalCC.set("width", 200);
@@ -200,10 +211,11 @@ knbSettingsInterfaceSoftPedalCC.set("max", 127);
 knbSettingsInterfaceSoftPedalCC.set("mode", "Linear");
 knbSettingsInterfaceSoftPedalCC.set("style", "Knob");
 knbSettingsInterfaceSoftPedalCC.set("stepSize", 1.0);
-knbSettingsInterfaceSoftPedalCC.set("middlePosition", 67);
+knbSettingsInterfaceSoftPedalCC.set("middlePosition", 64);
 knbSettingsInterfaceSoftPedalCC.set("defaultValue", 67);
 knbSettingsInterfaceSoftPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSoftPedalCC.set("enableMidiLearn", false);
+knbSettingsInterfaceSoftPedalCC.set("saveInPreset", false);
 knbSettingsInterfaceSoftPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSoftPedalCC.set("showValuePopup", "No");
 knbSettingsInterfaceSoftPedalCC.set("mouseSensitivity", 1);
@@ -224,10 +236,11 @@ knbSettingsInterfaceSostenutoPedalCC.set("max", 127);
 knbSettingsInterfaceSostenutoPedalCC.set("mode", "Linear");
 knbSettingsInterfaceSostenutoPedalCC.set("style", "Knob");
 knbSettingsInterfaceSostenutoPedalCC.set("stepSize", 1.0);
-knbSettingsInterfaceSostenutoPedalCC.set("middlePosition", 66);
+knbSettingsInterfaceSostenutoPedalCC.set("middlePosition", 64);
 knbSettingsInterfaceSostenutoPedalCC.set("defaultValue", 66);
 knbSettingsInterfaceSostenutoPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSostenutoPedalCC.set("enableMidiLearn", false);
+knbSettingsInterfaceSostenutoPedalCC.set("saveInPreset", false);
 knbSettingsInterfaceSostenutoPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSostenutoPedalCC.set("showValuePopup", "No");
 knbSettingsInterfaceSostenutoPedalCC.set("mouseSensitivity", 1);
@@ -252,6 +265,7 @@ knbSettingsInterfaceSustainPedalCC.set("middlePosition", 64);
 knbSettingsInterfaceSustainPedalCC.set("defaultValue", 64);
 knbSettingsInterfaceSustainPedalCC.set("showTextBox", false);
 knbSettingsInterfaceSustainPedalCC.set("enableMidiLearn", false);
+knbSettingsInterfaceSustainPedalCC.set("saveInPreset", false);
 knbSettingsInterfaceSustainPedalCC.set("sendValueOnDrag", true);
 knbSettingsInterfaceSustainPedalCC.set("showValuePopup", "No");
 knbSettingsInterfaceSustainPedalCC.set("mouseSensitivity", 1);
@@ -306,6 +320,7 @@ knbSettingsEngineDefaultPreloadSize.set("middlePosition", 8192);
 knbSettingsEngineDefaultPreloadSize.set("defaultValue", 8192);
 knbSettingsEngineDefaultPreloadSize.set("showTextBox", false);
 knbSettingsEngineDefaultPreloadSize.set("enableMidiLearn", false);
+knbSettingsEngineDefaultPreloadSize.set("saveInPreset", false);
 knbSettingsEngineDefaultPreloadSize.set("sendValueOnDrag", true);
 knbSettingsEngineDefaultPreloadSize.set("showValuePopup", "No");
 knbSettingsEngineDefaultPreloadSize.set("mouseSensitivity", 0.50);
@@ -330,6 +345,7 @@ knbSettingsEngineBufferSize.set("middlePosition", 4096);
 knbSettingsEngineBufferSize.set("defaultValue", 4096);
 knbSettingsEngineBufferSize.set("showTextBox", false);
 knbSettingsEngineBufferSize.set("enableMidiLearn", false);
+knbSettingsEngineBufferSize.set("saveInPreset", false);
 knbSettingsEngineBufferSize.set("sendValueOnDrag", true);
 knbSettingsEngineBufferSize.set("showValuePopup", "No");
 knbSettingsEngineBufferSize.set("mouseSensitivity", 0.50);
@@ -384,6 +400,7 @@ knbSettingsEngineSetDriveType.set("middlePosition", 0.50);
 knbSettingsEngineSetDriveType.set("defaultValue", 0);
 knbSettingsEngineSetDriveType.set("showTextBox", false);
 knbSettingsEngineSetDriveType.set("enableMidiLearn", false);
+knbSettingsEngineSetDriveType.set("saveInPreset", false);
 knbSettingsEngineSetDriveType.set("sendValueOnDrag", true);
 knbSettingsEngineSetDriveType.set("showValuePopup", "No");
 knbSettingsEngineSetDriveType.set("mouseSensitivity", 0.05);
@@ -414,6 +431,8 @@ btnSettingsEngineSetSamplesFolder.setLocalLookAndFeel(btnSettingsEngineSetSample
 
 
 ////////////////////////////////////////////////////////////
+
+
 
 
 // Create main settings Paint routine object.
@@ -772,13 +791,15 @@ knbSettingsInterfaceMiddleCLaf.registerFunction("drawRotarySlider", function(g, 
 	g.fillRoundedRectangle([3, 3 + 12 + 3, 173, 12], 3);
 	g.setColour(Colours.withAlpha(0x000000, 0.80));
 	g.setFont("Rajdhani", 12);
-	g.drawText("C" + Engine.doubleToString(obj.value, 0), [3, 3 + 12 + 3, 173, 12]);
+	g.drawAlignedText("C" + Engine.doubleToString(obj.value, 0), [3, 3 + 12 + 3, 173, 12], "centred");
+	// g.drawText("C" + obj.value, );
 	
 	// Draw slide.
 	g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
 	g.fillRoundedRectangle([179, 3, 18, 27], 3);
 	g.setColour(Colours.withAlpha(0x000000, 0.80));
 	g.fillPath(slideIconPath, [186, 11, 4, 11]);
+
 
 	if (obj.clicked)
 	{
@@ -837,8 +858,8 @@ knbSettingsInterfaceMiddleCLaf.registerFunction("drawRotarySlider", function(g, 
 	}
 	
 	
+	
 });
-
 
 // Soft pedal CC customize.
 knbSettingsInterfaceSoftPedalCCLaf.registerFunction("drawRotarySlider", function(g, obj)
@@ -1985,6 +2006,7 @@ inline function onbtnMainSettingsHeaderCloseControl(component, value)
 	{
 		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
 		btnSettingsObject.setValue(0);
+		userSettingsExporter();
 	}
 	
 };
@@ -2016,6 +2038,8 @@ inline function onbtnMainSettingsHeaderInterfaceControl(component, value)
 	{
 		break;
 	}
+	
+	userSettingsExporter();
 };
 Content.getComponent("btnMainSettingsHeaderInterface").setControlCallback(onbtnMainSettingsHeaderInterfaceControl);
 
@@ -2045,7 +2069,9 @@ inline function onbtnMainSettingsHeaderEngineControl(component, value)
 	else
 	{
 		break;
-	}	
+	}
+	
+	userSettingsExporter();
 };
 Content.getComponent("btnMainSettingsHeaderEngine").setControlCallback(onbtnMainSettingsHeaderEngineControl);
 
@@ -2071,7 +2097,9 @@ inline function onbtnMainSettingsHeaderDataControl(component, value)
 	else
 	{
 		break;
-	}	
+	}
+	
+	userSettingsExporter();
 };
 Content.getComponent("btnMainSettingsHeaderData").setControlCallback(onbtnMainSettingsHeaderDataControl);
 
@@ -2088,15 +2116,39 @@ Content.getComponent("btnMainSettingsHeaderData").setControlCallback(onbtnMainSe
 // Miidle C setting.
 inline function onknbSettingsInterfaceMiddleCControl(component, value)
 {
-	octCenter = value - 3;
+	octCenter = knbSettingsInterfaceMiddleC.getValue() - 3;
 	fltKeyboard.sendRepaintMessage();
+	userSettingsExporter();
+		
 };
 Content.getComponent("knbSettingsInterfaceMiddleC").setControlCallback(onknbSettingsInterfaceMiddleCControl);
+
+// Soft Pedal CC setting.
+inline function onknbSettingsInterfaceSoftPedalCCControl(component, value)
+{
+	userSettingsExporter();
+};
+Content.getComponent("knbSettingsInterfaceSoftPedalCC").setControlCallback(onknbSettingsInterfaceSoftPedalCCControl);
+
+// Sost Pedal CC seting.
+inline function onknbSettingsInterfaceSostenutoPedalCCControl(component, value)
+{
+	userSettingsExporter();
+};
+Content.getComponent("knbSettingsInterfaceSostenutoPedalCC").setControlCallback(onknbSettingsInterfaceSostenutoPedalCCControl);
+
+// Sus Pedal CC setting.
+inline function onknbSettingsInterfaceSustainPedalCCControl(component, value)
+{
+	userSettingsExporter();
+};
+Content.getComponent("knbSettingsInterfaceSustainPedalCC").setControlCallback(onknbSettingsInterfaceSustainPedalCCControl);
 
 // Use OpenGL Renderer.
 inline function onbtnSettingsInterfaceUseOpenGLRendererControl(component, value)
 {
-	Settings.setEnableOpenGL(value);
+	Settings.setEnableOpenGL(btnSettingsInterfaceUseOpenGLRenderer.getValue());
+	userSettingsExporter();
 };
 Content.getComponent("btnSettingsInterfaceUseOpenGLRenderer").setControlCallback(onbtnSettingsInterfaceUseOpenGLRendererControl);
 
@@ -2128,6 +2180,8 @@ inline function onbtnSettingsInterfaceDynamicUIScalingControl(component, value)
 		
 	}
 	
+	userSettingsExporter();
+		
 };
 
 Content.getComponent("btnSettingsInterfaceDynamicUIScaling").setControlCallback(onbtnSettingsInterfaceDynamicUIScalingControl);
@@ -2139,9 +2193,11 @@ inline function onknbSettingsEngineDefaultPreloadSizeControl(component, value)
 	// Setings a default preload size.
 	for (i = 1; i < 14; i++)
 	{
-		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(4, value);
-		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(4, value);
+		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
+		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
 	}
+	
+	userSettingsExporter();
 	
 };
 Content.getComponent("knbSettingsEngineDefaultPreloadSize").setControlCallback(onknbSettingsEngineDefaultPreloadSizeControl);
@@ -2152,9 +2208,12 @@ inline function onknbSettingsEngineBufferSizeControl(component, value)
 	// Setings a default preload size.
 	for (i = 1; i < 14; i++)
 	{
-		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(5, value);
-		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(5, value);
+		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
+		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(5, knbSettingsEngineBufferSize.getValue());
 	}
+	
+	userSettingsExporter();
+	
 };
 Content.getComponent("knbSettingsEngineBufferSize").setControlCallback(onknbSettingsEngineBufferSizeControl);
 
@@ -2162,7 +2221,7 @@ Content.getComponent("knbSettingsEngineBufferSize").setControlCallback(onknbSett
 inline function onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, value)
 {
 	
-	if (value)
+	if (btnSettingsEngineDeleteDuplicateVoicesRel.getValue() == 1)
 	{
 		for (i = 1; i < 14; i++)
 		{
@@ -2176,7 +2235,9 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, va
 			Synth.getChildSynth("Mic" + i + "Releases").setAttribute(8, 2.00);
 		}
 	}
-
+	
+	userSettingsExporter();
+	
 };
 Content.getComponent("btnSettingsEngineDeleteDuplicateVoicesRel").setControlCallback(onbtnSettingsEngineDeleteDuplicateVoicesRelControl);
 
@@ -2198,15 +2259,27 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, va
 			Synth.getChildSynth("Mic" + i + "Samples").setAttribute(8, 2.00);
 		}
 	}
-
+	
+	userSettingsExporter();
+	
 };
 
 Content.getComponent("btnSettingsEngineDeleteDuplicateVoicesMic").setControlCallback(onbtnSettingsEngineDeleteDuplicateVoicesMicControl);
 
+// Unload Samples With Mixer Channels.
+inline function onbtnSettingsEngineUnloadSamplesWidthMixerChannelsControl(component, value)
+{
+	userSettingsExporter();
+};
+
+Content.getComponent("btnSettingsEngineUnloadSamplesWidthMixerChannels").setControlCallback(onbtnSettingsEngineUnloadSamplesWidthMixerChannelsControl);
+
 // Select drive type.
 inline function onknbSettingsEngineSetDriveTypeControl(component, value)
 {
-	Settings.setDiskMode(value);
+	Settings.setDiskMode(knbSettingsEngineSetDriveType.getValue());	
+	
+	userSettingsExporter();
 };
 Content.getComponent("knbSettingsEngineSetDriveType").setControlCallback(onknbSettingsEngineSetDriveTypeControl);
 
@@ -2224,17 +2297,170 @@ inline function onbtnSettingsEngineSetSamplesFolderControl(component, value)
 		});
 	}
 	
+	userSettingsExporter();
+	
 };
 Content.getComponent("btnSettingsEngineSetSamplesFolder").setControlCallback(onbtnSettingsEngineSetSamplesFolderControl);
 
 
+////////////////////////////////////////////////////////////
 
 
-function initializeSettings()
+				// Export settings part \\
+
+
+////////////////////////////////////////////////////////////
+
+
+
+inline function defaultSettingsExporter()
 {
-	// future.
+	if (SettingsState == 0)
+	{
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.get("defaultValue"),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.get("defaultValue"), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.get("defaultValue"), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.get("defaultValue"),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.get("defaultValue"),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.get("defaultValue"),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.get("defaultValue"),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.get("defaultValue"),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.get("defaultValue"),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.get("defaultValue"),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.get("defaultValue"),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.get("defaultValue")};
+		
+		// Dump settings.
+		// Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
+	}
 }
 
+
+// Export user settings.
+inline function userSettingsExporter()
+{	
+
+	if (SettingsState == 1)
+	{
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.getValue(),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.getValue(), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.getValue(), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.getValue(), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.getValue(),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.getValue(),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.getValue(),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.getValue(),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.getValue(),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.getValue(),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.getValue(),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.getValue(),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.getValue()};
+		
+		// Dump settings.
+		Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
+	}
+}
+
+// Set parameters.
+inline function defaultSettingsLoader()
+{
+	
+	// Middle C set value.
+	knbSettingsInterfaceMiddleC.setValue(PluginSettings.MiddleCdefaultValue);
+	
+	// Soft Pedal CC set value.
+	knbSettingsInterfaceSoftPedalCC.setValue(PluginSettings.SoftPedalCCdefaultValue);
+	
+	// Sost Pedal CC set value.
+	knbSettingsInterfaceSostenutoPedalCC.setValue(PluginSettings.SostenutoPedalCCdefaultValue);
+	
+	// Sus Pedal CC set value.
+	knbSettingsInterfaceSustainPedalCC.setValue(PluginSettings.SustainPedalCCdefaultValue);
+	
+	// Activate Sus Pedal set value.
+	btnSettingsInterfaceSustainPedalActivate.setValue(PluginSettings.ActivateSustainPedaldefaultValue);
+	
+	// Use OpenGL set value.
+	btnSettingsInterfaceUseOpenGLRenderer.setValue(PluginSettings.UseOpenGLdefaultValue);
+	
+	// Dynamic UI Scaling set value.
+	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
+	
+	// Default Preload Size set value.
+	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
+	
+	// Buffer Size set value.
+	knbSettingsEngineBufferSize.setValue(PluginSettings.BufferSizedefaultValue);
+	
+	// Delete Duplicate Voices (Releases) set value.
+	btnSettingsEngineDeleteDuplicateVoicesRel.setValue(PluginSettings.DeleteDupVoicesRTdefaultValue);
+	
+	// Delete Duplicate Voices (Mic) set value.
+	btnSettingsEngineDeleteDuplicateVoicesMic.setValue(PluginSettings.DeleteDupVoicesMicdefaultValue);
+	
+	// Unload Samples With Mixer Channels set value.
+	btnSettingsEngineUnloadSamplesWidthMixerChannels.setValue(PluginSettings.UnloadSamplesWithMixerChannelsdefaultValue);
+	
+	// Select Drive Type set value.
+	knbSettingsEngineSetDriveType.setValue(PluginSettings.SetDriveTypedefaultValue);
+	
+}
+
+// Set parameters.
+inline function userSettingsLoader()
+{
+	
+	// Middle C set value.
+	knbSettingsInterfaceMiddleC.setValue(PluginSettings.MiddleCdefaultValue);
+	onknbSettingsInterfaceMiddleCControl(component, value);
+	
+	// Soft Pedal CC set value.
+	knbSettingsInterfaceSoftPedalCC.setValue(PluginSettings.SoftPedalCCdefaultValue);
+	
+	// Sost Pedal CC set value.
+	knbSettingsInterfaceSostenutoPedalCC.setValue(PluginSettings.SostenutoPedalCCdefaultValue);
+	
+	// Sus Pedal CC set value.
+	knbSettingsInterfaceSustainPedalCC.setValue(PluginSettings.SustainPedalCCdefaultValue);
+	
+	// Activate Sus Pedal set value.
+	btnSettingsInterfaceSustainPedalActivate.setValue(PluginSettings.ActivateSustainPedaldefaultValue);
+	
+	// Use OpenGL set value.
+	btnSettingsInterfaceUseOpenGLRenderer.setValue(PluginSettings.UseOpenGLdefaultValue);
+	onbtnSettingsInterfaceUseOpenGLRendererControl(component, value);
+	
+	// Dynamic UI Scaling set value.
+	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
+	onbtnSettingsInterfaceDynamicUIScalingControl(component, value);
+	
+	// Default Preload Size set value.
+	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
+	onknbSettingsEngineDefaultPreloadSizeControl(component, value);
+	
+	// Buffer Size set value.
+	knbSettingsEngineBufferSize.setValue(PluginSettings.BufferSizedefaultValue);
+	onknbSettingsEngineBufferSizeControl(component, value);
+	
+	// Delete Duplicate Voices (Releases) set value.
+	btnSettingsEngineDeleteDuplicateVoicesRel.setValue(PluginSettings.DeleteDupVoicesRTdefaultValue);
+	onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, value);
+	
+	// Delete Duplicate Voices (Mic) set value.
+	btnSettingsEngineDeleteDuplicateVoicesMic.setValue(PluginSettings.DeleteDupVoicesMicdefaultValue);
+	onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, value);
+	
+	// Unload Samples With Mixer Channels set value.
+	btnSettingsEngineUnloadSamplesWidthMixerChannels.setValue(PluginSettings.UnloadSamplesWithMixerChannelsdefaultValue);
+	
+	// Select Drive Type set value.
+	knbSettingsEngineSetDriveType.setValue(PluginSettings.SetDriveTypedefaultValue);
+	onknbSettingsEngineSetDriveTypeControl(component, value);
+	
+}
 
 /* EXAMPLE
 

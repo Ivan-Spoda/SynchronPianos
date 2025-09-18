@@ -1,5 +1,5 @@
 // Init.
-var MaxUp = 520 + 2;
+var MaxUp = 522;
 var MaxDoun = 550;
 
 const var pnlLoadingProgress = Content.addPanel("pnlLoadingProgress", 0, MaxDoun);
@@ -16,6 +16,7 @@ pnlLoadingProgress.set("borderRadius", 0);
 const var knbLoadingProgress = Content.addKnob("knbLoadingProgress", 0, 0); // default pos 550.
 knbLoadingProgress.set("width", 130);
 knbLoadingProgress.set("height", 10);
+knbLoadingProgress.set("enabled", false);
 const var knbLoadingProgressLaf = Content.createLocalLookAndFeel();
 knbLoadingProgress.setLocalLookAndFeel(knbLoadingProgressLaf);
 knbLoadingProgressLaf.registerFunction("drawRotarySlider", function(g, obj)
@@ -113,6 +114,27 @@ function loadingProgressOut()
   }
 };
 
+const var tmrRefreshPreloadingCallback = Engine.createTimerObject();
+
+// Refresh 
+tmrRefreshPreloadingCallback.setTimerCallback(function()
+{
+	if (tmrProgressRequest.isTimerRunning() == 0)
+	{
+		loadingProgressOut();
+		
+		if (tmrProgressRequest.isTimerRunning() == 0)
+		{
+			knbLoadingProgress.setValue(0);
+		}
+	}
+	else
+	{
+		loadingProgressIn();
+	}
+});
+tmrRefreshPreloadingCallback.startTimer(20);
+
 // Start preload callback.
 pnlLoadingProgress.setLoadingCallback(function(isPreloading)
 {
@@ -126,7 +148,6 @@ pnlLoadingProgress.setLoadingCallback(function(isPreloading)
 	{
 		pnlLoadingProgress.setValue(0);
 		loadingProgressOut();
-		knbLoadingProgress.setValue(0);
 		tmrProgressRequest.stopTimer();
 	}
 });

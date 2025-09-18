@@ -1,6 +1,5 @@
 // Includes...
 
-
 // Add TopHandler ui element.
 Content.addPanel("pnlTopHandler", 0, 0);
 const var pnlTopHandler = Content.getComponent("pnlTopHandler");
@@ -50,7 +49,3 @@ lblTopHandlerVersionLabel.set("fontStyle", "Light");
 lblTopHandlerVersionLabel.set("alignment", "bottomLeft");
 lblTopHandlerVersionLabel.set("fontSize", 8);
 lblTopHandlerVersionLabel.set("text", "1.230");
-
-
-
-
