@@ -27,7 +27,8 @@
   <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="8" itemColour="-2133930290"
              itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
              saveInPreset="0" useCustomPopup="1" fontName="Rajdhani" fontSize="17"
-             fontStyle="Regular" bgColour="0" textColour="0" text="" defaultValue="0"/>
+             fontStyle="Regular" bgColour="0" textColour="0" text="" defaultValue="0"
+             visible="0"/>
   <Component type="ScriptPanel" id="pnlVelocityMeterShadow" x="180" y="0"
              width="139" height="35" borderSize="0" borderRadius="5"/>
   <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="129"

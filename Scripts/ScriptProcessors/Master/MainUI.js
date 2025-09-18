@@ -1,4 +1,3 @@
-
 // Set screen proprt.
 var ScrW = 800;
 var ScrH = 545;
@@ -6,10 +5,22 @@ Content.makeFrontInterface(ScrW, ScrH);
 
 // Init.
 include("TopHandler.js");
+include("Keyboard.js");
 include("MainUI/VelocityMeter.js");
+include("MainUI/LoadingControl/LoadingControlProgressBar.js");
+include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
+include("MainUI/ButtonsControls/ResizeButtonObject.js");
 include("MainUI/ButtonsControls/SettingsButtonObject.js");
 include("MainUI/ButtonsControls/SettingsUIObject.js");
-include("MainUI/LoadingControl/LoadingControlProgressBar.js");
+
+// Declare settings path
+const var SettingsPath = "../PluginSettings.json";
+
+// Declare settings phase. [0 or 1].
+reg SettingsState;
+
+// Settings file name and container.
+reg PluginSettings;
 
 /*
 
@@ -86,8 +97,25 @@ tmrStopVelocityMeterRepaintTimers.setTimerCallback(function()
 
 updateByInit();
 
-// Load settings before init.
-SettingsValidation();
+// Load settings.
+PluginSettings = Engine.loadFromJSON(SettingsPath);
+
+// Check container. if contain nothing set Init state.
+if (PluginSettings == "")
+{
+	SettingsState = 0;
+
+}
+else
+{
+	SettingsState = 1;
+}
+
+// Initialize settings.
+validateSettings();
+
+// Load settings.
+settingsLoader();
 
 /* EXAMPLE
 

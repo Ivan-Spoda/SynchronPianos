@@ -1,8 +1,73 @@
-// Init
-include("MainUI/Logic/SettingsValidateObject.js");
-include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
-include("MainUI/ButtonsControls/ResizeButtonObject.js");
-include("Keyboard.js");
+// Init settings
+function validateSettings()
+{
+	if (SettingsState == 0)
+	{
+		// Write default settings.
+		defaultSettingsExporter();
+		
+		// And load settings. 
+		settingsLoader();
+	}
+	else
+	{	
+		// Just only load settings.
+		settingsLoader();
+	}
+}
+
+function defaultSettingsExporter()
+{
+	if (SettingsState == 0)
+	{
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.get("defaultValue"),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.get("defaultValue"), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.get("defaultValue"), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.get("defaultValue"),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.get("defaultValue"),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.get("defaultValue"),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.get("defaultValue"),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.get("defaultValue"),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.get("defaultValue"),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.get("defaultValue"),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.get("defaultValue"),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.get("defaultValue")};
+		
+		// Dump settings.
+		Engine.dumpAsJSON(PluginSettings, SettingsPath);
+	}
+}
+
+// Export user settings.
+function userSettingsExporter()
+{	
+	
+	if (SettingsState == 1)
+	{
+		
+		// Set values.
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.getValue(),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.getValue(), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.getValue(), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.getValue(), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.getValue(),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.getValue(),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.getValue(),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.getValue(),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.getValue(),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.getValue(),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.getValue(),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.getValue(),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.getValue()};
+			
+		// Dump settings.
+		Engine.dumpAsJSON(PluginSettings, SettingsPath);
+			
+	}
+}
 
 // Declare main panel WH variables.
 reg mainSettingsPanelWidth = 220 + 10;
@@ -424,6 +489,134 @@ const var btnSettingsEngineSetSamplesFolderLaf = Content.createLocalLookAndFeel(
 btnSettingsEngineSetSamplesFolder.setLocalLookAndFeel(btnSettingsEngineSetSamplesFolderLaf);
 
 
+
+////////////////////////////////////////////////////////////
+
+
+					// Settings part \\
+
+
+////////////////////////////////////////////////////////////
+
+
+
+inline function defaultSettingsExporter()
+{
+	if (SettingsState == 0)
+	{
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.get("defaultValue"),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.get("defaultValue"), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.get("defaultValue"), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.get("defaultValue"),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.get("defaultValue"),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.get("defaultValue"),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.get("defaultValue"),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.get("defaultValue"),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.get("defaultValue"),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.get("defaultValue"),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.get("defaultValue"),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.get("defaultValue")};
+		
+		// Dump settings.
+		Engine.dumpAsJSON(PluginSettings, SettingsPath);
+	}
+}
+
+// Export user settings.
+inline function userSettingsExporter()
+{	
+	
+	if (SettingsState == 1)
+	{
+		
+		// Set values.
+		PluginSettings = {
+			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.getValue(),
+			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.getValue(), 
+			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.getValue(), 
+			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.getValue(), 
+			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.getValue(),
+			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.getValue(),
+			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.getValue(),
+			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.getValue(),
+			"BufferSizedefaultValue": knbSettingsEngineBufferSize.getValue(),
+			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.getValue(),
+			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.getValue(),
+			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.getValue(),
+			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.getValue()};
+			
+		// Dump settings.
+		Engine.dumpAsJSON(PluginSettings, SettingsPath);
+			
+	}
+}
+
+// Set parameters.
+function settingsLoader()
+{
+	
+	// Middle C set value.
+	knbSettingsInterfaceMiddleC.setValue(PluginSettings.MiddleCdefaultValue);
+	knbSettingsInterfaceMiddleC.updateValueFromProcessorConnection();
+	onknbSettingsInterfaceMiddleCControl(component, value);
+	
+	// Soft Pedal CC set value.
+	knbSettingsInterfaceSoftPedalCC.setValue(PluginSettings.SoftPedalCCdefaultValue);
+	knbSettingsInterfaceSoftPedalCC.updateValueFromProcessorConnection();
+	
+	// Sost Pedal CC set value.
+	knbSettingsInterfaceSostenutoPedalCC.setValue(PluginSettings.SostenutoPedalCCdefaultValue);
+	knbSettingsInterfaceSostenutoPedalCC.updateValueFromProcessorConnection();
+	
+	// Sus Pedal CC set value.
+	knbSettingsInterfaceSustainPedalCC.setValue(PluginSettings.SustainPedalCCdefaultValue);
+	knbSettingsInterfaceSustainPedalCC.updateValueFromProcessorConnection();
+	
+	// Activate Sus Pedal set value.
+	btnSettingsInterfaceSustainPedalActivate.setValue(PluginSettings.ActivateSustainPedaldefaultValue);
+	
+	// Use OpenGL set value.
+	btnSettingsInterfaceUseOpenGLRenderer.setValue(PluginSettings.UseOpenGLdefaultValue);
+	btnSettingsInterfaceUseOpenGLRenderer.updateValueFromProcessorConnection();
+	onbtnSettingsInterfaceUseOpenGLRendererControl(component, value);
+	
+	// Dynamic UI Scaling set value.
+	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
+	btnSettingsInterfaceDynamicUIScaling.updateValueFromProcessorConnection();
+	onbtnSettingsInterfaceDynamicUIScalingControl(component, value);
+	
+	// Default Preload Size set value.
+	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
+	knbSettingsEngineDefaultPreloadSize.updateValueFromProcessorConnection();
+	onknbSettingsEngineDefaultPreloadSizeControl(component, value);
+	
+	// Buffer Size set value.
+	knbSettingsEngineBufferSize.setValue(PluginSettings.BufferSizedefaultValue);
+	onknbSettingsEngineBufferSizeControl(component, value);
+	
+	// Delete Duplicate Voices (Releases) set value.
+	btnSettingsEngineDeleteDuplicateVoicesRel.setValue(PluginSettings.DeleteDupVoicesRTdefaultValue);
+	onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, value);
+	
+	// Delete Duplicate Voices (Mic) set value.
+	btnSettingsEngineDeleteDuplicateVoicesMic.setValue(PluginSettings.DeleteDupVoicesMicdefaultValue);
+	onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, value);
+	
+	// Unload Samples With Mixer Channels set value.
+	btnSettingsEngineUnloadSamplesWidthMixerChannels.setValue(PluginSettings.UnloadSamplesWithMixerChannelsdefaultValue);
+	
+	// Select Drive Type set value.
+	knbSettingsEngineSetDriveType.setValue(PluginSettings.SetDriveTypedefaultValue);
+	onknbSettingsEngineSetDriveTypeControl(component, value);
+	
+	Console.print("It is out!");
+		
+}
+
+
+
 ////////////////////////////////////////////////////////////
 
 
@@ -431,7 +624,6 @@ btnSettingsEngineSetSamplesFolder.setLocalLookAndFeel(btnSettingsEngineSetSample
 
 
 ////////////////////////////////////////////////////////////
-
 
 
 
@@ -2036,7 +2228,7 @@ inline function onbtnMainSettingsHeaderInterfaceControl(component, value)
 	}
 	else
 	{
-		break;
+		return;
 	}
 	
 	userSettingsExporter();
@@ -2068,7 +2260,7 @@ inline function onbtnMainSettingsHeaderEngineControl(component, value)
 	}
 	else
 	{
-		break;
+		return;
 	}
 	
 	userSettingsExporter();
@@ -2096,7 +2288,7 @@ inline function onbtnMainSettingsHeaderDataControl(component, value)
 	}
 	else
 	{
-		break;
+		return;
 	}
 	
 	userSettingsExporter();
@@ -2297,121 +2489,18 @@ inline function onbtnSettingsEngineSetSamplesFolderControl(component, value)
 		});
 	}
 	
-	userSettingsExporter();
-	
 };
 Content.getComponent("btnSettingsEngineSetSamplesFolder").setControlCallback(onbtnSettingsEngineSetSamplesFolderControl);
 
-
-////////////////////////////////////////////////////////////
-
-
-				// Export settings part \\
-
-
-////////////////////////////////////////////////////////////
-
-
-
-inline function defaultSettingsExporter()
-{
-	if (SettingsState == 0)
-	{
-		PluginSettings = {
-			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.get("defaultValue"),
-			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.get("defaultValue"), 
-			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.get("defaultValue"), 
-			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.get("defaultValue"), 
-			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.get("defaultValue"),
-			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.get("defaultValue"),
-			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.get("defaultValue"),
-			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.get("defaultValue"),
-			"BufferSizedefaultValue": knbSettingsEngineBufferSize.get("defaultValue"),
-			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.get("defaultValue"),
-			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.get("defaultValue"),
-			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.get("defaultValue"),
-			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.get("defaultValue")};
-		
-		// Dump settings.
-		// Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
-	}
-}
-
-
-// Export user settings.
-inline function userSettingsExporter()
-{	
-
-	if (SettingsState == 1)
-	{
-		PluginSettings = {
-			"MiddleCdefaultValue": knbSettingsInterfaceMiddleC.getValue(),
-			"SoftPedalCCdefaultValue": knbSettingsInterfaceSoftPedalCC.getValue(), 
-			"SostenutoPedalCCdefaultValue": knbSettingsInterfaceSostenutoPedalCC.getValue(), 
-			"SustainPedalCCdefaultValue": knbSettingsInterfaceSustainPedalCC.getValue(), 
-			"ActivateSustainPedaldefaultValue": btnSettingsInterfaceSustainPedalActivate.getValue(),
-			"UseOpenGLdefaultValue": btnSettingsInterfaceUseOpenGLRenderer.getValue(),
-			"DynammicUIScalingdefaultValue": btnSettingsInterfaceDynamicUIScaling.getValue(),
-			"PreloadSizedefaultValue": knbSettingsEngineDefaultPreloadSize.getValue(),
-			"BufferSizedefaultValue": knbSettingsEngineBufferSize.getValue(),
-			"DeleteDupVoicesRTdefaultValue": btnSettingsEngineDeleteDuplicateVoicesRel.getValue(),
-			"DeleteDupVoicesMicdefaultValue": btnSettingsEngineDeleteDuplicateVoicesMic.getValue(),
-			"UnloadSamplesWithMixerChannelsdefaultValue": btnSettingsEngineUnloadSamplesWidthMixerChannels.getValue(),
-			"SetDriveTypedefaultValue": knbSettingsEngineSetDriveType.getValue()};
-		
-		// Dump settings.
-		Engine.dumpAsJSON(PluginSettings, PluginSettingsPath);
-	}
-}
-
 // Set parameters.
-inline function defaultSettingsLoader()
+function settingsLoader()
 {
 	
-	// Middle C set value.
-	knbSettingsInterfaceMiddleC.setValue(PluginSettings.MiddleCdefaultValue);
+	// Load settings file.
+	PluginSettings = Engine.loadFromJSON(SettingsPath);
 	
-	// Soft Pedal CC set value.
-	knbSettingsInterfaceSoftPedalCC.setValue(PluginSettings.SoftPedalCCdefaultValue);
-	
-	// Sost Pedal CC set value.
-	knbSettingsInterfaceSostenutoPedalCC.setValue(PluginSettings.SostenutoPedalCCdefaultValue);
-	
-	// Sus Pedal CC set value.
-	knbSettingsInterfaceSustainPedalCC.setValue(PluginSettings.SustainPedalCCdefaultValue);
-	
-	// Activate Sus Pedal set value.
-	btnSettingsInterfaceSustainPedalActivate.setValue(PluginSettings.ActivateSustainPedaldefaultValue);
-	
-	// Use OpenGL set value.
-	btnSettingsInterfaceUseOpenGLRenderer.setValue(PluginSettings.UseOpenGLdefaultValue);
-	
-	// Dynamic UI Scaling set value.
-	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
-	
-	// Default Preload Size set value.
-	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
-	
-	// Buffer Size set value.
-	knbSettingsEngineBufferSize.setValue(PluginSettings.BufferSizedefaultValue);
-	
-	// Delete Duplicate Voices (Releases) set value.
-	btnSettingsEngineDeleteDuplicateVoicesRel.setValue(PluginSettings.DeleteDupVoicesRTdefaultValue);
-	
-	// Delete Duplicate Voices (Mic) set value.
-	btnSettingsEngineDeleteDuplicateVoicesMic.setValue(PluginSettings.DeleteDupVoicesMicdefaultValue);
-	
-	// Unload Samples With Mixer Channels set value.
-	btnSettingsEngineUnloadSamplesWidthMixerChannels.setValue(PluginSettings.UnloadSamplesWithMixerChannelsdefaultValue);
-	
-	// Select Drive Type set value.
-	knbSettingsEngineSetDriveType.setValue(PluginSettings.SetDriveTypedefaultValue);
-	
-}
-
-// Set parameters.
-inline function userSettingsLoader()
-{
+	// Set impossible to save.
+	SettingsState = 0;
 	
 	// Middle C set value.
 	knbSettingsInterfaceMiddleC.setValue(PluginSettings.MiddleCdefaultValue);
@@ -2435,7 +2524,7 @@ inline function userSettingsLoader()
 	
 	// Dynamic UI Scaling set value.
 	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
-	onbtnSettingsInterfaceDynamicUIScalingControl(component, value);
+	onbtnSettingsInterfaceDynamicUIScalingControl;
 	
 	// Default Preload Size set value.
 	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
@@ -2460,6 +2549,8 @@ inline function userSettingsLoader()
 	knbSettingsEngineSetDriveType.setValue(PluginSettings.SetDriveTypedefaultValue);
 	onknbSettingsEngineSetDriveTypeControl(component, value);
 	
+	// Revert save future again.
+	SettingsState = 1;
 }
 
 /* EXAMPLE
