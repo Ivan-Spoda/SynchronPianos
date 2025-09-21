@@ -1,4 +1,4 @@
-// Includes...
+// Init.
 
 // Add TopHandler ui element.
 Content.addPanel("pnlTopHandler", 0, 0);
@@ -21,7 +21,7 @@ pnlTopHandler.setPaintRoutine(function(g)
 
 	// Draw top handler bg.
 	g.setColour(Colours.withAlpha(0xFFFFFF, 0.50));
-	g.fillRoundedRectangle([0, 0, this.getWidth(), this.getHeight() - 5], 10);
+	g.fillRoundedRectangle([0, 0, this.getWidth(), this.getHeight() - 5], {CornerSize: 10, Rounded: [0, 0, 1, 1]});
 });
 
 // Add TopHandlerInstrumentLabel and TopHandlerVersionLabel ui element.

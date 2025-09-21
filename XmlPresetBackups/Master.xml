@@ -9,13 +9,16 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptButton" id="btnSettingsObject" value="1.0"/>
+            <Control type="ScriptButton" id="btnSettingsObject" value="0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderAbout" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0"/>
-            <Control type="ScriptSlider" id="knbLoadingProgressBar" value="0.0"/>
             <Control type="ScriptSlider" id="knbLoadingProgress" value="0"/>
+            <Control type="ScriptButton" id="btnMissingSamplesClose" value="0.0"/>
+            <Control type="ScriptButton" id="btnSendReport" value="0.0"/>
+            <Control type="ScriptButton" id="btnAboutClose" value="0.0"/>
           </Content>
           <UIData Source="MasterUIData"/>
         </Processor>
@@ -51,7 +54,8 @@
                                  SkewFactor="0.4306765496730804" ID="Attack" Value="20.00000029802322"
                                  DefaultValue="50.0"/>
                       <Parameter MinValue="0.0" MaxValue="250.0" StepSize="0.1000000014901161"
-                                 SkewFactor="0.4306765496730804" ID="Release" Value="250.0" DefaultValue="50.0"/>
+                                 SkewFactor="0.4306765496730804" ID="Release" Value="15.00000022351742"
+                                 DefaultValue="50.0"/>
                       <Parameter MinValue="1.0" MaxValue="32.0" StepSize="0.1000000014901161"
                                  SkewFactor="0.2968033850193024" ID="Ratio" Value="1.0"/>
                       <Parameter MinValue="0.0" MaxValue="2.0" StepSize="1.0" ID="Sidechain" Value="0.0"/>

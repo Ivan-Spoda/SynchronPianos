@@ -8,7 +8,7 @@
 */
 
 // Change both-key spacing (white).
-reg KeySpacing = 1.2;
+reg KeySpacing = 1.20;
 
 // Change octave-mark visible.
 reg ShowOctaveMark = 1;

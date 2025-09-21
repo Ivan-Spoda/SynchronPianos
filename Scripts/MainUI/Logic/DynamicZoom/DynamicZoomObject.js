@@ -1,9 +1,7 @@
 // Init.
-const var ZoomPanel = Content.addPanel("pnlZoom", 0, 0);
+const var ZoomPanel = Content.addPanel("pnlZoom", 780, 5);
 ZoomPanel.set("width", 10);
 ZoomPanel.set("height", ZoomPanel.get("width"));
-ZoomPanel.set("x", Content.getInterfaceSize()[0] - ZoomPanel.get("width"));
-ZoomPanel.set("y", Content.getInterfaceSize()[1] - ZoomPanel.get("height"));
 ZoomPanel.set("allowCallbacks", "Clicks, Hover & Dragging");
 ZoomPanel.set("visible", false);
 const var MIN_ZOOM = 0.50;

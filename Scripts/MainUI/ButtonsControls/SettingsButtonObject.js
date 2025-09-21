@@ -7,6 +7,8 @@ btnSettingsObject.set("isMomentary", false);
 btnSettingsObject.set("enableMidiLearn", false);
 btnSettingsObject.set("defaultValue", 0);
 
+
+
 // Add settings icon by path.
 const var settingsIconPathData = Content.createPath(); // Icon from Phosphor. Icon name: gear. Settings: 32px, Regular.
 settingsIconPathData.loadFromData([110,109,221,126,38,68,242,141,129,67,108,221,126,38,68,242,141,129,67,108,242,200,37,68,10,151,129,67,108,123,19,37,68,80,178,129,67,108,236,94,36,68,176,223,129,67,108,186,171,35,68,14,31,130,67,108,87,250,34,68,65,112,130,67,108,52,75,34,68,22,211,

@@ -197,6 +197,18 @@ btnMainSettingsHeaderClose.set("defaultValue", 0);
 btnMainSettingsHeaderClose.set("enableMidiLearn", false);
 btnMainSettingsHeaderClose.set("saveInPreset", true);
 
+// "About" button.
+const var btnMainSettingsHeaderAbout = Content.addButton("btnMainSettingsHeaderAbout", 3 + 5, 3 + 5);
+btnMainSettingsHeaderAbout.set("width", 14);
+btnMainSettingsHeaderAbout.set("height", btnMainSettingsHeaderAbout.get("width"));
+const var btnMainSettingsHeaderAboutLaf = Content.createLocalLookAndFeel();
+btnMainSettingsHeaderAbout.setLocalLookAndFeel(btnMainSettingsHeaderAboutLaf);
+btnMainSettingsHeaderAbout.set("radioGroup", 0);
+btnMainSettingsHeaderAbout.set("isMomentary", true);
+btnMainSettingsHeaderAbout.set("defaultValue", 0);
+btnMainSettingsHeaderAbout.set("enableMidiLearn", false);
+btnMainSettingsHeaderAbout.set("saveInPreset", true);
+
 // "Interface" button.
 const var btnMainSettingsHeaderInterface = Content.addButton("btnMainSettingsHeaderInterface", 41 + 5, 24 + 5);
 btnMainSettingsHeaderInterface.set("width", 40);
@@ -498,7 +510,7 @@ btnSettingsEngineSetSamplesFolder.setLocalLookAndFeel(btnSettingsEngineSetSample
 
 ////////////////////////////////////////////////////////////
 
-
+/*
 
 inline function defaultSettingsExporter()
 {
@@ -615,7 +627,7 @@ function settingsLoader()
 		
 }
 
-
+*/
 
 ////////////////////////////////////////////////////////////
 
@@ -817,6 +829,56 @@ btnMainSettingsHeaderCloseLaf.registerFunction("drawToggleButton", function(g, o
 		// Draw button icon.
 		g.setColour(Colours.withAlpha(0x000000, 0.80));
 		g.fillPath(mainSettingsHeaderClosePath, mainSettingsHeaderCloseIconArea);
+	}
+});
+
+// Draw About button.
+btnMainSettingsHeaderAboutLaf.registerFunction("drawToggleButton", function(g, obj)
+{
+	// Declare assistant variables.
+	var mainSettingsHeaderAboutIconArea = [6.37, 3.56, 1.25, 6.88];
+	var mainSettingsHeaderAboutPath = Content.createPath(); // Icon from Phosphoricons. Icon Name: x. Icon Settings: 32px, Regular, #000000.
+	mainSettingsHeaderAboutPath.loadFromData([110,109,164,91,49,68,98,147,254,67,98,164,91,49,68,42,106,1,68,41,186,48,68,110,126,3,68,176,139,47,68,39,67,5,68,98,44,93,46,68,224,7,7,68,57,175,44,68,189,104,8,68,51,184,42,68,32,57,9,68,98,34,193,40,68,121,9,10,68,162,151,38,68,0,64,10,68,154,129,
+	36,68,195,213,9,68,98,146,107,34,68,143,107,9,68,14,129,32,68,89,101,8,68,9,0,31,68,84,228,6,68,98,4,127,29,68,79,99,5,68,216,120,28,68,203,120,3,68,154,14,28,68,195,98,1,68,98,92,164,27,68,118,153,254,67,228,218,27,68,118,70,250,67,72,171,28,68,84,88,
+	246,67,98,160,123,29,68,72,106,242,67,126,220,30,68,98,14,239,67,54,161,32,68,89,177,236,67,98,238,101,34,68,103,84,234,67,51,122,36,68,114,17,233,67,172,154,38,68,114,17,233,67,98,206,116,41,68,114,17,233,67,6,49,44,68,140,85,235,67,78,53,46,68,29,94,
+	239,67,98,150,57,48,68,172,102,243,67,164,91,49,68,30,223,248,67,164,91,49,68,98,147,254,67,99,109,172,154,38,68,138,206,200,67,98,188,7,40,68,138,206,200,67,223,101,41,68,136,172,199,67,253,103,42,68,53,168,197,67,98,38,106,43,68,248,163,195,67,40,251,
+	43,68,179,231,192,67,40,251,43,68,145,13,190,67,108,40,251,43,68,226,3,201,66,98,40,251,43,68,91,155,189,66,38,106,43,68,74,170,178,66,253,103,42,68,87,153,170,66,98,223,101,41,68,11,136,162,66,188,7,40,68,2,0,158,66,172,154,38,68,2,0,158,66,98,155,45,
+	37,68,2,0,158,66,120,207,35,68,11,136,162,66,90,205,34,68,87,153,170,66,98,48,203,33,68,74,170,178,66,48,58,33,68,91,155,189,66,48,58,33,68,226,3,201,66,108,48,58,33,68,145,13,190,67,98,48,58,33,68,179,231,192,67,48,203,33,68,248,163,195,67,90,205,34,
+	68,53,168,197,67,98,120,207,35,68,136,172,199,67,155,45,37,68,138,206,200,67,172,154,38,68,138,206,200,67,99,101,0,0]);
+	
+	if (!obj.down)
+	{
+		// Draw button bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillEllipse(obj.area);
+		
+		// Draw button icon.
+		g.setColour(Colours.withAlpha(0x000000, 0.50));
+		g.fillPath(mainSettingsHeaderAboutPath, mainSettingsHeaderAboutIconArea);
+	}
+	
+	// On button hover.
+	if (obj.over)
+	{
+		// Draw button bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillEllipse(obj.area);
+		
+		// Draw button icon.
+		g.setColour(Colours.withAlpha(0x000000, 0.50));
+		g.fillPath(mainSettingsHeaderAboutPath, mainSettingsHeaderAboutIconArea);
+	}
+	
+	// On button pressed.
+	if (obj.down)
+	{
+		// Draw button bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.50));
+		g.fillEllipse(obj.area);
+		
+		// Draw button icon.
+		g.setColour(Colours.withAlpha(0x000000, 0.80));
+		g.fillPath(mainSettingsHeaderAboutPath, mainSettingsHeaderAboutIconArea);
 	}
 });
 
@@ -2204,6 +2266,19 @@ inline function onbtnMainSettingsHeaderCloseControl(component, value)
 };
 Content.getComponent("btnMainSettingsHeaderClose").setControlCallback(onbtnMainSettingsHeaderCloseControl);
 
+// On About button.
+inline function onbtnMainSettingsHeaderAboutControl(component, value)
+{
+	if (value)
+	{
+		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
+		btnSettingsObject.setValue(0.0);
+		MainUI.set("enabled", false);
+		pnlAbout.fadeComponent(true, animationFadeTime);
+	}
+};
+Content.getComponent("btnMainSettingsHeaderAbout").setControlCallback(onbtnMainSettingsHeaderAboutControl);
+
 // On Interface button.
 inline function onbtnMainSettingsHeaderInterfaceControl(component, value)
 {
@@ -2349,7 +2424,7 @@ inline function onbtnSettingsInterfaceDynamicUIScalingControl(component, value)
 {
 	
 	// Now this settings only apply visibility for UI elements, later i planned to add future for this settings: Move other header controls.
-	if (value)
+	if (btnSettingsInterfaceDynamicUIScaling.getValue() == 1)
 	{
 		
 		// Hide static zoom control.
@@ -2437,7 +2512,7 @@ Content.getComponent("btnSettingsEngineDeleteDuplicateVoicesRel").setControlCall
 inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, value)
 {
 	
-	if (value)
+	if (btnSettingsEngineDeleteDuplicateVoicesMic.getValue() == 1)
 	{
 		for (i = 1; i < 14; i++)
 		{
@@ -2483,9 +2558,11 @@ inline function onbtnSettingsEngineSetSamplesFolderControl(component, value)
 	if (value)
 	{
 		
-		FileSystem.browseForDirectory(FileSystem.Documents, function(folderPath)
+		FileSystem.browseForDirectory(FileSystem.Documents, function(SamplesfolderPath)
 		{
-			Settings.setSampleFolder(folderPath);
+			Settings.setSampleFolder(SamplesfolderPath);
+			Engine.reloadAllSamples();
+			
 		});
 	}
 	
@@ -2524,7 +2601,7 @@ function settingsLoader()
 	
 	// Dynamic UI Scaling set value.
 	btnSettingsInterfaceDynamicUIScaling.setValue(PluginSettings.DynammicUIScalingdefaultValue);
-	onbtnSettingsInterfaceDynamicUIScalingControl;
+	onbtnSettingsInterfaceDynamicUIScalingControl(component, value);
 	
 	// Default Preload Size set value.
 	knbSettingsEngineDefaultPreloadSize.setValue(PluginSettings.PreloadSizedefaultValue);
