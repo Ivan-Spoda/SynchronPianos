@@ -4,18 +4,20 @@
   <Component type="ScriptPanel" id="MainUI" x="0.0" y="0.0" width="800.0"
              height="545.0" bgColour="0" itemColour2="4281348144" itemColour="4281348144"
              textColour="0" borderSize="0.0" borderRadius="10.0">
+    <Component type="ScriptPanel" id="MainBG" x="0" y="0" width="840" height="455"
+               borderSize="0" borderRadius="0" parentComponent="MainUI"/>
     <Component type="ScriptPanel" id="pnlTopHandler" x="0" y="0" width="800"
                height="40" itemColour="0" itemColour2="0" borderSize="0" bgColour="0"
                textColour="0" holdIsRightClick="0" popupOnRightClick="0" borderRadius="10"
                parentComponent="MainUI">
       <Component type="ScriptLabel" id="lblTopHandlerInstrumentLabel" x="5" y="0"
-                 text="SYNCHRON PIANOS" fontName="Boxed Round" fontStyle="Book"
+                 text="SYNCHRON PIANOS" fontName="Boxed Round Book" fontStyle="Book"
                  fontSize="25" width="180" height="32" alignment="left" editable="0"
                  textColour="-872415232" parentComponent="pnlTopHandler"/>
       <Component type="ScriptLabel" id="lblTopHandlerVersionLabel" x="5" y="0"
-                 width="30" height="35" editable="0" fontName="Inria Sans" fontStyle="Light"
-                 alignment="bottomLeft" fontSize="8" text="1.230" textColour="1275068416"
-                 parentComponent="pnlTopHandler"/>
+                 width="30" height="35" editable="0" fontName="Inria Sans Light"
+                 fontStyle="Light" alignment="bottomLeft" fontSize="8" text="1.230"
+                 textColour="1275068416" parentComponent="pnlTopHandler"/>
       <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="8" itemColour="-2133930290"
                  itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
                  saveInPreset="0" useCustomPopup="1" fontName="Rajdhani" fontSize="17"
@@ -120,11 +122,11 @@
     <Component type="ScriptPanel" id="pnlBottomHandler" x="0" y="525" height="20"
                width="800" parentComponent="MainUI">
       <Component type="ScriptLabel" id="lblPostVendorLabel" x="2" y="0" width="140"
-                 height="17" text="VIENNA SYMPHONIC LIBRARY" fontName="Boxed Round"
+                 height="17" text="VIENNA SYMPHONIC LIBRARY" fontName="Boxed Round Book"
                  fontSize="12" fontStyle="Book" editable="0" parentComponent="pnlBottomHandler"
                  alignment="left"/>
       <Component type="ScriptLabel" id="lblVoicesStatLabel" x="520" y="0" width="60"
-                 height="18" text="Voices: 0" fontName="Boxed Round" fontSize="12"
+                 height="18" text="Voices: 0" fontName="Boxed Round Book" fontSize="12"
                  fontStyle="Book" parentComponent="pnlBottomHandler"/>
       <Component type="ScriptPanel" id="pnlZoom" x="780" y="5" width="10" height="10"
                  allowCallbacks="Clicks, Hover &amp; Dragging" parentComponent="pnlBottomHandler"

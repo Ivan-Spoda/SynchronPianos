@@ -2458,11 +2458,8 @@ inline function onknbSettingsEngineDefaultPreloadSizeControl(component, value)
 {
 	
 	// Setings a default preload size.
-	for (i = 1; i < 14; i++)
-	{
-		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
-		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
-	}
+	Synth.getChildSynth("MicSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
+	Synth.getChildSynth("ReleaseSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
 	
 	userSettingsExporter();
 	
@@ -2473,11 +2470,8 @@ Content.getComponent("knbSettingsEngineDefaultPreloadSize").setControlCallback(o
 inline function onknbSettingsEngineBufferSizeControl(component, value)
 {
 	// Setings a default preload size.
-	for (i = 1; i < 14; i++)
-	{
-		Synth.getChildSynth("Mic" + i + "Samples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
-		Synth.getChildSynth("Mic" + i + "Releases").setAttribute(5, knbSettingsEngineBufferSize.getValue());
-	}
+	Synth.getChildSynth("MicSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
+	Synth.getChildSynth("ReleaseSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
 	
 	userSettingsExporter();
 	
@@ -2490,17 +2484,11 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, va
 	
 	if (btnSettingsEngineDeleteDuplicateVoicesRel.getValue() == 1)
 	{
-		for (i = 1; i < 14; i++)
-		{
-			Synth.getChildSynth("Mic" + i + "Releases").setAttribute(8, 3.00);
-		}
+		Synth.getChildSynth("ReleaseSamples").setAttribute(8, 3.00);
 	}
 	else
 	{
-		for (i = 1; i < 14; i++)
-		{
-			Synth.getChildSynth("Mic" + i + "Releases").setAttribute(8, 2.00);
-		}
+		Synth.getChildSynth("ReleaseSamples").setAttribute(8, 2.00);
 	}
 	
 	userSettingsExporter();
@@ -2514,17 +2502,11 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, va
 	
 	if (btnSettingsEngineDeleteDuplicateVoicesMic.getValue() == 1)
 	{
-		for (i = 1; i < 14; i++)
-		{
-			Synth.getChildSynth("Mic" + i + "Samples").setAttribute(8, 3.00);
-		}
+		Synth.getChildSynth("MicSamples").setAttribute(8, 3.00);
 	}
 	else
 	{
-		for (i = 1; i < 14; i++)
-		{
-			Synth.getChildSynth("Mic" + i + "Samples").setAttribute(8, 2.00);
-		}
+		Synth.getChildSynth("MicSamples").setAttribute(8, 2.00);
 	}
 	
 	userSettingsExporter();
@@ -2564,6 +2546,7 @@ inline function onbtnSettingsEngineSetSamplesFolderControl(component, value)
 			Engine.reloadAllSamples();
 			
 		});
+		
 	}
 	
 };

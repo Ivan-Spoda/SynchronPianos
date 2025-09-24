@@ -9,12 +9,12 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
-            <Control type="ScriptButton" id="btnSettingsObject" value="0"/>
+            <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderAbout" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1.0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0.0"/>
             <Control type="ScriptSlider" id="knbLoadingProgress" value="0"/>
             <Control type="ScriptButton" id="btnMissingSamplesClose" value="0.0"/>
             <Control type="ScriptButton" id="btnSendReport" value="0.0"/>
@@ -34,7 +34,15 @@
       <ChildProcessors>
         <Processor Type="ScriptFX" ID="Limit" Bypassed="0" NumDisplayBuffers="1">
           <ChildProcessors/>
-          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+          <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                         Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                         Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                         Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                         Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                         Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                         Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                         Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                         Send20="-1" Channel21="21" Send21="-1"/>
           <Content/>
           <Networks>
             <Network ID="limit" Version="0.0.0">
@@ -87,8 +95,8 @@
         <Processor Type="EffectChain" ID="FX" Bypassed="0">
           <ChildProcessors/>
         </Processor>
-        <Processor Type="SynthChain" ID="InstrumentsContainer" Bypassed="0" Gain="1.0"
-                   Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
+        <Processor Type="SynthChain" ID="InstrumentsHolder" Bypassed="0" Gain="1.0"
+                   Balance="0.0" VoiceLimit="512.0" KillFadeTime="20.0" IconColour="0">
           <ChildProcessors>
             <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
               <ChildProcessors/>
@@ -102,1688 +110,198 @@
             <Processor Type="EffectChain" ID="FX" Bypassed="0">
               <ChildProcessors/>
             </Processor>
-            <Processor Type="SynthChain" ID="RoomMix" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
+            <Processor Type="StreamingSampler" ID="MicSamples" Bypassed="0" Gain="1.0"
+                       Balance="0.0" VoiceLimit="128.0" KillFadeTime="20.0" IconColour="0"
+                       PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="128.0"
+                       SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
+                       OneShot="0.0" CrossfadeGroups="0.0" Purged="1.0" Reversed="0.0"
+                       NumChannels="11" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
+                       Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
+                       Group7Table="" SampleMapID="ConcertDMics">
               <ChildProcessors>
                 <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
                   <ChildProcessors/>
                 </Processor>
                 <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
+                  <ChildProcessors>
+                    <Processor Type="FlexAHDSR" ID="MicSamplesfAHDSR" Bypassed="0" Monophonic="0.0"
+                               Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
+                               Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5"
+                               DecayCurve="0.0" ReleaseCurve="0.5">
+                      <ChildProcessors/>
+                    </Processor>
+                  </ChildProcessors>
                 </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
+                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
                   <ChildProcessors/>
                 </Processor>
                 <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic1Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic1Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="ConcertDRoomMix">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic1GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic1Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="ConcertDRoomMixRT">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic1RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic1RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic1RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOL5h79rVn.7C.....itnV+......Wx00O...f+....9C.....">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
               </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+              <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                             Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                             Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                             Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                             Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                             Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                             Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                             Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                             Send20="-1" Channel21="21" Send21="-1"/>
+              <channels>
+                <channelData enabled="1" level="0.0" suffix="Mic1"/>
+                <channelData enabled="1" level="0.0" suffix="Mic10"/>
+                <channelData enabled="1" level="0.0" suffix="Mic11"/>
+                <channelData enabled="1" level="0.0" suffix="Mic2"/>
+                <channelData enabled="1" level="0.0" suffix="Mic3"/>
+                <channelData enabled="1" level="0.0" suffix="Mic4"/>
+                <channelData enabled="1" level="0.0" suffix="Mic5"/>
+                <channelData enabled="1" level="0.0" suffix="Mic6"/>
+                <channelData enabled="1" level="0.0" suffix="Mic7"/>
+                <channelData enabled="1" level="0.0" suffix="Mic8"/>
+                <channelData enabled="1" level="0.0" suffix="Mic9"/>
+              </channels>
             </Processor>
-            <Processor Type="SynthChain" ID="Condenser" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
+            <Processor Type="StreamingSampler" ID="ReleaseSamples" Bypassed="0" Gain="1.0"
+                       Balance="0.0" VoiceLimit="128.0" KillFadeTime="20.0" IconColour="0"
+                       PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="128.0"
+                       SamplerRepeatMode="3.0" RRGroupAmount="1.0" PitchTracking="1.0"
+                       OneShot="0.0" CrossfadeGroups="0.0" Purged="1.0" Reversed="0.0"
+                       NumChannels="11" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
+                       Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
+                       Group7Table="" SampleMapID="ConcertDReleases">
               <ChildProcessors>
                 <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
+                  <ChildProcessors>
+                    <Processor Type="ReleaseTrigger" ID="RTSamples" Bypassed="0">
+                      <ChildProcessors/>
+                      <Content>
+                        <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
+                        <Control type="ScriptSlider" id="Time" value="20.0"/>
+                        <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
+                      </Content>
+                    </Processor>
+                  </ChildProcessors>
                 </Processor>
                 <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
+                  <ChildProcessors>
+                    <Processor Type="FlexAHDSR" ID="ReleaseSamplesfAHDSR" Bypassed="0" Monophonic="0.0"
+                               Retrigger="1.0" Intensity="1.0" Attack="120.0" Hold="0.0" Decay="0.0"
+                               Sustain="1.0" Release="100.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5"
+                               DecayCurve="1.0" ReleaseCurve="0.5">
+                      <ChildProcessors/>
+                    </Processor>
+                    <Processor Type="KeyNumber" ID="NoteModRT" Bypassed="0" Intensity="1.0"
+                               MidiTableData="72..........9C...vOoK5J9....9C...vOL5h79f2vO7id7GFOFcQV+.........3O...f+.........vO...f+....9C.....">
+                      <ChildProcessors/>
+                    </Processor>
+                  </ChildProcessors>
                 </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
+                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
                   <ChildProcessors/>
                 </Processor>
                 <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic2Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic2Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic2GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic2Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic2RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic2RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic2RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOL5h79rVn.7C.....itnV+......Wx00O...f+....9C.....">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
               </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+              <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                             Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                             Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                             Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                             Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                             Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                             Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                             Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                             Send20="-1" Channel21="21" Send21="-1"/>
+              <channels>
+                <channelData enabled="1" level="-100.0" suffix="RT1"/>
+                <channelData enabled="1" level="-100.0" suffix="RT10"/>
+                <channelData enabled="1" level="-100.0" suffix="RT11"/>
+                <channelData enabled="1" level="-100.0" suffix="RT2"/>
+                <channelData enabled="1" level="-100.0" suffix="RT3"/>
+                <channelData enabled="1" level="-100.0" suffix="RT4"/>
+                <channelData enabled="1" level="-100.0" suffix="RT5"/>
+                <channelData enabled="1" level="-100.0" suffix="RT6"/>
+                <channelData enabled="1" level="-100.0" suffix="RT7"/>
+                <channelData enabled="1" level="-100.0" suffix="RT8"/>
+                <channelData enabled="1" level="-100.0" suffix="RT9"/>
+              </channels>
             </Processor>
-            <Processor Type="SynthChain" ID="Ribbon" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
+            <Processor Type="StreamingSampler" ID="PedalNoiseSamples" Bypassed="0" Gain="1.0"
+                       Balance="0.0" VoiceLimit="2.0" KillFadeTime="20.0" IconColour="0"
+                       PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="2.0" SamplerRepeatMode="3.0"
+                       RRGroupAmount="1.0" PitchTracking="1.0" OneShot="1.0" CrossfadeGroups="0.0"
+                       Purged="1.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
+                       Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
+                       Group5Table="" Group6Table="" Group7Table="" SampleMapID="ConcertDPedalNoise">
               <ChildProcessors>
                 <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
                   <ChildProcessors/>
                 </Processor>
                 <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
                   <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic3Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                    <Processor Type="SimpleEnvelope" ID="PedEnv" Bypassed="0" Monophonic="0.0"
+                               Retrigger="1.0" Intensity="1.0" Attack="0.0" Release="0.0" LinearMode="1.0">
                       <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                        <Processor Type="ModulatorChain" ID="Attack Time Modulation" Bypassed="0"
+                                   Intensity="1.0">
                           <ChildProcessors/>
                         </Processor>
                       </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
                     </Processor>
                   </ChildProcessors>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic3Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic3GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic3Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic3RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic3RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic3RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Tube" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
+                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
                   <ChildProcessors/>
                 </Processor>
                 <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic4Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic4Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic4GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
-                <Processor Type="StreamingSampler" ID="Mic4Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic4RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic4RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic4RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
+                <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
+                  <ChildProcessors/>
                 </Processor>
               </ChildProcessors>
               <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Mid1" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic5Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic5Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic5GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic5Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic5RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic5RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic5RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Mid2" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic6Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic6Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic6GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic6Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic6RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic6RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic6RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Main" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic7Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic7Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic7GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic7Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic7RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic7RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic7RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="MainC" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic8CSettings" Bypassed="0" Gain="0.0"
-                               Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic8Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic8GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic8Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic8RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic8RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic8RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Surround" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic9Settings" Bypassed="0" Gain="0.0" Delay="0.0"
-                               Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic9Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic9GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic9Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic9RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic9RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic9RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="High" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic10Settings" Bypassed="0" Gain="0.0"
-                               Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic10Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic10GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic10Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic10RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic10RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic10RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="HighSur" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic11Settings" Bypassed="0" Gain="0.0"
-                               Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic11Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic11GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic11Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic11RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic11RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic11RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Close1" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic11hSurSettings" Bypassed="0" Gain="0.0"
-                               Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic12Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic12GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic12Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic12RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic12RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic11RTNoteNumberMod2" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-            </Processor>
-            <Processor Type="SynthChain" ID="Close2" Bypassed="0" Gain="1.0" Balance="0.0"
-                       VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0">
-              <ChildProcessors>
-                <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="1" Intensity="0.0">
-                  <ChildProcessors/>
-                </Processor>
-                <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                  <ChildProcessors>
-                    <Processor Type="SimpleGain" ID="Mic13Settings" Bypassed="0" Gain="0.0"
-                               Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
-                      <ChildProcessors>
-                        <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                    </Processor>
-                  </ChildProcessors>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic13Samples" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="256.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="256.0"
-                           SamplerRepeatMode="2.0" RRGroupAmount="1.0" PitchTracking="1.0"
-                           OneShot="0.0" CrossfadeGroups="0.0" Purged="0.0" Reversed="0.0"
-                           NumChannels="1" UseStaticMatrix="0.0" Group0Table="" Group1Table=""
-                           Group2Table="" Group3Table="" Group4Table="" Group5Table="" Group6Table=""
-                           Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic13GainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="1.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="500.0" Mode="1.0" AttackLevel="1.0" AttackCurve="1.0"
-                                   DecayCurve="0.0" ReleaseCurve="0.5">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-                <Processor Type="StreamingSampler" ID="Mic13Releases" Bypassed="0" Gain="1.0"
-                           Balance="0.0" VoiceLimit="32.0" KillFadeTime="20.0" IconColour="0"
-                           PreloadSize="8192.0" BufferSize="4096.0" VoiceAmount="32.0" SamplerRepeatMode="3.0"
-                           RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
-                           Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
-                           Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
-                           Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
-                  <ChildProcessors>
-                    <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors>
-                        <Processor Type="ReleaseTrigger" ID="Mic13RTScript" Bypassed="0">
-                          <ChildProcessors/>
-                          <Content>
-                            <Control type="ScriptButton" id="TimeAttenuate" value="1.0"/>
-                            <Control type="ScriptSlider" id="Time" value="20.0"/>
-                            <Control type="ScriptTable" id="TimeTable" value="0.0" data="24..........9C...vO...f+.........3O"/>
-                          </Content>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors>
-                        <Processor Type="FlexAHDSR" ID="Mic13RTGainEnv" Bypassed="0" Monophonic="0.0"
-                                   Retrigger="1.0" Intensity="1.0" Attack="150.0" Hold="0.0" Decay="0.0"
-                                   Sustain="1.0" Release="0.0" Mode="1.0" AttackLevel="1.0" AttackCurve="0.5066666603088379"
-                                   DecayCurve="0.0" ReleaseCurve="0.0">
-                          <ChildProcessors/>
-                        </Processor>
-                        <Processor Type="KeyNumber" ID="Mic13RTNoteNumberMod" Bypassed="0" Intensity="1.0"
-                                   MidiTableData="60..........9C...vOunKJ9....9C...vOcQW79HyZg5StuMhOcQWV+......Wx00O...f+.....PmfV0O">
-                          <ChildProcessors/>
-                        </Processor>
-                      </ChildProcessors>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="PitchModulation" Bypassed="0" Intensity="0.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="EffectChain" ID="FX" Bypassed="0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Sample Start" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                    <Processor Type="ModulatorChain" ID="Group Fade" Bypassed="0" Intensity="1.0">
-                      <ChildProcessors/>
-                    </Processor>
-                  </ChildProcessors>
-                  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
-                  <channels>
-                    <channelData enabled="1" level="0.0" suffix=""/>
-                  </channels>
-                </Processor>
-              </ChildProcessors>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+              <channels>
+                <channelData enabled="1" level="0.0" suffix=""/>
+              </channels>
             </Processor>
           </ChildProcessors>
-          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+          <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                         Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                         Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                         Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                         Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                         Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                         Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                         Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                         Send20="-1" Channel21="21" Send21="-1"/>
         </Processor>
       </ChildProcessors>
-      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+      <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                     Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                     Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                     Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                     Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                     Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                     Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                     Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                     Send20="-1" Channel21="21" Send21="-1"/>
     </Processor>
     <Processor Type="SendContainer" ID="GlobalSend" Bypassed="0" Gain="1.0"
                Balance="1.0" VoiceLimit="1.0" KillFadeTime="1.0" IconColour="0">
@@ -1803,20 +321,44 @@
                        DelayTimeRight="0.0" FeedbackLeft="0.0" FeedbackRight="0.0" LowPassFreq="20000.0"
                        HiPassFreq="40.0" Mix="1.0" TempoSync="0.0">
               <ChildProcessors/>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+              <RoutingMatrix NumSourceChannels="12" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                             Channel2="-1" Send2="-1" Channel3="-1" Send3="-1" Channel4="-1"
+                             Send4="-1" Channel5="-1" Send5="-1" Channel6="-1" Send6="-1"
+                             Channel7="-1" Send7="-1" Channel8="-1" Send8="-1" Channel9="-1"
+                             Send9="-1" Channel10="-1" Send10="-1" Channel11="-1" Send11="-1"/>
             </Processor>
             <Processor Type="SimpleReverb" ID="GlobalReverb" Bypassed="0" RoomSize="0.5"
                        Damping="0.0" WetLevel="0.5" DryLevel="0.5" Width="1.0" FreezeMode="0.1000000014901161">
               <ChildProcessors/>
-              <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+              <RoutingMatrix NumSourceChannels="12" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                             Channel2="-1" Send2="-1" Channel3="-1" Send3="-1" Channel4="-1"
+                             Send4="-1" Channel5="-1" Send5="-1" Channel6="-1" Send6="-1"
+                             Channel7="-1" Send7="-1" Channel8="-1" Send8="-1" Channel9="-1"
+                             Send9="-1" Channel10="-1" Send10="-1" Channel11="-1" Send11="-1"/>
             </Processor>
           </ChildProcessors>
         </Processor>
       </ChildProcessors>
-      <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+      <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                     Channel2="2" Send2="-1" Channel3="3" Send3="-1" Channel4="4"
+                     Send4="-1" Channel5="5" Send5="-1" Channel6="6" Send6="-1" Channel7="7"
+                     Send7="-1" Channel8="8" Send8="-1" Channel9="9" Send9="-1" Channel10="10"
+                     Send10="-1" Channel11="11" Send11="-1" Channel12="12" Send12="-1"
+                     Channel13="13" Send13="-1" Channel14="14" Send14="-1" Channel15="15"
+                     Send15="-1" Channel16="16" Send16="-1" Channel17="17" Send17="-1"
+                     Channel18="18" Send18="-1" Channel19="19" Send19="-1" Channel20="20"
+                     Send20="-1" Channel21="21" Send21="-1"/>
     </Processor>
   </ChildProcessors>
-  <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+  <RoutingMatrix NumSourceChannels="22" Channel0="0" Send0="-1" Channel1="1" Send1="-1"
+                 Channel2="0" Send2="-1" Channel3="1" Send3="-1" Channel4="0"
+                 Send4="-1" Channel5="1" Send5="-1" Channel6="0" Send6="-1" Channel7="1"
+                 Send7="-1" Channel8="0" Send8="-1" Channel9="1" Send9="-1" Channel10="0"
+                 Send10="-1" Channel11="1" Send11="-1" Channel12="0" Send12="-1"
+                 Channel13="1" Send13="-1" Channel14="0" Send14="-1" Channel15="1"
+                 Send15="-1" Channel16="0" Send16="-1" Channel17="1" Send17="-1"
+                 Channel18="0" Send18="-1" Channel19="1" Send19="-1" Channel20="0"
+                 Send20="-1" Channel21="1" Send21="-1"/>
   <macro_controls>
     <macro name="Macro 1" value="0.0" midi_cc="-1"/>
     <macro name="Macro 2" value="0.0" midi_cc="-1"/>

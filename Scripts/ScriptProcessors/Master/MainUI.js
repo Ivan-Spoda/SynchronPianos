@@ -3,9 +3,74 @@ var ScrW = 800;
 var ScrH = 545;
 Content.makeFrontInterface(ScrW, ScrH);
 
+// Load fonts. Rajdhani FF.
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Regular.ttf", "Rajdhani");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Bold.ttf", "Rajdhani Bold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Light.ttf", "Rajdhani Light");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Medium.ttf", "Rajdhani Medium");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-SemiBold.ttf", "Rajdhani SemiBold");
+
+// Source Sans Pro FF.
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-Regular.ttf", "Source Sans Pro");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-Black.ttf", "Source Sans Pro Black");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-BlackItalic.ttf", "Source Sans Pro BlackItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-Bold.ttf", "Source Sans Pro Bold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-BoldItalic.ttf", "Source Sans Pro BoldItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-ExtraLight.ttf", "Source Sans Pro ExtraLight");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-ExtraLightItalic.ttf", "Source Sans Pro ExtraLightItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-Italic.ttf", "Source Sans Pro Italic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-Light.ttf", "Source Sans Pro Light");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-LightItalic.ttf", "Source Sans Pro LightItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-SemiBold.ttf", "Source Sans Pro SemiBold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/SourceSansPro-SemiBoldItalic.ttf", "Source Sans Pro SemiBoldItalic");
+
+// Boxed Round FF.
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRound.ttf", "Boxed Round");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundBold.ttf", "Boxed Round Bold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundBoldItalic.ttf", "Boxed Round BoldItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundBook.ttf", "Boxed Round Book");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundBookItalic.ttf", "Boxed Round BookItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundExtralight.ttf", "Boxed Round Extralight");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundExtralightItalic.ttf", "Boxed Round ExtralightItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundHeavy.ttf", "Boxed Round Heavy");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundHeavyItalic.ttf", "Boxed Round HeavyItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundItalic.ttf", "Boxed Round Italic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundLight.ttf", "Boxed Round Light");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundLightItalic.ttf", "Boxed Round LightItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundMedium.ttf", "Boxed Round Medium");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundMediumItalic.ttf", "Boxed Round MediumItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundSemibold.ttf", "Boxed Round SemiBold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundSemiboldItalic.ttf", "Boxed Round SemiboldItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundThin.ttf", "Boxed Round Thin");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/BoxedRoundThinItalic.ttf", "Boxed Round ThinItalic");
+
+// Inria Sans FF.
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Regular.ttf", "Inria Sans");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Bold.ttf", "Inria Sans Bold");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-BoldItalic.ttf", "Inria Sans BoldItalic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Italic.ttf", "Inria Sans Italic");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Light.ttf", "Inria Sans Light");
+Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-LightItalic.ttf", "Inria Sans LightItalic");
+
 // Get Main Ui panel.
 const var MainUI = Content.getComponent("MainUI");
 MainUI.set("enabled", true);
+
+// Add wallpaper.
+const var MainBG = Content.addPanel("MainBG", 0, 0);
+MainBG.set("width", 840);
+MainBG.set("height", 455);
+MainBG.set("borderSize", 0);
+MainBG.set("borderRadius", 0);
+
+// Declare Mics sampler.
+const var MicSamples = Synth.getChildSynth("MicSamples");
+
+// Declare Releases sampler.
+const var ReleaseSamples = Synth.getChildSynth("ReleaseSamples");
+
+// Declare PedNoise sampler.
+const var PedalNoiseSamples = Synth.getChildSynth("PedalNoiseSamples");
 
 // Init.
 include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
