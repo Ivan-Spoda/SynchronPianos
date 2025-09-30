@@ -29,7 +29,7 @@
   <UseRawFrontend value="No"/>
   <ExpansionType value="Disabled"/>
   <EncryptionKey value=""/>
-  <LinkExpansionsToProject value="No"/>
+  <LinkExpansionsToProject value="0"/>
   <ReadOnlyFactoryPresets value="No"/>
   <ForceStereoOutput value="No"/>
   <AdminPermissions value="No"/>

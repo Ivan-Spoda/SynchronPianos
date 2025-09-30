@@ -161,13 +161,17 @@ btnSettingsObjectLaf.registerFunction("drawToggleButton", function(g, obj)
 	settingsButtonShadowPath.addRoundedRectangle(obj.area, 5);
 	
 	// Draw shadow.
+	g.beginLayer(false);
 	g.drawDropShadowFromPath(settingsButtonShadowPath, settingsButtonArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+	g.applyMask(settingsButtonShadowPath, settingsButtonArea, true);
+	g.endLayer();
+	
 	
 	if (obj.value == false)
 	{
 	
 		// Draw button bg.
-		g.setColour(Colours.withAlpha(0xcecece, 0.50));
+		g.setColour(Colours.withAlpha(0xcecece, 0.20));
 		g.fillRoundedRectangle(settingsButtonArea, 5);
 		
 		// Draw button icon.
@@ -221,11 +225,11 @@ inline function onbtnSettingsObjectControl(component, value)
 
 	if (value)
 	{	
-		pnlMainSettingsPanel.fadeComponent(true, animationFadeTime);
+		pnlMainSettingsPanel.fadeComponent(true, App.animationFadeTime);
 	}
 	else
 	{	
-		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
+		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
 	}
 	
 };

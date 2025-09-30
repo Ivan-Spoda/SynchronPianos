@@ -116,7 +116,7 @@ function loadingProgressIn()
 {
   if (pnlLoadingProgress.get("y") == MaxDoun) // -12 to 550
   {
-    loadProgressAnimationIn.startTimer(20);
+    loadProgressAnimationIn.startTimer(11);
   }
 };
 
@@ -125,7 +125,7 @@ function loadingProgressOut()
 {
   if (pnlLoadingProgress.get("y") == MaxUp) // 10 to 520
   {
-    loadProgressAnimationOut.startTimer(20);
+    loadProgressAnimationOut.startTimer(11);
   }
 };
 
@@ -148,7 +148,7 @@ tmrRefreshPreloadingCallback.setTimerCallback(function()
 		loadingProgressIn();
 	}
 });
-tmrRefreshPreloadingCallback.startTimer(20);
+tmrRefreshPreloadingCallback.startTimer(11);
 
 // Start preload callback.
 pnlLoadingProgress.setLoadingCallback(function(isPreloading)
@@ -157,7 +157,7 @@ pnlLoadingProgress.setLoadingCallback(function(isPreloading)
 	{
 		pnlLoadingProgress.setValue(1);
 		loadingProgressIn();
-		tmrProgressRequest.startTimer(20);
+		tmrProgressRequest.startTimer(11);
 	}
 	else
 	{

@@ -5,11 +5,18 @@
              height="545.0" bgColour="0" itemColour2="4281348144" itemColour="4281348144"
              textColour="0" borderSize="0.0" borderRadius="10.0">
     <Component type="ScriptPanel" id="MainBG" x="0" y="0" width="840" height="455"
-               borderSize="0" borderRadius="0" parentComponent="MainUI"/>
+               borderSize="0" borderRadius="0" parentComponent="MainUI" holdIsRightClick="0"
+               popupOnRightClick="0" bgColour="0" itemColour="0" itemColour2="0"
+               textColour="0">
+      <Component type="ScriptImage" id="imgBg" x="0.0" y="0.0" width="830.0" height="455.0"
+                 parentComponent="MainBG" visible="0" popupOnRightClick="0"/>
+    </Component>
     <Component type="ScriptPanel" id="pnlTopHandler" x="0" y="0" width="800"
                height="40" itemColour="0" itemColour2="0" borderSize="0" bgColour="0"
                textColour="0" holdIsRightClick="0" popupOnRightClick="0" borderRadius="10"
                parentComponent="MainUI">
+      <Component type="ScriptPanel" id="pnlVelocityHistogram" x="180" y="0" width="138"
+                 height="35" parentComponent="pnlTopHandler"/>
       <Component type="ScriptLabel" id="lblTopHandlerInstrumentLabel" x="5" y="0"
                  text="SYNCHRON PIANOS" fontName="Boxed Round Book" fontStyle="Book"
                  fontSize="25" width="180" height="32" alignment="left" editable="0"
@@ -23,10 +30,6 @@
                  saveInPreset="0" useCustomPopup="1" fontName="Rajdhani" fontSize="17"
                  fontStyle="Regular" bgColour="0" textColour="0" text="" defaultValue="0"
                  parentComponent="pnlTopHandler"/>
-      <Component type="ScriptPanel" id="pnlVelocityMeterShadow" x="180" y="0"
-                 width="139" height="35" borderSize="0" borderRadius="5" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptPanel" id="pnlVelocityMeter" x="185" y="5" width="129"
-                 height="25" borderSize="0" borderRadius="5" parentComponent="pnlTopHandler"/>
       <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
                  height="35" enableMidiLearn="0" parentComponent="pnlTopHandler"/>
     </Component>

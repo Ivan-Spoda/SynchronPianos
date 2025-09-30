@@ -647,11 +647,20 @@ pnlMainSettingsPanel.setPaintRoutine(function(g)
 	var mainSettingsPaneelCornersData = 10;
 	var mainSettingsPanelBgArea = [this.getLocalBounds(0)[0] + 5, this.getLocalBounds(0)[1] + 5, this.getLocalBounds(0)[2] - 5 * 2, this.getLocalBounds(0)[3] - 5 * 2];
 	var mainSettingsPanelShadowsRadius = 2;
-	
-	// Draw shadows.
 	var mainSettingsPanelShadowArea = Content.createPath();
 	mainSettingsPanelShadowArea.addRoundedRectangle(mainSettingsPanelBgArea, mainSettingsPaneelCornersData);
+	
+	// Draw blur.
+	g.beginLayer(true);
+	g.gaussianBlur(App.blurAm);
+	g.applyMask(mainSettingsPanelShadowArea, [mainSettingsPanelBgArea[1] * Settings.getZoomLevel(), mainSettingsPanelBgArea[1] * Settings.getZoomLevel(), mainSettingsPanelBgArea[2] * Settings.getZoomLevel(), mainSettingsPanelBgArea[3] * Settings.getZoomLevel()], false);
+	g.endLayer();
+	
+	// Draw shadows.
+	g.beginLayer(false);
 	g.drawDropShadowFromPath(mainSettingsPanelShadowArea, mainSettingsPanelBgArea, Colours.withAlpha(0x000000, 0.25), mainSettingsPanelShadowsRadius, [0, 0]);
+	g.applyMask(mainSettingsPanelShadowArea, [mainSettingsPanelBgArea[1] * Settings.getZoomLevel(), mainSettingsPanelBgArea[1] * Settings.getZoomLevel(), mainSettingsPanelBgArea[2] * Settings.getZoomLevel(), mainSettingsPanelBgArea[3] * Settings.getZoomLevel()], true);
+	g.endLayer();
 	
 	// Draw bg.
 	g.setColour(Colours.withAlpha(0xCECECE, 0.50));
@@ -667,10 +676,10 @@ mainSettingsHeader.setPaintRoutine(function(g)
  	var mainSettingsHeaderCornersData = 5;
  	var mainSettingsHeaderBgArea = [this.getLocalBounds(0)[0] + 5, this.getLocalBounds(0)[1] + 5, this.getLocalBounds(0)[2] - 5 * 2, this.getLocalBounds(0)[3] - 5 * 2];
  	var mainSettingsHeaderShadowsRadius = 2;
- 	
- 	// Draw shadows.
  	var mainSettingsHeaderShadowArea = Content.createPath();
 	mainSettingsHeaderShadowArea.addRoundedRectangle(mainSettingsHeaderBgArea, mainSettingsHeaderCornersData);
+ 	
+ 	// Draw shadows.
 	g.drawDropShadowFromPath(mainSettingsHeaderShadowArea, mainSettingsHeaderBgArea, Colours.withAlpha(0x000000, 0.25), mainSettingsHeaderShadowsRadius, [0, 0]);
 	
 	// Draw bg.
@@ -699,10 +708,10 @@ pnlMainInterfaceSettings.setPaintRoutine(function(g)
 	var mainInterfaceSettingsCornersData = 5;
 	var mainInterfaceSettingsBgArea = [this.getLocalBounds(0)[0] + 5, this.getLocalBounds(0)[1] + 5, this.getLocalBounds(0)[2] - 5 * 2, this.getLocalBounds(0)[3] - 5 * 2];
 	var mainInterfaceSettingsShadowsRadius = 2;
-	  	
-	// Draw shadows.
 	var mainInterfaceSettingsShadowArea = Content.createPath();
 	mainInterfaceSettingsShadowArea.addRoundedRectangle(mainInterfaceSettingsBgArea, mainInterfaceSettingsCornersData);
+	  	
+	// Draw shadows.
 	g.drawDropShadowFromPath(mainInterfaceSettingsShadowArea, mainInterfaceSettingsBgArea, Colours.withAlpha(0x000000, 0.25), mainInterfaceSettingsShadowsRadius, [0, 0]);
 	 	
 	// Draw bg.
@@ -2258,7 +2267,7 @@ inline function onbtnMainSettingsHeaderCloseControl(component, value)
 	// Close settings if value abs.
 	if (value)
 	{
-		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
+		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
 		btnSettingsObject.setValue(0);
 		userSettingsExporter();
 	}
@@ -2271,10 +2280,10 @@ inline function onbtnMainSettingsHeaderAboutControl(component, value)
 {
 	if (value)
 	{
-		pnlMainSettingsPanel.fadeComponent(false, animationFadeTime);
+		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
 		btnSettingsObject.setValue(0.0);
-		MainUI.set("enabled", false);
-		pnlAbout.fadeComponent(true, animationFadeTime);
+		Controls.MainUI.set("enabled", false);
+		Controls.pnlAbout.fadeComponent(true, App.animationFadeTime);
 	}
 };
 Content.getComponent("btnMainSettingsHeaderAbout").setControlCallback(onbtnMainSettingsHeaderAboutControl);
@@ -2458,8 +2467,11 @@ inline function onknbSettingsEngineDefaultPreloadSizeControl(component, value)
 {
 	
 	// Setings a default preload size.
-	Synth.getChildSynth("MicSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
-	Synth.getChildSynth("ReleaseSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
+	for (i = 0; i < 13; i++)
+	{
+		App.MicSamples[i].setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
+	}
+	//Synth.getChildSynth("ReleaseSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
 	
 	userSettingsExporter();
 	
@@ -2470,8 +2482,11 @@ Content.getComponent("knbSettingsEngineDefaultPreloadSize").setControlCallback(o
 inline function onknbSettingsEngineBufferSizeControl(component, value)
 {
 	// Setings a default preload size.
-	Synth.getChildSynth("MicSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
-	Synth.getChildSynth("ReleaseSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
+	for (i = 0; i < 13; i++)
+	{
+		App.MicSamples[i].setAttribute(5, knbSettingsEngineBufferSize.getValue());
+	}
+	//Synth.getChildSynth("ReleaseSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
 	
 	userSettingsExporter();
 	
@@ -2484,11 +2499,11 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesRelControl(component, va
 	
 	if (btnSettingsEngineDeleteDuplicateVoicesRel.getValue() == 1)
 	{
-		Synth.getChildSynth("ReleaseSamples").setAttribute(8, 3.00);
+		//Synth.getChildSynth("ReleaseSamples").setAttribute(8, 1.00);
 	}
 	else
 	{
-		Synth.getChildSynth("ReleaseSamples").setAttribute(8, 2.00);
+		//Synth.getChildSynth("ReleaseSamples").setAttribute(8, 2.00);
 	}
 	
 	userSettingsExporter();
@@ -2502,11 +2517,21 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, va
 	
 	if (btnSettingsEngineDeleteDuplicateVoicesMic.getValue() == 1)
 	{
-		Synth.getChildSynth("MicSamples").setAttribute(8, 3.00);
+	
+		for (i = 0; i < 13; i++)
+		{
+			App.MicSamples[i].setAttribute(8, 1.00);
+		}
+
 	}
 	else
 	{
-		Synth.getChildSynth("MicSamples").setAttribute(8, 2.00);
+	
+		for (i = 0; i < 13; i++)
+		{
+			App.MicSamples[i].setAttribute(8, 2.00);
+		}
+		
 	}
 	
 	userSettingsExporter();

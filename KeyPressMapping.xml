@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<KEYMAPPINGS basedOnDefaults="1">
+  <MAPPING commandId="12" description="Show Autocomplete ($show_autocomplete)"
+           key="ctrl + spacebar"/>
+  <MAPPING commandId="16" description="Toggle comment for line ($comment_line)"
+           key="ctrl + /"/>
+  <UNMAPPING commandId="12" description="Show Autocomplete ($show_autocomplete)"
+             key="escape"/>
+  <UNMAPPING commandId="16" description="Toggle comment for line ($comment_line)"
+             key="ctrl + #"/>
+</KEYMAPPINGS>

@@ -116,10 +116,14 @@ cmbResizeLaf.registerFunction("drawComboBox", function(g, obj)
 	scalebtnShadowPath.addRoundedRectangle(obj.area, scalebtnCornersSize);
 		
 	// Draw shadow.
+	g.beginLayer(false);
 	g.drawDropShadowFromPath(scalebtnShadowPath, scalebtnArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+	g.applyMask(scalebtnShadowPath, scalebtnArea, true);
+	g.endLayer();
+	
 	
 	// Draw bg.
-	g.setColour(Colours.withAlpha(0xcecece, 0.50));
+	g.setColour(Colours.withAlpha(0xCECECE, 0.20));
 	g.fillRoundedRectangle(scalebtnArea, scalebtnCornersSize);
 	
 	// Draw icon.
