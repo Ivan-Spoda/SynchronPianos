@@ -84,5 +84,14 @@ ZoomPanel.setMouseCallback(function(event)
 	}
 	
 	this.repaint();
+	
+	Controls.pnlMissingSamples.repaint();
+	
+	Controls.pnlAbout.repaint();
+	
+	Controls.pnlTopHandler.repaint();
+	
+	pnlMainSettingsPanel.repaint();
+	
 });
 

@@ -27,7 +27,7 @@
   <EnableSoundGeneratorsFX value="No"/>
   <VST3Support value="1"/>
   <UseRawFrontend value="No"/>
-  <ExpansionType value="Disabled"/>
+  <ExpansionType value="Custom"/>
   <EncryptionKey value=""/>
   <LinkExpansionsToProject value="0"/>
   <ReadOnlyFactoryPresets value="No"/>

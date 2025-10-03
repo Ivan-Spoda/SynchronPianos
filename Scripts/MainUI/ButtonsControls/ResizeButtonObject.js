@@ -147,18 +147,21 @@ cmbResizeLaf.registerFunction("drawComboBox", function(g, obj)
 cmbResizeLaf.registerFunction("drawPopupMenuBackground", function(g, obj)
 {
 	
-	// Draw bg.
-	g.fillAll(Colours.black);
-	g.setColour(0xCECECECE);
-	g.fillRoundedRectangle([0, 0, obj.width, obj.height], 5);
+	// Declare assistant variables.
+	var a = [0, 0, obj.width, obj.height];
+	var CSize = 5;
 	
+	// Draw bg.
+	g.fillAll(Colours.transparentBlack);
+	g.setColour(0xCECECECE);
+	g.fillRoundedRectangle(a, CSize);	
 	
 });
 
 // Draw popup items style.
 cmbResizeLaf.registerFunction("drawPopupMenuItem", function(g, obj)
 {
-	    
+	
     if(obj.isTicked)
     {
 		
@@ -223,6 +226,15 @@ inline function oncmbResizeControl(component, value)
 		cmbResize.setValue(5);
 	break;
 	}
+	
+	Controls.pnlMissingSamples.repaint();
+	
+	Controls.pnlAbout.repaint();
+	
+	Controls.pnlTopHandler.repaint();
+	
+	pnlMainSettingsPanel.repaint();
+	
 };
 Content.getComponent("cmbResize").setControlCallback(oncmbResizeControl);
 

@@ -3,6 +3,7 @@ var ScrW = 800;
 var ScrH = 545;
 Content.makeFrontInterface(ScrW, ScrH);
 
+
 // Load fonts. Rajdhani FF.
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Regular.ttf", "Rajdhani");
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Bold.ttf", "Rajdhani Bold");
@@ -51,6 +52,9 @@ Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-BoldItalic.ttf", "Inria Sans 
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Italic.ttf", "Inria Sans Italic");
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Light.ttf", "Inria Sans Light");
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-LightItalic.ttf", "Inria Sans LightItalic");
+
+// Temp incl.
+include("VUMeter.js"); // Temporary.
 
 // Init. New includes.
 include("App.js");
@@ -136,6 +140,8 @@ else
 // Initialize settings.
 validateSettings();
 
+App.checkSamples();
+
 /* EXAMPLE
 
 ### SAVE ###
@@ -198,7 +204,8 @@ inline function onSETTING1Control(component, value)
 function onNoteOn()
 {   
 
-	sendData();
+	// Send velocity data to histogram.
+	VHistogram.sendData();
 }
 
 function onNoteOff()

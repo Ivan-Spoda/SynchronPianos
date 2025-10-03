@@ -8,8 +8,8 @@
   "DynammicUIScalingdefaultValue": 0,
   "PreloadSizedefaultValue": 8192.0,
   "BufferSizedefaultValue": 4096.0,
-  "DeleteDupVoicesRTdefaultValue": 1,
-  "DeleteDupVoicesMicdefaultValue": 0,
-  "UnloadSamplesWithMixerChannelsdefaultValue": 1.0,
+  "DeleteDupVoicesRTdefaultValue": 1.0,
+  "DeleteDupVoicesMicdefaultValue": 0.0,
+  "UnloadSamplesWithMixerChannelsdefaultValue": 1,
   "SetDriveTypedefaultValue": 0.0
 }

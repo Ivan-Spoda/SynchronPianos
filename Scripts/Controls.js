@@ -24,8 +24,6 @@ namespace Controls
 	btnMissingSamplesClose.set("width", 14);
 	btnMissingSamplesClose.set("height", btnMissingSamplesClose.get("width"));
 	btnMissingSamplesClose.set("isMomentary", true);
-	const var btnMissingSamplesCloseLaf = Content.createLocalLookAndFeel();
-	btnMissingSamplesClose.setLocalLookAndFeel(btnMissingSamplesCloseLaf);
 	
 	// Declare about panel.
 	const var pnlAbout = Content.addPanel("pnlAbout", 357 - 5, 104 - 5);
@@ -38,16 +36,12 @@ namespace Controls
 	btnSendReport.set("width", 70);
 	btnSendReport.set("height", 14);
 	btnSendReport.set("isMomentary", true);
-	const var btnSendReportLaf = Content.createLocalLookAndFeel();
-	btnSendReport.setLocalLookAndFeel(btnSendReportLaf);
 	
 	// Declare AboutClose button.
 	const var btnAboutClose = Content.addButton("btnAboutClose", 8 + 5, 84 + 5);
 	btnAboutClose.set("width", 70);
 	btnAboutClose.set("height", 14);
 	btnAboutClose.set("isMomentary", true);
-	const var btnAboutCloseLaf = Content.createLocalLookAndFeel();
-	btnAboutClose.setLocalLookAndFeel(btnAboutCloseLaf);
 	
 	// Add TopHandler ui element.
 	Content.addPanel("pnlTopHandler", 0, 0);
@@ -106,3 +100,158 @@ namespace Controls
 	lblVoicesStatLabel.set("alignment", "centred");
 	
 }
+
+namespace VHistogram
+{
+    // Declare histogram panel.
+    const var pnlVelocityHistogram = Content.addPanel("pnlVelocityHistogram", 190 - 10, 0);
+    pnlVelocityHistogram.set("width", 128 + 10);
+    pnlVelocityHistogram.set("height", 35);
+    
+    // Ring buffer for contain velocity values.
+    reg velocityBuffer = [];
+    reg bufferSize = 128;
+    //var velocity;
+    
+    // Max value for each velocity.
+    reg maxValues = [];
+    
+    // Init max values buffer.
+    for (i = 0; i < bufferSize; i++) 
+    {
+	
+        velocityBuffer[i] = 0;
+        
+        // Make start end bars same background shape.
+        if (i < 5)
+        {
+            maxValues[i] = 10 + i * (i / 2);
+        }
+        else if (i >= 123)
+        {
+            maxValues[i] = 20 - 10 - (i - 128);
+        }
+        else
+        {
+            maxValues[i] = 20;
+        }
+        
+    }
+    
+    // Add velocity into buffer function.
+    inline function addVelocity(velocity)
+    {
+        local index = velocity - 1;
+        index = Math.max(0, Math.min(127, index));
+        
+        velocityBuffer[index] = Math.min(maxValues[index], velocityBuffer[index] + 7); // +5 it's initially power.
+        pnlVelocityHistogram.repaint();
+    }
+    
+    // Fade function.
+    inline function fadeValues()
+    {
+        local needsRepaint = false;
+        
+        for (i = 0; i < bufferSize; i++) 
+        {
+            if (velocityBuffer[i] > 0) 
+            {
+                velocityBuffer[i] = Math.max(0, velocityBuffer[i] - 0.010 * (velocityBuffer[i] + 1));
+                needsRepaint = true;
+            }
+        }
+        
+        if (needsRepaint)
+        {
+            pnlVelocityHistogram.repaint();
+        }
+    }
+    
+    inline function getVelocityData()
+    {
+        return velocityBuffer;
+    }
+    
+    inline function sendData()
+    {
+    	
+    	// Send data for velocity histogram.
+        local velocity = Message.getVelocity();
+        VHistogram.addVelocity(velocity);
+        
+    }
+    
+}
+
+// Declare VUMeter.
+namespace VUMeter
+{
+  
+  // Add VU Meter.
+  const var fltPM = Content.addFloatingTile("fltPM", 0, 0);
+  Content.setPropertiesFromJSON("fltPM",
+  {
+    "type": "ScriptFloatingTile",
+    "id": "fltPM",
+    "x": 323 - 10,
+    "y": 0,
+    "bgColour": 0,
+    "itemColour": 0,
+    "itemColour2": 0,
+    "ContentType": "MatrixPeakMeter",
+    "width": 116,
+    "height": 35,
+    "Data": "{\n  \"ProcessorId\": \"Master\",\n  \"Index\": -1,\n  \"FollowWorkspace\": false,\n  \"SegmentLedSize\": 0.0,\n  \"UpDecayTime\": 100.0,\n  \"DownDecayTime\": 1500.0,\n  \"UseSourceChannels\": true,\n  \"SkewFactor\": 0.75,\n  \"PaddingSize\": 3.0,\n  \"ShowMaxPeak\": 0.0,\n  \"ChannelIndexes\": [\n    0,\n    1\n  ]\n}"});
+  
+}
+
+namespace vSelector
+{
+	
+	// Declare the vendor selector UI Controls.
+	const pnlMainVendorSelectorTab = Content.addPanel("pnlMainVendorSelectorTab", 244 - 5, 84 - 5);
+	pnlMainVendorSelectorTab.set("width", 312 + 10);
+	pnlMainVendorSelectorTab.set("height", 64 + 10);
+	pnlMainVendorSelectorTab.set("popupOnRightClick", false);
+	pnlMainVendorSelectorTab.set("holdIsRightClick", false);
+	pnlMainVendorSelectorTab.set("visible", false);
+	
+	// Add vendors.
+	const btnVendor = [];
+	const btnText = ["Yamaha\n CFX", "Steinway\n D-274", "Fazioli\n F308", "Boesendorfer\n Imperial"];
+	for (i = 0; i < 4; i++)
+	{
+		btnVendor[i] = Content.addButton("btnVendor" + i, 4 + (73 + 8 - 4) * i, 28);
+		btnVendor[i].set("width", 73 + 10);
+		btnVendor[i].set("height", 32 + 10);
+		btnVendor[i].set("text", btnText[i]);
+		btnVendor[i].set("radioGroup", 2);
+		btnVendor[i].set("enableMidiLearn", false);
+		btnVendor[i].set("saveInPreset", false);
+		
+	}
+	
+	// Add close button.
+	const btnVendorSClose = Content.addButton("btnVendorSClose", 5 + 291, 5 + 7);
+	btnVendorSClose.set("width",  14);
+	btnVendorSClose.set("height", btnVendorSClose.get("width"));
+	btnVendorSClose.set("isMomentary", true);
+	btnVendorSClose.set("enableMidiLearn", false);
+	
+}
+
+// Show/hide vendors panel button.
+namespace selectVendorMenu
+{
+	
+	// Declare s/h vendors panel button.
+	const btnShowVendors = Content.addButton("btnShowVendors", 564 + 8, 0);
+	btnShowVendors.set("width", 35);
+	btnShowVendors.set("height", btnShowVendors.get("width"));
+	btnShowVendors.set("enableMidiLearn", false);
+	btnShowVendors.set("saveInPreset", false);
+	btnShowVendors.setValue(0);
+		
+}
+

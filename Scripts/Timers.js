@@ -10,3 +10,14 @@ namespace Timers
 	tmrUpdateVoiceStat.startTimer(11);
 	
 }
+
+namespace VHistogramFade
+{
+    const var FadeTime = Engine.createTimerObject();
+    
+    FadeTime.setTimerCallback(function()
+    {
+        VHistogram.fadeValues();
+    });
+    FadeTime.startTimer(11);
+}
