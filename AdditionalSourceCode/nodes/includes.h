@@ -7,9 +7,17 @@
 #pragma clang diagnostic ignored "-Wunused-variable"
 #endif
 
+// Include embedded audio data ---------------------
+
+#include "embedded_audiodata.h"
+// Include third party header files ----------------
+
+#include "Reverb.h"
+
 // Include compiled network files ------------------
 
-#include "ReleasesFunction.h"
+#include "Sympa.h"
+#include "Sympathetic.h"
 
 #if (defined (_WIN32) || defined (_WIN64))
 #pragma warning( pop )

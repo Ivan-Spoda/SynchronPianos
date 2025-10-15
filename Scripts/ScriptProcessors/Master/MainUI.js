@@ -3,7 +3,6 @@ var ScrW = 800;
 var ScrH = 545;
 Content.makeFrontInterface(ScrW, ScrH);
 
-
 // Load fonts. Rajdhani FF.
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Regular.ttf", "Rajdhani");
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/Rajdhani-Bold.ttf", "Rajdhani Bold");
@@ -54,7 +53,14 @@ Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Light.ttf", "Inria Sans Light
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-LightItalic.ttf", "Inria Sans LightItalic");
 
 // Temp incl.
-include("VUMeter.js"); // Temporary.
+//include("VUMeter.js"); // Temporary.
+
+// Old includes.
+include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
+include("Keyboard.js");
+include("MainUI/LoadingControl/LoadingControlProgressBar.js");
+include("MainUI/ButtonsControls/SettingsButtonObject.js");
+include("MainUI/ButtonsControls/SettingsUIObject.js");
 
 // Init. New includes.
 include("App.js");
@@ -66,14 +72,6 @@ include("ControlsCallbacks.js");
 include("Settings.js");
 include("Timers.js");
 
-// Old includes. This is maximum of my effiency...
-include("MainUI/Logic/DynamicZoom/DynamicZoomObject.js");
-include("Keyboard.js");
-include("MainUI/LoadingControl/LoadingControlProgressBar.js");
-include("MainUI/ButtonsControls/ResizeButtonObject.js");
-include("MainUI/ButtonsControls/SettingsButtonObject.js");
-include("MainUI/ButtonsControls/SettingsUIObject.js");
-include("MainUI/VelocityHistogram.js");
 
 // Declare settings path
 const var SettingsPath = "../PluginSettings.json";
@@ -91,31 +89,31 @@ function updateByInit()
 	switch (Engine.doubleToString(Settings.getZoomLevel(), 0))
 	{
 		case 0.75:
-			cmbResize.setValue(1);
+			resizeControl.cmbResize.setValue(1);
 		break;
 		
 		case 0.80:
-			cmbResize.setValue(2);
+			resizeControl.cmbResize.setValue(2);
 		break;
 		
 		case 1:
-			cmbResize.setValue(3);
+			resizeControl.cmbResize.setValue(3);
 		break;
 		
 		case 1.25:
-			cmbResize.setValue(4);
+			resizeControl.cmbResize.setValue(4);
 		break;
 		
 		case 1.50:
-			cmbResize.setValue(5);
+			resizeControl.cmbResize.setValue(5);
 		break;
 		
 		case 1.75:
-			cmbResize.setValue(6);
+			resizeControl.cmbResize.setValue(6);
 		break;
 		
 		case 1.80:
-			cmbResize.setValue(7);
+			resizeControl.cmbResize.setValue(7);
 		break;
 	}
 }
@@ -140,6 +138,7 @@ else
 // Initialize settings.
 validateSettings();
 
+// Check samples on startup.
 App.checkSamples();
 
 /* EXAMPLE

@@ -2235,6 +2235,7 @@ inline function onbtnMainSettingsHeaderCloseControl(component, value)
 	if (value)
 	{
 		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
+		mainTabControls.pnlTabPanelBG.fadeComponent(true, App.animationFadeTime);
 		btnSettingsObject.setValue(0);
 		userSettingsExporter();
 	}
@@ -2404,7 +2405,7 @@ inline function onbtnSettingsInterfaceDynamicUIScalingControl(component, value)
 	{
 		
 		// Hide static zoom control.
-		cmbResize.set("visible", false);
+		resizeControl.cmbResize.set("visible", false);
 		
 		// Show dynamic zoom control.
 		ZoomPanel.set("visible", true);
@@ -2417,16 +2418,15 @@ inline function onbtnSettingsInterfaceDynamicUIScalingControl(component, value)
 		ZoomPanel.set("visible", false);
 		
 		// Show static zoom control.
-		cmbResize.set("visible", true);
+		resizeControl.cmbResize.set("visible", true);
 		Settings.setZoomLevel(1.50);
-		cmbResize.setValue(5);
+		resizeControl.cmbResize.setValue(5);
 		
 	}
 	
 	userSettingsExporter();
 		
 };
-
 Content.getComponent("btnSettingsInterfaceDynamicUIScaling").setControlCallback(onbtnSettingsInterfaceDynamicUIScalingControl);
 
 // Set default preload size (samples).
@@ -2602,6 +2602,7 @@ function settingsLoader()
 	
 	// Revert save future again.
 	SettingsState = 1;
+	
 }
 
 /* EXAMPLE

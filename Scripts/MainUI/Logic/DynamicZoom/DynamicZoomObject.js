@@ -1,5 +1,5 @@
 // Init.
-const var ZoomPanel = Content.addPanel("pnlZoom", 780, 5);
+const var ZoomPanel = Content.addPanel("pnlZoom", 785, 5);
 ZoomPanel.set("width", 10);
 ZoomPanel.set("height", ZoomPanel.get("width"));
 ZoomPanel.set("allowCallbacks", "Clicks, Hover & Dragging");

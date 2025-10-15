@@ -22,13 +22,32 @@ reg inLoKey = 21;
 reg octCenter = 1; // C3: 0. C4: 1. C5: 2.
 
 // Octaves array.
-const var Octaves = ["-2", "-1", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"];
+const var Octaves = []; // "-2", "-1", "0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11"
+const startOct = -2;
+for (i = 0; i < 14; i++)
+{
+	Octaves.push(startOct + i);
+}
 
 // Key for octave center (add +-12 to change).
 const var keyCenter = 60;
 
 // Declare keyboard.
-const var fltKeyboard = Content.getComponent("fltKeyboard");
+const var pnlKeyboardBG = Content.addPanel("pnlKeyboardBG", 0, 455);
+pnlKeyboardBG.set("width", 800);
+pnlKeyboardBG.set("height", 70);
+pnlKeyboardBG.set("itemColour", Colours.black);
+pnlKeyboardBG.set("itemColour2", Colours.black);
+const var fltKeyboard = Content.addFloatingTile("fltKeyboard", 1, 0);
+Content.setPropertiesFromJSON("fltKeyboard", {
+	"type": "ScriptFloatingTile",
+	"id": "fltKeyboard",
+	"width": 798.0,
+	"height": 70.0,
+	"ContentType": "Keyboard",
+	"Data": "{\n  \"KeyWidth\": 14.0,\n  \"DisplayOctaveNumber\": false,\n  \"LowKey\": 12,\n  \"HiKey\": 108,\n  \"CustomGraphics\": false,\n  \"DefaultAppearance\": false,\n  \"BlackKeyRatio\": 0.6,\n  \"ToggleMode\": false,\n  \"MidiChannel\": 1,\n  \"UseVectorGraphics\": true,\n  \"UseFlatStyle\": false,\n  \"MPEKeyboard\": false,\n  \"MPEStartChannel\": 2,\n  \"MPEEndChannel\": 16\n}",
+	"FontSize": 0.0,
+	"parentComponent": "pnlKeyboardBG"});
 
 // Create LookAndFeel.
 const keyboardLaf = Content.createLocalLookAndFeel();

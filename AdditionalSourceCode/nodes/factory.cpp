@@ -25,9 +25,11 @@ struct Factory: public scriptnode::dll::StaticLibraryHostFactory
 	Factory()
 	{
 		TempoSyncer::initTempoData();
-		// Node registrations ----------------------------------------------------------------------
+		// Node registrations ---------------------------------------------------------------------
 		
-		registerPolyNode<project::ReleasesFunction<1>, project::ReleasesFunction<NUM_POLYPHONIC_VOICES>>();
+		registerPolyNode<project::Reverb<1>, scriptnode::wrap::illegal_poly<project::Reverb<1>>>();
+		registerPolyNode<project::Sympa<1>, project::Sympa<NUM_POLYPHONIC_VOICES>>();
+		registerPolyNode<project::Sympathetic<1>, project::Sympathetic<NUM_POLYPHONIC_VOICES>>();
 	}
 };
 }

@@ -226,6 +226,7 @@ inline function onbtnSettingsObjectControl(component, value)
 	if (value)
 	{	
 		pnlMainSettingsPanel.fadeComponent(true, App.animationFadeTime);
+		mainTabControls.pnlTabPanelBG.fadeComponent(false, App.animationFadeTime);
 	}
 	else
 	{	

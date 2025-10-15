@@ -5,7 +5,7 @@ namespace BGIcon
 	{
 		
 		// Draw image.
-		g.drawImage(BGImgName[0], [-25, 0, this.getLocalBounds(0)[2], this.getLocalBounds(0)[3]], 0, 75);
+		g.drawImage(BGImgName[App.setImgIndex], [-25, 0, this.getLocalBounds(0)[2], this.getLocalBounds(0)[3]], 0, 75);
 		
 	});
 	
@@ -308,5 +308,94 @@ namespace vSelectorPaint
 	
 }
 
+namespace paintMainTabBG
+{
+	
+	// Set paint funtion.
+	mainTabControls.pnlTabPanelBG.setPaintRoutine(function(g)
+	{
+		
+		// Declare assistant variables.
+		var a = this.getLocalBounds(5);
+		var CSize = 12;
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
+		var ShPath = Content.createPath();
+		ShPath.addRoundedRectangle(a, CSize);
+		
+		// Draw blur.
+		g.beginLayer(true);
+		g.gaussianBlur(App.blurAm);
+		g.applyMask(ShPath, a_mul, false);
+		g.endLayer();
+		
+		// Draw shadows.
+		g.drawDropShadowFromPath(ShPath, a, Colours.withAlpha(Colours.black, 0.25), 4, [0, 0]);
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+		g.fillRoundedRectangle(a, CSize);
+	 
+	});
+	
+}
+
+// Draw main controls panel.
+namespace mainPanelDraw
+{
+	
+	// Draw bg.
+	playMainControls.playMainPanel.setPaintRoutine(function(g)
+	{
+		
+		// Declare assistant variables.
+		var a = this.getLocalBounds(5);
+		var a2 = this.getLocalBounds(10);
+		var CSize = 12;
+		var a_mul = [];
+		for (i in a)
+		{
+			
+			a_mul.push(i * Settings.getZoomLevel());
+			
+		}
+		var ShPath = Content.createPath();
+		var ShPath2 = Content.createPath();
+		ShPath.addRoundedRectangle(a, CSize);
+		ShPath2.addRoundedRectangle(a2, CSize / 2);
+		
+		// Draw blur.
+		g.beginLayer(true);
+		g.gaussianBlur(App.blurAm);
+		g.applyMask(ShPath, a_mul, false);
+		g.endLayer();
+		
+		// Draw sh1.
+		g.drawDropShadowFromPath(ShPath, a, Colours.withAlpha(0x000000, 0.50), 5, [0, 0]);
+		
+		// Draw bg1.
+		g.beginLayer(true);
+		g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+		g.fillRoundedRectangle(a, CSize);
+		g.endLayer();
+		
+		// Draw sh2.
+		g.beginLayer(false);
+		g.drawDropShadowFromPath(ShPath2, a2, Colours.withAlpha(0x000000, 0.50), 2, [0, 0]);
+		g.applyMask(ShPath2, a2, true);
+		g.endLayer();
+		
+		// Draw bg2.
+		g.beginLayer(true);
+		g.setColour(Colours.withAlpha(0xCECECE, 0.10));
+		g.fillRoundedRectangle(a2, CSize / 2);
+		g.endLayer();
+				 
+	});
+	
+}
 
 

@@ -118,6 +118,111 @@ namespace CloseAbout
 	
 }
 
+//
+namespace thVolKnbLaf
+{
+	
+	// Declare Laf object.
+	const knbThVolLaf = Content.createLocalLookAndFeel();
+	knbThVolLaf.registerFunction("drawRotarySlider", function(g, obj)
+	{
+		
+		// Declare assistant variables.
+		var aArea = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
+		var CSize = 5;
+		var ShPath = Content.createPath();
+		ShPath.addRoundedRectangle(aArea, CSize);
+		
+		// Draw sh.
+		g.beginLayer(false);
+		g.drawDropShadowFromPath(ShPath, aArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+		g.applyMask(ShPath, aArea, true);
+		g.endLayer();
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+		g.fillRoundedRectangle(aArea, CSize);
+		
+		// Draw slider progress bar bg.
+		g.setColour(Colours.withAlpha(0x000000, 0.10));
+		g.drawEllipse([obj.area[0] + 8, obj.area[1] + 8, obj.area[2] - 16, obj.area[3] - 16], 1.5);
+		
+		// Draw slider bg.
+		g.setColour(Colours.withAlpha(0x000000, 0.10));
+		g.fillEllipse([obj.area[0] + 8 + 2, obj.area[1] + 8 + 2, obj.area[2] - 16 - 4, obj.area[3] - 16 - 4]);
+		
+		// Draw measuring unit text.
+		g.setColour(Colours.withAlpha(0x000000, 0.30));
+		g.setFont("Rajdhani", 8);
+		
+		if (Math.fmod(obj.value, 1) == 0.0 && obj.value < -0.01 && obj.value > -99.9)
+		{
+			g.drawText(parseInt(obj.value), obj.area);			
+		}
+		else if (Math.fmod(obj.value, 1) !== 0.0 && obj.value < -0.01 && obj.value > -99.9)
+		{
+			g.drawText(Engine.doubleToString(obj.value, 1), obj.area);	
+		}
+		
+		if (obj.value > -0.01)
+		{
+			g.drawText("MAX", obj.area);	
+		}
+		else if (obj.value < -99.9)
+		{
+			g.drawText("-Inf", obj.area);
+		}
+		
+
+		
+		var startOffset = 3.15;
+		var arcThickness = 1.5;
+		var arcWidth = 1.0;
+		
+		//White arc
+		
+		// Add the arc with the given area and its offsets in radian (0 ... 2*PI)
+		var p1 = Content.createPath();
+		p1.addArc(obj.area, -3.15, 3.15);
+		g.setColour(Colours.withAlpha(0x000000, 0.50));
+		    
+		// this new method returns the scaled bounds with the correct ratio
+		var pathArea = p1.getBounds(0);
+		pathArea[0] = pathArea[0];
+		pathArea[1] = pathArea[1];
+		
+		// draws the arc (use the area from above to avoid weird rescaling)
+		g.drawPath(p1, pathArea, 1.5);
+		      
+		//Blue arc
+		var p2 = Content.createPath();
+		var ObjID = obj.id;
+		var normalizedValue = Content.getComponent(ObjID).getValueNormalized();
+		
+		// calculate the end radian from the current value
+		var endOffset = -startOffset + 2 * startOffset * normalizedValue;
+		
+		// make sure the zero value draws a tiny fraction of the arc
+		endOffset = Math.max(endOffset, -startOffset);
+		// Add the arc with the given area and its offsets in radian (0 ... 2*PI)
+		p2.addArc([0, 0, 1, 1], -startOffset, endOffset);
+		g.setColour(Colours.withAlpha(0x000000, 0.50));
+		
+		// this new method returns the scaled bounds with the correct ratio
+		pathArea = p2.getBounds(obj.area[2] - 16);
+		pathArea[0] = pathArea[0] + 8;
+		pathArea[1] = pathArea[1] + 8;
+		
+		// draws the arc (use the area from above to avoid weird rescaling)
+		g.drawPath(p2, pathArea, arcThickness);
+		 
+	});
+	
+	// Apply Laf object.
+	thVolKnb.knbThVol.setLocalLookAndFeel(knbThVolLaf);
+	
+}
+
 // Paint VU Meter.
 namespace VUMeterLaf
 {
@@ -425,3 +530,211 @@ namespace selectVendorMenuLaf
 	});	
 	 
 }
+
+namespace resizeControlDraw
+{
+	
+	// Create Laf object and start draw.
+	const var cmbResizeLaf = Content.createLocalLookAndFeel();
+	
+	// Set size of popup.
+	cmbResizeLaf.registerFunction("getIdealPopupMenuItemSize", function(obj)
+	{		 
+		// "return[w, h];" for set W/H sise of popup.
+		return [25, 15];
+	});
+	
+	// Draw combo box
+	cmbResizeLaf.registerFunction("drawComboBox", function(g, obj)
+	{
+		
+		// Declare areas.
+		var scalebtnArea = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
+		var scalebtnCornersSize = 5;
+		var scalebtnTextBgArea = [obj.area[0] + 30, obj.area[1] + 10, obj.area[2] - 40, obj.area[3] - 21];
+		var scalebtnResizeIconWH = 24;
+		var scalebtnResizeIconXY = scalebtnResizeIconWH / 2;
+		var scalebtnPathArea = [obj.area[0] + scalebtnResizeIconXY, obj.area[1] + scalebtnResizeIconXY, obj.area[2] - scalebtnResizeIconWH - 35, obj.area[3] - scalebtnResizeIconWH];
+		var scalebtnTextArea = [obj.area[0] + 10, obj.area[1], obj.area[2], obj.area[3]];
+		
+		// Declare shadow path.
+		var scalebtnShadowPath = Content.createPath();
+		scalebtnShadowPath.addRoundedRectangle(obj.area, scalebtnCornersSize);
+			
+		// Draw shadow.
+		g.beginLayer(false);
+		g.drawDropShadowFromPath(scalebtnShadowPath, scalebtnArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+		g.applyMask(scalebtnShadowPath, scalebtnArea, true);
+		g.endLayer();
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xCECECE, obj.hover ? 0.45 : 0.20));
+		g.fillRoundedRectangle(scalebtnArea, scalebtnCornersSize);
+		
+		// Draw icon.
+		g.setColour(Colours.withAlpha(0x000000, obj.hover ? 0.80 : 0.50));
+		g.fillPath(resizeIcon.resizeIconPathData, scalebtnPathArea);
+		
+		// Draw text bg.
+		g.setColour(Colours.withAlpha(0x000000, obj.hover ? 0.50 : 0.20));
+		g.fillRoundedRectangle(scalebtnTextBgArea, scalebtnCornersSize / 2);
+		
+		g.setFont("Rajdhani", 15);
+		g.setColour(Colours.withAlpha(0xCECECE, obj.hover ? 0.80 : 0.50));
+		g.drawAlignedText(obj.text, scalebtnTextArea, "centred");
+		
+	});
+	
+	// Draw popup bg.
+	cmbResizeLaf.registerFunction("drawPopupMenuBackground", function(g, obj)
+	{
+		
+		// Declare assistant variables.
+		var a = [0, 0, obj.width, obj.height];
+		var CSize = 5;
+		
+		// Draw bg.
+		g.fillAll(Colours.black);
+		g.setColour(0xCECECECE);
+		g.fillRoundedRectangle(a, CSize);	
+		
+	});
+	
+	// Draw popup items style.
+	cmbResizeLaf.registerFunction("drawPopupMenuItem", function(g, obj)
+	{
+		
+	    if(obj.isTicked)
+	    {
+			
+			// Draw ticked style.
+	        g.setColour(Colours.withAlpha(0xffffff, 0.80));
+	        g.fillEllipse([obj.area[0] + obj.area[3] / 3, obj.area[1] + obj.area[3] / 3, obj.area[3] / 3, obj.area[3] / 3]);
+	        
+	        // Set text style.
+	        g.setColour(Colours.withAlpha(0xffffff, 1));
+	       	g.setFont("Rajdhani", 15);
+	       	g.drawAlignedText(obj.text, obj.area, "centred");
+	    }
+	    
+	    if(obj.isHighlighted)
+	    {
+	        g.setColour(Colours.withAlpha(0xcecece, 0.20));
+	        g.fillRect(obj.area);
+	        
+	        // Draw highlighted text
+	        g.setColour(Colours.withAlpha(0xffffff, 0.80));
+	      	g.setFont("Rajdhani", 15);
+	      	g.drawAlignedText(obj.text, obj.area, "centred");
+	    }
+	    
+	    g.setColour(Colours.withAlpha(0xffffff, 0.5));
+		g.setFont("Rajdhani", 15);
+		g.drawAlignedText(obj.text, obj.area, "centred");
+	});
+	
+	resizeControl.cmbResize.setLocalLookAndFeel(cmbResizeLaf);
+	
+}
+
+// Tab buttons laf.
+namespace mainTabButtonsLaf
+{
+	
+	// Declare Laf object.
+	const btnTabLaf = Content.createLocalLookAndFeel();
+	btnTabLaf.registerFunction("drawToggleButton", function(g, obj)
+	{
+	
+		var a = obj.area;
+		var CSize = 10;
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, obj.value || obj.over ? 0.20 : 0.10));
+		g.fillRoundedRectangle(a, CSize);
+		
+		// Draw text.
+		g.setColour(Colours.withAlpha(0xCECECE, obj.value || obj.over ? 1 : 0.50));
+		g.setFont("Rajdhani", 15);
+		g.drawText(obj.text, a);
+		
+	});
+	
+	// Apply Laf object.
+	for (i in mainTabControls.btnTab)
+	{
+		i.setLocalLookAndFeel(btnTabLaf);
+	}
+		
+}
+
+// Main controls knobs.
+namespace playMainCtrlsLaf
+{
+	
+	const var mainCtrlsLaf = Content.createLocalLookAndFeel();	
+	mainCtrlsLaf.registerFunction("drawRotarySlider", function(g, obj)
+	{
+	  // Draw slider progress bar bg.
+	  g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+	  g.drawEllipse([obj.area[0] + 2 + 5, obj.area[1] + 2 + 5, obj.area[2] - 4 - 10, obj.area[3] - 4 - 10], 4);
+	  
+	  
+	  // Draw slider bg.
+	  g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+	  g.fillEllipse([obj.area[0] + 8 + 5, obj.area[1] + 8 + 5, obj.area[2] - 16 - 10, obj.area[3] - 16 - 10]);
+	  
+	  // Draw measuring unit text.
+	  g.setColour(Colours.withAlpha(0xCECECE, 1));
+	  g.setFont("Rajdhani", 16 + 4);
+	  g.drawText(obj.text, obj.area);
+	  
+	  var startOffset = 3.15;
+	  var arcThickness = 4;
+	  var arcWidth = 1.0;
+	  
+	  // Add the arc with the given area and its offsets in radian (0 ... 2*PI).
+	  var p1 = Content.createPath();
+	  p1.addArc(obj.area, -3.15, 3.15);
+	  g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+	      
+	  // this new method returns the scaled bounds with the correct ratio.
+	  var pathArea = p1.getBounds(0);
+	  pathArea[0] = pathArea[0];
+	  pathArea[1] = pathArea[1];
+	  
+	  // draws the arc (use the area from above to avoid weird rescaling).
+	  g.drawPath(p1, pathArea, 4);
+	        
+	  // Arc.
+	  var p2 = Content.createPath();
+	  var objID = obj.id;
+	  var normalizedValue = Content.getComponent(objID).getValueNormalized();
+	  
+	  // calculate the end radian from the current value.
+	  var endOffset = -startOffset + 2 * startOffset * normalizedValue;
+	  
+	  // make sure the zero value draws a tiny fraction of the arc.
+	  endOffset = Math.max(endOffset, -startOffset);
+	  // Add the arc with the given area and its offsets in radian (0 ... 2*PI).
+	  p2.addArc([0, 0, 1, 1], -startOffset, endOffset);
+	  g.setColour(Colours.withAlpha(0xcecece, 1));
+	  
+	  // this new method returns the scaled bounds with the correct ratio.
+	  pathArea = p2.getBounds(obj.area[2] - 10 - 4);
+	  pathArea[0] = pathArea[0] + 2 + 5;
+	  pathArea[1] = pathArea[1] + 2 + 5;
+	  
+	  // draws the arc (use the area from above to avoid weird rescaling).
+	  g.drawPath(p2, pathArea, arcThickness);
+	  
+	});
+	
+	// Apply laf object.
+	for (i in mainCtrls.knbMainCtrl)
+	{
+		i.setLocalLookAndFeel(mainCtrlsLaf);
+	}	
+	
+}
+
