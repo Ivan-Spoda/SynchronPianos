@@ -344,7 +344,7 @@ namespace paintMainTabBG
 }
 
 // Draw main controls panel.
-namespace mainPanelDraw
+namespace mainCPanel
 {
 	
 	// Draw bg.
@@ -398,4 +398,74 @@ namespace mainPanelDraw
 	
 }
 
+// Draw second controls panel.
+namespace secondCPanel
+{
+	
+	// Declare paint routine.
+	secondCtrls.pnlSecondCtrlsBg.setPaintRoutine(function(g)
+	{
+		
+		// Decklare assistant variables.
+		var a = this.getLocalBounds(5);
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
+		var CSize = 15;
+		var shPath = Content.createPath();
+		shPath.addRoundedRectangle(a, CSize);
+		
+		// Draw blur.
+		g.beginLayer(true);
+		g.gaussianBlur(App.blurAm);
+		g.applyMask(shPath, a_mul, false);
+		g.endLayer();
+		
+		// Draw shadow.
+		g.drawDropShadowFromPath(shPath, a, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+		g.fillRoundedRectangle(a, CSize);
+		
+	});
+	
+}
 
+// Draw pedal panel.
+namespace pedalPanel
+{
+	
+	// Draw bg.
+	pedalControls.pnlPlayPedalControlsBG.setPaintRoutine(function(g)
+	{
+		
+		// Draw bg.
+		var a = this.getLocalBounds(5);
+		var CSize = 12;
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
+		var ShPath = Content.createPath();
+		ShPath.addRoundedRectangle(a, CSize);
+		
+		// Draw blur.
+		g.beginLayer(true);
+		g.gaussianBlur(App.blurAm);
+		g.applyMask(ShPath, a_mul, false);
+		g.endLayer();
+		
+		// Draw sh.
+		g.drawDropShadowFromPath(ShPath, a, Colours.withAlpha(Colours.black, 0.20), 2, [0, 0]);
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xCECECE, 0.20));
+		g.fillRoundedRectangle(a, CSize);
+		
+	});
+	
+}

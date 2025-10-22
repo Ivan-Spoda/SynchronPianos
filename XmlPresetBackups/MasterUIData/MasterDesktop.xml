@@ -17,7 +17,7 @@
                parentComponent="MainUI">
       <Component type="ScriptFloatingTile" id="fltPM" x="313" y="0" ContentType="MatrixPeakMeter"
                  width="116" height="35" bgColour="0" itemColour="0" itemColour2="0"
-                 Data="{&#10;  &quot;ProcessorId&quot;: &quot;Master&quot;,&#10;  &quot;Index&quot;: -1,&#10;  &quot;FollowWorkspace&quot;: false,&#10;  &quot;SegmentLedSize&quot;: 0.0,&#10;  &quot;UpDecayTime&quot;: 100.0,&#10;  &quot;DownDecayTime&quot;: 1500.0,&#10;  &quot;UseSourceChannels&quot;: false,&#10;  &quot;SkewFactor&quot;: 0.75,&#10;  &quot;PaddingSize&quot;: 3.0,&#10;  &quot;ShowMaxPeak&quot;: 0.0,&#10;  &quot;ChannelIndexes&quot;: [&#10;    0,&#10;    1&#10;  ]&#10;}"
+                 Data="{&#10;  &quot;ProcessorId&quot;: &quot;Master&quot;,&#10;  &quot;Index&quot;: -1,&#10;  &quot;FollowWorkspace&quot;: false,&#10;  &quot;SegmentLedSize&quot;: 0.0,&#10;  &quot;UpDecayTime&quot;: 100.0,&#10;  &quot;DownDecayTime&quot;: 1500.0,&#10;  &quot;UseSourceChannels&quot;: false,&#10;  &quot;SkewFactor&quot;: 0.40,&#10;  &quot;PaddingSize&quot;: 3.0,&#10;  &quot;ShowMaxPeak&quot;: 0.0,&#10;  &quot;ChannelIndexes&quot;: [&#10;    0,&#10;    1&#10;  ]&#10;}"
                  parentComponent="pnlTopHandler"/>
       <Component type="ScriptButton" id="btnShowVendors" x="571" y="0" width="35"
                  height="35" enableMidiLearn="0" saveInPreset="0" parentComponent="pnlTopHandler"/>
@@ -116,7 +116,7 @@
                height="14" isMomentary="1" enableMidiLearn="0" parentComponent="pnlMainVendorSelectorTab"/>
   </Component>
   <Component type="ScriptPanel" id="pnlMainSettingsPanel" x="285" y="50" width="230"
-             height="304" visible="0">
+             height="136" visible="0">
     <Component type="ScriptPanel" id="mainSettingsHeader" x="5" y="5" width="220"
                height="51" parentComponent="pnlMainSettingsPanel">
       <Component type="ScriptButton" id="btnMainSettingsHeaderAbout" x="8" y="8"
@@ -135,7 +135,8 @@
                  enableMidiLearn="0"/>
     </Component>
     <Component type="ScriptPanel" id="pnlMainInterfaceSettings" x="5" y="51"
-               width="220" height="248" parentComponent="pnlMainSettingsPanel">
+               width="220" height="248" parentComponent="pnlMainSettingsPanel"
+               visible="0">
       <Component type="ScriptSlider" id="knbSettingsInterfaceMiddleC" x="10" y="10"
                  middlePosition="4.0" stepSize="1.0" min="3" max="5" width="200"
                  height="33" defaultValue="4.0" showTextBox="0" enableMidiLearn="0"
@@ -186,7 +187,7 @@
                  parentComponent="pnlMainEngineSettings" saveInPreset="0"/>
     </Component>
     <Component type="ScriptPanel" id="pnlMainDataSettings" x="5" y="51" width="220"
-               height="79" parentComponent="pnlMainSettingsPanel" visible="0">
+               height="79" parentComponent="pnlMainSettingsPanel">
       <Component type="ScriptSlider" id="knbSettingsEngineSetDriveType" x="10"
                  y="10" middlePosition="0.5" width="200" height="33" stepSize="1.0"
                  showTextBox="0" enableMidiLearn="0" mouseSensitivity="0.05" parentComponent="pnlMainDataSettings"
@@ -203,10 +204,11 @@
                defaultValue="-12.0" max="0" min="-100" stepSize="0.1"/>
     <Component type="ScriptSlider" id="knbMainCtrl1" x="83" y="111" middlePosition="-12.0"
                width="66" height="66" parentComponent="playMainPanel" text="db"
-               max="0" min="-100" stepSize="0.1"/>
+               max="0" min="-100" stepSize="0.1" linkedTo="knbThVol" saveInPreset="0"
+               processorId=""/>
     <Component type="ScriptSlider" id="knbMainCtrl2" x="83" y="207" middlePosition="100.0"
                stepSize="0.1" width="66" height="66" parentComponent="playMainPanel"
-               text="%" defaultValue="100.0" max="150" min="50" mouseSensitivity="2.0"/>
+               text="%" defaultValue="100.0" max="150" min="50"/>
     <Component type="ScriptLabel" id="lblNameTitleLbls0" x="15" y="20" width="68"
                height="28" text="REVERB" parentComponent="playMainPanel" fontName="Rajdhani"
                itemColour2="0" textColour="4291743438" fontSize="22" fontStyle="Regular"
@@ -229,7 +231,46 @@
                fontSize="34" fontStyle="Regular" editable="0"/>
     <Component type="ScriptLabel" id="lblNameValueLbls2" x="15" y="240" width="68"
                height="28" parentComponent="playMainPanel" fontName="Rajdhani"
-               alignment="left" text="84" itemColour2="0" textColour="4291743438"
+               alignment="left" text="100" itemColour2="0" textColour="4291743438"
                fontSize="34" fontStyle="Regular" editable="0"/>
+  </Component>
+  <Component type="ScriptPanel" id="pnlSecondCtrlsBg" x="579" y="81" height="302.1"
+             width="206">
+    <Component type="ScriptSlider" id="knbSecondCtrls0" x="5" y="5" middlePosition="50.0"
+               stepSize="0.1" max="100" suffix="%" width="196" height="46" text="Smooth Attack"
+               parentComponent="pnlSecondCtrlsBg"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls1" x="5" y="46" middlePosition="0.0"
+               stepSize="0.1" min="-100" max="100" suffix="%" width="196" height="46"
+               text="Midi Sensitivity" parentComponent="pnlSecondCtrlsBg"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls2" x="5" y="87" middlePosition="50.0"
+               stepSize="0.1" max="100" suffix="%" width="196" height="46" text="Half Pedal"
+               parentComponent="pnlSecondCtrlsBg" defaultValue="50.0"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls3" x="5" y="128" middlePosition="0.0"
+               stepSize="0.1" max="12" suffix="dB" width="196" height="46" text="Pedal Noise"
+               min="-100" parentComponent="pnlSecondCtrlsBg"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls4" x="5" y="169" middlePosition="-12.0"
+               stepSize="0.1" max="0" suffix="dB" width="196" height="46" text="Key Rel. Noise"
+               parentComponent="pnlSecondCtrlsBg" min="-100"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls5" x="5" y="210" middlePosition="0.0"
+               stepSize="1" min="-4" max="4" width="196" height="46" text="Octave"
+               parentComponent="pnlSecondCtrlsBg"/>
+    <Component type="ScriptSlider" id="knbSecondCtrls6" x="5" y="251" middlePosition="0.0"
+               stepSize="1" min="-12" max="12" width="196" height="46" text="Semitones"
+               parentComponent="pnlSecondCtrlsBg"/>
+  </Component>
+  <Component type="ScriptPanel" id="pnlPlayPedalControlsBG" x="313.5" y="376"
+             height="34.0" popupOnRightClick="0" holdIsRightClick="0" width="173">
+    <Component type="ScriptButton" id="btnPlayPedalControls0" x="7" y="7" text="Fourth"
+               width="36" height="20" parentComponent="pnlPlayPedalControlsBG"
+               enableMidiLearn="0"/>
+    <Component type="ScriptButton" id="btnPlayPedalControls1" x="48" y="7" text="Soft"
+               width="36" height="20" parentComponent="pnlPlayPedalControlsBG"
+               enableMidiLearn="0"/>
+    <Component type="ScriptButton" id="btnPlayPedalControls2" x="89" y="7" text="Sost"
+               width="36" height="20" parentComponent="pnlPlayPedalControlsBG"
+               enableMidiLearn="0"/>
+    <Component type="ScriptButton" id="btnPlayPedalControls3" x="130" y="7"
+               text="Sus" width="36" height="20" parentComponent="pnlPlayPedalControlsBG"
+               enableMidiLearn="0"/>
   </Component>
 </ContentProperties>

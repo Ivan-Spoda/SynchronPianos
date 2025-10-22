@@ -738,3 +738,95 @@ namespace playMainCtrlsLaf
 	
 }
 
+// Draw second controls.
+namespace playSecondCtrlsLaf
+{
+	
+	// Declare Laf object.
+	const secondCtrlsLaf = Content.createLocalLookAndFeel();
+	secondCtrlsLaf.registerFunction("drawRotarySlider", function(g, obj)
+	{
+		
+		//Console.print();
+		
+		// Declare assistant variables.
+		var a = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
+		var CSize = 10;
+		var shPath = Content.createPath();
+		shPath.addRoundedRectangle(a, CSize);
+		
+		// Draw shadow.
+		g.beginLayer(false);
+		g.drawDropShadowFromPath(shPath, a, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+		g.applyMask(shPath, a, true);
+		g.endLayer();
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.10));
+		g.fillRoundedRectangle(a, CSize);
+		
+		// Draw slider bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.10));
+		g.fillRoundedRectangle([a[0] + 5, a[3] - 5, a[2] - 10, 6], CSize / 4);
+		
+		// Draw slider progess.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.50));
+		g.fillRoundedRectangle([a[0] + 5, a[3] - 5, obj.valueNormalized * 170 + 6, 6], CSize / 4);
+		//Console.print(trace(obj));
+		
+		// Draw title.
+		g.setFont("Rajdhani", 15);
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.10));
+		g.fillRoundedRectangle([a[0] + 5, a[1] + 5, 1.5 + secondCtrls.knbText[obj.id.replace("knbSecondCtrls")].length * 6, 16], CSize / 2);
+		g.setColour(Colours.withAlpha(0xCECECE, 1));
+		g.drawText(secondCtrls.knbText[obj.id.replace("knbSecondCtrls")], [a[0] + 5, a[1] + 5, secondCtrls.knbText[obj.id.replace("knbSecondCtrls")].length * 6, 16]);
+		
+		// Draw value.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.10));
+		g.fillRoundedRectangle([a[2] - 35, a[1] + 5, 35, 16], CSize / 2);
+		g.setColour(Colours.withAlpha(0xCECECE, 1));
+		g.drawText(Math.fmod(obj.value, 1) == 0.0 ? parseInt(obj.value) + secondCtrls.knbMesuringUnit[obj.id.replace("knbSecondCtrls")] : Engine.doubleToString(obj.value, 1) + secondCtrls.knbMesuringUnit[obj.id.replace("knbSecondCtrls")], [a[2] - 35, a[1] + 5, 35, 16]);
+		
+		//Console.print(secondCtrls.knbText[obj.id.replace("knbSecondCtrls")].length);
+		
+	});
+	
+	for (i in secondCtrls.knbSecondCtrls)
+	{
+		i.setLocalLookAndFeel(secondCtrlsLaf);
+	}
+	
+}
+
+// Draw pedal buttons.
+namespace playPedalControls
+{
+	
+	// Declare Laf object.
+	const btnPlayPedalControlsLaf = Content.createLocalLookAndFeel();
+	btnPlayPedalControlsLaf.registerFunction("drawToggleButton", function(g, obj)
+	{
+		
+		var a = obj.area;
+		var CSize = 10;
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0xFFFFFF, obj.enabled ? (obj.value ? (obj.over ? 0.25 : 0.2) : (obj.over ? 0.2 : 0.1)) : 0.05));
+		g.fillRoundedRectangle(a, CSize);
+		//Console.print(trace(obj));
+		
+		// Draw text.
+		g.setColour(Colours.withAlpha(0xCECECE, obj.enabled ? (obj.value ? (obj.over ? 1 : 0.8) : (obj.over ? 0.8 : 0.5)) : 0.25));
+		g.setFont("Rajdhani", 15);
+		g.drawText(obj.text, a);
+		
+	});
+	
+	// Apply Laf object.
+	for (i in pedalControls.btnPlayPedalControls)
+	{
+		i.setLocalLookAndFeel(btnPlayPedalControlsLaf);
+	}
+	
+}
+

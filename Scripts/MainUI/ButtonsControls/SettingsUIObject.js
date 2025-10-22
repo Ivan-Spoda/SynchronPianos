@@ -2434,9 +2434,9 @@ inline function onknbSettingsEngineDefaultPreloadSizeControl(component, value)
 {
 	
 	// Setings a default preload size.
-	for (i = 0; i < 11; i++)
+	for (i in App.MicSamples)
 	{
-		App.MicSamples[i].setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
+		i.setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
 	}
 	//Synth.getChildSynth("ReleaseSamples").setAttribute(4, knbSettingsEngineDefaultPreloadSize.getValue());
 	
@@ -2449,9 +2449,9 @@ Content.getComponent("knbSettingsEngineDefaultPreloadSize").setControlCallback(o
 inline function onknbSettingsEngineBufferSizeControl(component, value)
 {
 	// Setings a default preload size.
-	for (i = 0; i < 11; i++)
+	for (i in App.MicSamples)
 	{
-		App.MicSamples[i].setAttribute(5, knbSettingsEngineBufferSize.getValue());
+		i.setAttribute(5, knbSettingsEngineBufferSize.getValue());
 	}
 	//Synth.getChildSynth("ReleaseSamples").setAttribute(5, knbSettingsEngineBufferSize.getValue());
 	
@@ -2485,18 +2485,18 @@ inline function onbtnSettingsEngineDeleteDuplicateVoicesMicControl(component, va
 	if (btnSettingsEngineDeleteDuplicateVoicesMic.getValue() == 1)
 	{
 	
-		for (i = 0; i < 11; i++)
+		for (i in App.MicSamples)
 		{
-			App.MicSamples[i].setAttribute(8, 1.00);
+			i.setAttribute(8, 1.00);
 		}
 
 	}
 	else
 	{
 	
-		for (i = 0; i < 11; i++)
+		for (i in App.MicSamples)
 		{
-			App.MicSamples[i].setAttribute(8, 2.00);
+			i.setAttribute(8, 2.00);
 		}
 		
 	}

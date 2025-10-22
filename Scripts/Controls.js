@@ -13,7 +13,10 @@ namespace Controls
 	MainBG.set("height", 455);
 	MainBG.set("borderSize", 0);
 	MainBG.set("borderRadius", 0);
-	MainBG.loadImage(BGImgPath[2], BGImgName[2]);
+	for (i = 0; i < App.BGImgPath.length; i++)
+	{
+		MainBG.loadImage(BGImgPath[i], App.BGImgName[i]);
+	}
 	
 	// Declare load samples tip.
 	const var pnlMissingSamples = Content.addPanel("pnlMissingSamples", 309 - 5, 190 - 5);
@@ -228,7 +231,7 @@ namespace VUMeter
     "ContentType": "MatrixPeakMeter",
     "width": 116,
     "height": 35,
-    "Data": "{\n  \"ProcessorId\": \"Master\",\n  \"Index\": -1,\n  \"FollowWorkspace\": false,\n  \"SegmentLedSize\": 0.0,\n  \"UpDecayTime\": 100.0,\n  \"DownDecayTime\": 1500.0,\n  \"UseSourceChannels\": false,\n  \"SkewFactor\": 0.75,\n  \"PaddingSize\": 3.0,\n  \"ShowMaxPeak\": 0.0,\n  \"ChannelIndexes\": [\n    0,\n    1\n  ]\n}"});
+    "Data": "{\n  \"ProcessorId\": \"Master\",\n  \"Index\": -1,\n  \"FollowWorkspace\": false,\n  \"SegmentLedSize\": 0.0,\n  \"UpDecayTime\": 100.0,\n  \"DownDecayTime\": 1500.0,\n  \"UseSourceChannels\": false,\n  \"SkewFactor\": 0.40,\n  \"PaddingSize\": 3.0,\n  \"ShowMaxPeak\": 0.0,\n  \"ChannelIndexes\": [\n    0,\n    1\n  ]\n}"});
   
 }
 
@@ -389,7 +392,7 @@ namespace playMainControls
 {
 	
 	// Declare panel.
-	const playMainPanel = Content.addPanel("playMainPanel", 10 - 5, 35 + 70 - 5); // -5 from xy. (padding for sh).
+	const playMainPanel = Content.addPanel("playMainPanel", 10 - 5, 35 + 70 - 5); // -5 from xy. (margin for sh).
 	playMainPanel.set("width", 154 + 10);
 	playMainPanel.set("height", 278 + 10);
     		
@@ -430,6 +433,8 @@ namespace mainCtrls
 			knbMainCtrl[i].set("middlePosition", -12);
 			knbMainCtrl[i].set("defaultValue", 0);
 			knbMainCtrl[i].set("stepSize", 0.1);
+			knbMainCtrl[i].set("linkedTo", "knbThVol");
+			
 			
 		}
 		if (i == 2)
@@ -488,4 +493,166 @@ namespace mainCtrls
 
 }
 
+// Second Play ctrls.
+namespace secondCtrls
+{
+	
+	// Declare bg panel.
+	const pnlSecondCtrlsBg = Content.addPanel("pnlSecondCtrlsBg", 584 - 5, 121 - 5 - 35); // -5 from xy. (margin for sh).
+	pnlSecondCtrlsBg.set("width", 196 + 10);
+	
+	// Declare knobs.
+	const knbSecondCtrls = [];
+	const knbText = ["Smooth Attack", "Midi Sensitivity", "Half Pedal", "Pedal Noise", "Key Rel. Noise", "Octave", "Semitones"];
+	const knbMesuringUnit = ["%", "", "%", "dB", "dB", "", ""];
+	for (i = 0; i < knbText.length; i++)
+	{
+		knbSecondCtrls[i] = Content.addKnob("knbSecondCtrls" + i, 10 - 5, 10 - 5 + (36 + 5) * i);
+		knbSecondCtrls[i].set("width", 186 + 10);
+		knbSecondCtrls[i].set("height", 36 + 10);
+		knbSecondCtrls[i].set("text", knbText[i]);
+		knbSecondCtrls[i].set("parentComponent", "pnlSecondCtrlsBg");
+		
+		if (i == 0) // Smooth Attack.
+		{
+			
+			knbSecondCtrls[i].set("max", 100);
+			knbSecondCtrls[i].set("min", 0);
+			knbSecondCtrls[i].set("suffix", "%");
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", 50);
+			knbSecondCtrls[i].set("stepSize", 0.1);
+			
+		}
+		
+		if (i == 1) // Midi Sensitivity.
+		{
+			
+			knbSecondCtrls[i].set("max", 100);
+			knbSecondCtrls[i].set("min", -100);
+			knbSecondCtrls[i].set("suffix", "%");
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", 0);
+			knbSecondCtrls[i].set("stepSize", 0.1);
+			
+			
+		}
+		
+		if (i == 2) // Half Pedal.
+		{
+			
+			knbSecondCtrls[i].set("max", 100);
+			knbSecondCtrls[i].set("min", 0);
+			knbSecondCtrls[i].set("suffix", "%");
+			knbSecondCtrls[i].set("defaultValue", 50);
+			knbSecondCtrls[i].set("middlePosition", 50);
+			knbSecondCtrls[i].set("stepSize", 0.1);
+			
+			
+		}
+		
+		if (i == 3) // Pedal noise.
+		{
+			
+			knbSecondCtrls[i].set("max", 12);
+			knbSecondCtrls[i].set("min", -100);
+			knbSecondCtrls[i].set("suffix", "dB");
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", 0);
+			knbSecondCtrls[i].set("stepSize", 0.1);
+			
+			
+		}
+		
+		if (i == 4) // Key Rel. Noise.
+		{
+			
+			knbSecondCtrls[i].set("max", 0);
+			knbSecondCtrls[i].set("min", -100);
+			knbSecondCtrls[i].set("suffix", "dB");
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", -12);
+			knbSecondCtrls[i].set("stepSize", 0.1);
+			
+			
+		}
+		
+		if (i == 5) // Octave.
+		{
+			
+			knbSecondCtrls[i].set("max", 4);
+			knbSecondCtrls[i].set("min", -4);
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", 0);
+			knbSecondCtrls[i].set("stepSize", 1);
+			
+			
+		}
+		
+		if (i == 6) // Semitones.
+		{
+			
+			knbSecondCtrls[i].set("max", 12);
+			knbSecondCtrls[i].set("min", -12);
+			knbSecondCtrls[i].set("defaultValue", 0);
+			knbSecondCtrls[i].set("middlePosition", 0);
+			knbSecondCtrls[i].set("stepSize", 1);
+			
+			
+		}
+		
+	}
+	
+	// Set panel height.
+	for (i = 0; i < knbSecondCtrls.length; i++) 
+	{
+		
+		pnlSecondCtrlsBg.set("height", (knbSecondCtrls[i].get("height") + 4.35) * i);
+		
+	}
+	
+}
+
+// Pedal Controls.
+namespace pedalControls
+{
+	
+	// Declare panel.
+	const pnlPlayPedalControlsBG = Content.addPanel("pnlPlayPedalControlsBG", -5, -5);
+	Content.setPropertiesFromJSON("pnlPlayPedalControlsBG",
+	{
+		"holdIsRightClick": false,
+		"popupOnRightClick": false,
+		"height": 24.0 + 10,
+	});
+	
+	// Decclare knob.
+	const btnPlayPedalControls = [];
+	const btnText = ["Fourth", "Soft", "Sost", "Sus"];
+	const btnCC = [75, 67, 66, 64];
+	for (i = 0; i < 4; i++)
+	{
+		
+		// Declare buttons.
+		btnPlayPedalControls.push(Content.addButton("btnPlayPedalControls" + i, 5 + 2 + (36 + 5) * i, pnlPlayPedalControlsBG.get("height") / 2 - 20 / 2));
+		btnPlayPedalControls[i].set("text", btnText[i]);
+		btnPlayPedalControls[i].set("width", 36);
+		btnPlayPedalControls[i].set("height", 20);
+		btnPlayPedalControls[i].set("visible", true);
+		btnPlayPedalControls[i].set("enabled", true);
+		btnPlayPedalControls[i].set("enableMidiLearn", false);
+		btnPlayPedalControls[i].set("parentComponent", "pnlPlayPedalControlsBG");
+		
+	}
+	
+	// Auto set width.
+	for (i = 0; i < btnPlayPedalControls.length + 1; i++)
+	{
+		pnlPlayPedalControlsBG.set("width", 3 + (36 + 4) * i + 10);
+	}
+	
+	pnlPlayPedalControlsBG.set("x", 800 / 2 - pnlPlayPedalControlsBG.get("width") / 2);
+	pnlPlayPedalControlsBG.set("y", 376);
+		
+}
 

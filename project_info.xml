@@ -6,9 +6,9 @@
   <Description value="This is a VSL Synchron Pianos port"/>
   <BundleIdentifier value="com.ItUsed.SynchronPianos"/>
   <PluginCode value="Abcd"/>
-  <EmbedAudioFiles value="1"/>
-  <EmbedImageFiles value="1"/>
-  <SupportFullDynamicsHLAC value="1"/>
+  <EmbedAudioFiles value="Yes"/>
+  <EmbedImageFiles value="Yes"/>
+  <SupportFullDynamicsHLAC value="Yes"/>
   <AdditionalDspLibraries value=""/>
   <OSXStaticLibs value=""/>
   <WindowsStaticLibFolder value=""/>
@@ -29,7 +29,7 @@
   <UseRawFrontend value="No"/>
   <ExpansionType value="Disabled"/>
   <EncryptionKey value=""/>
-  <LinkExpansionsToProject value="0"/>
+  <LinkExpansionsToProject value="No"/>
   <ReadOnlyFactoryPresets value="No"/>
   <ForceStereoOutput value="No"/>
   <AdminPermissions value="No"/>

@@ -203,8 +203,16 @@ inline function onSETTING1Control(component, value)
 function onNoteOn()
 {   
 
+	// Set Midi Sensitivity.
+	Message.setVelocity(Math.range(Message.getVelocity() + (secondCtrls.knbSecondCtrls[1].getValue() / 2), 1, 127));
+	
+	// Set Octave && Semitones.
+	Message.setNoteNumber(Message.getNoteNumber() + (12 * secondCtrls.knbSecondCtrls[5].getValue()) + secondCtrls.knbSecondCtrls[6].getValue());
+	
 	// Send velocity data to histogram.
 	VHistogram.sendData();
+	
+	
 }
 
 function onNoteOff()
@@ -213,9 +221,21 @@ function onNoteOff()
 }
  function onController()
 {
-	
-}
- function onTimer()
+	for (i in pedalControls.btnCC)
+	{
+		if (Message.getControllerNumber() == i)
+		{
+			if (Message.getControllerValue() >= 64)
+			{
+				pedalControls.btnPlayPedalControls[pedalControls.btnCC.indexOf(i)].setValue(1);
+			}
+			else
+			{
+				pedalControls.btnPlayPedalControls[pedalControls.btnCC.indexOf(i)].setValue(0);
+			}
+		}
+	}
+} function onTimer()
 {
 	
 }

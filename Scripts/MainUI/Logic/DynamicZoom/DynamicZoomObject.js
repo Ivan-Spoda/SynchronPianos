@@ -85,13 +85,13 @@ ZoomPanel.setMouseCallback(function(event)
 	
 	this.repaint();
 	
-	Controls.pnlMissingSamples.repaint();
-	
-	Controls.pnlAbout.repaint();
-	
-	Controls.pnlTopHandler.repaint();
-	
-	pnlMainSettingsPanel.repaint();
+	for (i in App.AllComponents)
+	{
+		if (i.get("type") == "ScriptPanel")
+		{
+			i.repaint();
+		}
+	}
 	
 });
 

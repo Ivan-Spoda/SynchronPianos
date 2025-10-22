@@ -11,6 +11,9 @@ namespace App
     
    	// Encryption key: 92a7454e7b7d2a206d7b9878a91588f3048450e27c0d461d5f04ac45e75d5487.
    	
+   	// Declare all components var.
+	const AllComponents = Content.getAllComponents("");
+   	
    	// Declare master.
    	const var Master = Synth.getChildSynth("Master");
     
@@ -22,21 +25,8 @@ namespace App
 	// Instrument type.
 	const instrType = ["YCFX", "ConcertD", "FF", "BI"];
 	
-	// Declare mic count.
-	const micCount = [10, 11, 11, 11];
-	
-	const instrSamples = {
-		"YCFX" : [],
-		"ConcertD" : ["ConcertDMic1.ch1", "ConcertDMic1.ch2", "ConcertDMic1.ch3", "ConcertDMic2.ch1",
-		"ConcertDMic2.ch2", "ConcertDMic3.ch1", "ConcertDMic3.ch2", "ConcertDMic3.ch3", "ConcertDMic4.ch1",
-		"ConcertDMic4.ch2", "ConcertDMic4.ch3", "ConcertDMic5.ch1", "ConcertDMic5.ch2", "ConcertDMic5.ch3",
-		"ConcertDMic6.ch1", "ConcertDMic6.ch2", "ConcertDMic7.ch1", "ConcertDMic7.ch2", "ConcertDMic7.ch3",
-		"ConcertDMic8.ch1", "ConcertDMic8.ch2", "ConcertDMic8.ch3", "ConcertDMic9.ch1", "ConcertDMic9.ch2",
-		"ConcertDMic10.ch1", "ConcertDMic10.ch2", "ConcertDMic11.ch1", "ConcertDMic11.ch2"],
-		"FF" : [],
-		"BI" : []};
-	
-	//const ConcertDSamples = 
+	// Fourth pedal available control.
+	const FP = [0, 0, 1, 0];
 	
 	// Declare const blur amount.
 	const blurAm = 10;
@@ -44,18 +34,32 @@ namespace App
 	// Declare reverb settings.
 	const var ReverbSettings = Synth.getEffect("ReverbSettings");
 	
+	// Mics amount.
+	const micAm = [10, 11, 11, 11];
+	
 	// Dynamic mod.
 	const var Dynamic = [];
-	for (i = 0; i < 11; i++)
+	for (i = 0; i < 1; i++)
 	{
-		Dynamic.push(Synth.getModulator("GlobalMicVS" + (i + 1)));
+		Dynamic.push(Synth.getModulator("micVmod" + (i + 1)));
 	}
 	
+	// Half Pedal.
+	const HPRelMod = Synth.getTableProcessor("HPRelMod");
+	HPRelMod.setTablePoint(0, 0, 0, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	HPRelMod.setTablePoint(0, 1, 0.475, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	HPRelMod.setTablePoint(0, 2, 0.875, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	HPRelMod.setTablePoint(0, 3, 1, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	
+	// Smooth Attack.
+	const SAAttMod = Synth.getTableProcessor("SAAttMod");
+	SAAttMod.setTablePoint(0, 0, 0, 0, 0.50); // tIDX, pIDX, X, Y, C.
+
 	// Declare Mics sampler.
 	const var MicSamples = [];
-	for (i = 0; i < 11; i++)
+	for (i = 0; i < 1; i++)
 	{
-		MicSamples[i] = Synth.getChildSynth("Mic" + (i + 1));
+		MicSamples.push(Synth.getChildSynth("Mic" + (i + 1)));
 		MicSamples[i].asSampler().clearSampleMap();
 	}
 	
@@ -114,6 +118,9 @@ namespace App
 		setImgIndex = 0;
 		Controls.MainBG.repaint();
 		
+		// On/off fourth pedal.
+		pedalControls.btnPlayPedalControls[0].set("enabled", FP[Index]);
+		
 		// Load. Mic1 load for first time. ()
 		for (i = 0; i < MicSamples.length; i++)
 		{
@@ -124,6 +131,6 @@ namespace App
 			
 		}
 		
-	}
+	};
 	
 }

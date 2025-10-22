@@ -129,13 +129,21 @@ namespace ControlsCallbacks
 		break;
 		}
 		
-		Controls.pnlMissingSamples.repaint();
+		//Controls.pnlMissingSamples.repaint();
 		
-		Controls.pnlAbout.repaint();
+		//Controls.pnlAbout.repaint();
 		
-		Controls.pnlTopHandler.repaint();
+		//Controls.pnlTopHandler.repaint();
 		
-		pnlMainSettingsPanel.repaint();
+		//pnlMainSettingsPanel.repaint();
+		
+		for (i in App.AllComponents)
+		{
+			if (i.get("type") == "ScriptPanel")
+			{
+				i.repaint();
+			}
+		}
 		
 	};
 	Content.getComponent("cmbResize").setControlCallback(oncmbResizeControl);
@@ -194,8 +202,6 @@ namespace ControlsCallbacks
 				mainCtrls.lblNameValueLbls[idx].set("text", "-Inf");				
 			}
 			
-			thVolKnb.knbThVol.setValue(value);
-			
 			App.Master.setAttribute(0, Engine.getGainFactorForDecibels(value));
 			
 		}
@@ -231,9 +237,6 @@ namespace ControlsCallbacks
 	inline function onknbThVolControl(component, value)
 	{
 		
-		// Set value.
-		mainCtrls.knbMainCtrl[1].setValue(value);
-		
 		if (Math.fmod(value, 1) == 0.0)
 		{
 			mainCtrls.lblNameValueLbls[1].set("text", parseInt(value));
@@ -257,7 +260,50 @@ namespace ControlsCallbacks
 		
 	};
 	Content.getComponent("knbThVol").setControlCallback(onknbThVolControl);
-
 	
-
+	// Second Controls.
+	inline function onknbSecondCtrlsControl(component, value)
+	{
+		
+		local idx = secondCtrls.knbSecondCtrls.indexOf(component);
+		
+		if (idx == 0)
+		{
+			App.SAAttMod.setTablePoint(0, 0, 0, component.getValueNormalized(), 0.50); // tIDX, pIDX, X, Y, C.
+		}
+		
+		if (idx == 2)
+		{
+			App.HPRelMod.setTablePoint(0, 0, 0, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 1, 0.475, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 2, 0.850, 0.2 + (component.getValueNormalized() * 0.8), 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 3, 1, 0.2 + (component.getValueNormalized() * 0.8), 0.50); // tIDX, pIDX, X, Y, C.
+		}
+		
+	};
+	
+	// Apply callback.
+	for (i in secondCtrls.knbSecondCtrls)
+	{
+		i.setControlCallback(onknbSecondCtrlsControl);
+	}
+	
+	// Pedal control.
+	inline function onbtnPlayPedalControlsControl(component, value)
+	{
+		
+		// Declare idx.
+		local idx = pedalControls.btnPlayPedalControls.indexOf(component);
+		
+		// Send CC.
+		Synth.sendControllerToChildSynths(pedalControls.btnCC[idx], 127 * value);
+		
+	};
+	
+	// Applu callback.
+	for (i in pedalControls.btnPlayPedalControls)
+	{
+		i.setControlCallback(onbtnPlayPedalControlsControl);
+	}
+	
 }
