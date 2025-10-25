@@ -114,8 +114,8 @@ namespace App
 	
 		// Set vallpapers. 2 - Index.
 		Controls.MainBG.unloadAllImages();
-		Controls.MainBG.loadImage(BGImgPath[0], BGImgName[0]);
-		setImgIndex = 0;
+		Controls.MainBG.loadImage(BGImgPath[Index], BGImgName[Index]);
+		setImgIndex = Index;
 		Controls.MainBG.repaint();
 		
 		// On/off fourth pedal.

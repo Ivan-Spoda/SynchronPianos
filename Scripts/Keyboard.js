@@ -40,14 +40,14 @@ pnlKeyboardBG.set("itemColour", Colours.black);
 pnlKeyboardBG.set("itemColour2", Colours.black);
 const var fltKeyboard = Content.addFloatingTile("fltKeyboard", 1, 0);
 Content.setPropertiesFromJSON("fltKeyboard", {
-	"type": "ScriptFloatingTile",
-	"id": "fltKeyboard",
-	"width": 798.0,
-	"height": 70.0,
-	"ContentType": "Keyboard",
-	"Data": "{\n  \"KeyWidth\": 14.0,\n  \"DisplayOctaveNumber\": false,\n  \"LowKey\": 12,\n  \"HiKey\": 108,\n  \"CustomGraphics\": false,\n  \"DefaultAppearance\": false,\n  \"BlackKeyRatio\": 0.6,\n  \"ToggleMode\": false,\n  \"MidiChannel\": 1,\n  \"UseVectorGraphics\": true,\n  \"UseFlatStyle\": false,\n  \"MPEKeyboard\": false,\n  \"MPEStartChannel\": 2,\n  \"MPEEndChannel\": 16\n}",
-	"FontSize": 0.0,
-	"parentComponent": "pnlKeyboardBG"});
+"type": "ScriptFloatingTile",
+"id": "fltKeyboard",
+"width": 798.0,
+"height": 70.0,
+"ContentType": "Keyboard",
+"Data": "{\n  \"KeyWidth\": 14.0,\n  \"DisplayOctaveNumber\": false,\n  \"LowKey\": 12,\n  \"HiKey\": 108,\n  \"CustomGraphics\": false,\n  \"DefaultAppearance\": false,\n  \"BlackKeyRatio\": 0.6,\n  \"ToggleMode\": false,\n  \"MidiChannel\": 1,\n  \"UseVectorGraphics\": true,\n  \"UseFlatStyle\": false,\n  \"MPEKeyboard\": false,\n  \"MPEStartChannel\": 2,\n  \"MPEEndChannel\": 16\n}",
+"FontSize": 0.0,
+"parentComponent": "pnlKeyboardBG"});
 
 // Create LookAndFeel.
 const keyboardLaf = Content.createLocalLookAndFeel();
@@ -133,8 +133,9 @@ keyboardLaf.registerFunction("drawWhiteNote", function(g, obj)
 
 });
 
+
 // Draw black note via LAF.
-keyboardLaf.registerFunction("drawBlackNote", function(g, obj)
+keyboardLaf.registerFunction("drawBlackNote", function (g, obj)
 {
     if (!obj.down)
     {
@@ -170,7 +171,7 @@ keyboardLaf.registerFunction("drawBlackNote", function(g, obj)
 });
 
 
-function setInactiveKeys()
+inline function setInactiveKeys()
 {
 	// Draw inactive keys by condition.
 	if (obj.noteNumber < inLoKey)

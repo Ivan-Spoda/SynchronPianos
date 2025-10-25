@@ -327,14 +327,15 @@ namespace resizeControl
 	cmbResize.set("itemColour2", cmbResize.get("itemColour"));
 	cmbResize.set("width", 70);
 	cmbResize.set("height", 35);
-	cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n175%\n180%\nReset");
-	cmbResize.set("saveInPreset", false);
+	cmbResize.set("saveInPreset", true);
 	cmbResize.set("useCustomPopup", true);
 	cmbResize.set("fontName", "Rajdhani");
 	cmbResize.set("fontSize", 17);
 	cmbResize.set("fontStyle", "Regular");
+	cmbResize.set("items", "75%\n80%\n100%\n125%\n150%\n175%\n180%\nReset");
 	cmbResize.set("popupAlignment", "bottom");
-	cmbResize.set("defaultValue", 0);
+	cmbResize.set("parentComponent", "pnlTopHandler");
+	cmbResize.set("defaultValue", 3);
 	
 }
 

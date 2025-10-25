@@ -9,6 +9,7 @@
         <Processor Type="ScriptProcessor" ID="Main.UI" Bypassed="0">
           <ChildProcessors/>
           <Content>
+            <Control type="ScriptComboBox" id="cmbResize" value="3.0"/>
             <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
             <Control type="ScriptSlider" id="knbThVol" value="0.0"/>
             <Control type="ScriptSlider" id="knbLoadingProgress" value="0"/>
@@ -21,10 +22,10 @@
             <Control type="ScriptButton" id="btnVendorSClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderAbout" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0"/>
-            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="1.0"/>
-            <Control type="ScriptSlider" id="knbMainCtrl0" value="-12.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0.0"/>
+            <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0.0"/>
+            <Control type="ScriptSlider" id="knbMainCtrl0" value="-100.0"/>
             <Control type="ScriptSlider" id="knbMainCtrl2" value="100.0"/>
             <Control type="ScriptSlider" id="knbSecondCtrls0" value="0.0"/>
             <Control type="ScriptSlider" id="knbSecondCtrls1" value="0.0"/>
@@ -36,7 +37,7 @@
             <Control type="ScriptButton" id="btnPlayPedalControls0" value="0.0"/>
             <Control type="ScriptButton" id="btnPlayPedalControls1" value="0.0"/>
             <Control type="ScriptButton" id="btnPlayPedalControls2" value="0.0"/>
-            <Control type="ScriptButton" id="btnPlayPedalControls3" value="0"/>
+            <Control type="ScriptButton" id="btnPlayPedalControls3" value="0.0"/>
           </Content>
           <UIData Source="MasterUIData"/>
         </Processor>
@@ -263,7 +264,7 @@
         </Processor>
         <Processor Type="EffectChain" ID="FX" Bypassed="0">
           <ChildProcessors>
-            <Processor Type="SimpleGain" ID="ReverbSettings" Bypassed="0" Gain="-12.0"
+            <Processor Type="SimpleGain" ID="ReverbSettings" Bypassed="0" Gain="-100.0"
                        Delay="25.0" Width="200.0" Balance="0.0" InvertPolarity="0.0">
               <ChildProcessors>
                 <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">

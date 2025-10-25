@@ -100,33 +100,14 @@ namespace ControlsCallbacks
 	{
 	
 		// Set UI scaling.
-		switch (resizeControl.cmbResize.getValue())
+		if (resizeControl.cmbResize.getItemText().replace("%") != "Reset")
 		{
-		case 1:
-			Settings.setZoomLevel(0.75);
-			break;
-		case 2:
-			Settings.setZoomLevel(0.80);
-			break;
-		case 3:
-			Settings.setZoomLevel(1.00);
-			break;
-		case 4:
-			Settings.setZoomLevel(1.25);
-			break;
-		case 5:
-			Settings.setZoomLevel(1.50);
-			break;
-		case 6:
-			Settings.setZoomLevel(1.75);
-			break;
-		case 7:
-			Settings.setZoomLevel(1.80);
-			break;
-		case 8:
-			Settings.setZoomLevel(1.50);
-			resizeControl.cmbResize.setValue(5);
-		break;
+			Settings.setZoomLevel(parseFloat(resizeControl.cmbResize.getItemText().replace("%")) / 100);
+		}
+		else
+		{
+			resizeControl.cmbResize.setValue(3);
+			Settings.setZoomLevel(parseFloat(resizeControl.cmbResize.getItemText().replace("%")) / 100);
 		}
 		
 		//Controls.pnlMissingSamples.repaint();
@@ -135,7 +116,7 @@ namespace ControlsCallbacks
 		
 		//Controls.pnlTopHandler.repaint();
 		
-		//pnlMainSettingsPanel.repaint();
+		//pnlMainSettingsPanel.repaint();		
 		
 		for (i in App.AllComponents)
 		{

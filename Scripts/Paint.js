@@ -5,7 +5,7 @@ namespace BGIcon
 	{
 		
 		// Draw image.
-		g.drawImage(BGImgName[App.setImgIndex], [-25, 0, this.getLocalBounds(0)[2], this.getLocalBounds(0)[3]], 0, 75);
+		g.drawImage(BGImgName[App.setImgIndex], [-25, 0, this.getLocalBounds(0)[2], this.getLocalBounds(0)[3]], 0, 0); // 75 offset.
 		
 	});
 	

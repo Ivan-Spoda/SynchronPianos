@@ -31,11 +31,11 @@
                  width="30" height="35" editable="0" fontName="Inria Sans Light"
                  fontStyle="Light" alignment="bottomLeft" fontSize="8" text="1.230"
                  textColour="1275068416" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="8" itemColour="-2133930290"
+      <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" itemColour="-2133930290"
                  itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
-                 saveInPreset="0" useCustomPopup="1" fontName="Rajdhani" fontSize="17"
-                 fontStyle="Regular" bgColour="0" textColour="0" text="" defaultValue="0"
-                 parentComponent="pnlTopHandler"/>
+                 useCustomPopup="1" fontName="Rajdhani" fontSize="17" fontStyle="Regular"
+                 bgColour="0" textColour="0" text="1.0" defaultValue="3" parentComponent="pnlTopHandler"
+                 max="8"/>
       <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
                  height="35" enableMidiLearn="0" parentComponent="pnlTopHandler"/>
       <Component type="ScriptSlider" id="knbThVol" x="425" y="0" width="35" height="35"
@@ -116,7 +116,7 @@
                height="14" isMomentary="1" enableMidiLearn="0" parentComponent="pnlMainVendorSelectorTab"/>
   </Component>
   <Component type="ScriptPanel" id="pnlMainSettingsPanel" x="285" y="50" width="230"
-             height="136" visible="0">
+             height="304" visible="0">
     <Component type="ScriptPanel" id="mainSettingsHeader" x="5" y="5" width="220"
                height="51" parentComponent="pnlMainSettingsPanel">
       <Component type="ScriptButton" id="btnMainSettingsHeaderAbout" x="8" y="8"
@@ -135,8 +135,7 @@
                  enableMidiLearn="0"/>
     </Component>
     <Component type="ScriptPanel" id="pnlMainInterfaceSettings" x="5" y="51"
-               width="220" height="248" parentComponent="pnlMainSettingsPanel"
-               visible="0">
+               width="220" height="248" parentComponent="pnlMainSettingsPanel">
       <Component type="ScriptSlider" id="knbSettingsInterfaceMiddleC" x="10" y="10"
                  middlePosition="4.0" stepSize="1.0" min="3" max="5" width="200"
                  height="33" defaultValue="4.0" showTextBox="0" enableMidiLearn="0"
@@ -187,7 +186,7 @@
                  parentComponent="pnlMainEngineSettings" saveInPreset="0"/>
     </Component>
     <Component type="ScriptPanel" id="pnlMainDataSettings" x="5" y="51" width="220"
-               height="79" parentComponent="pnlMainSettingsPanel">
+               height="79" parentComponent="pnlMainSettingsPanel" visible="0">
       <Component type="ScriptSlider" id="knbSettingsEngineSetDriveType" x="10"
                  y="10" middlePosition="0.5" width="200" height="33" stepSize="1.0"
                  showTextBox="0" enableMidiLearn="0" mouseSensitivity="0.05" parentComponent="pnlMainDataSettings"
@@ -223,7 +222,7 @@
                editable="0"/>
     <Component type="ScriptLabel" id="lblNameValueLbls0" x="15" y="48" width="68"
                height="28" parentComponent="playMainPanel" fontName="Rajdhani"
-               alignment="left" text="-12" itemColour2="0" textColour="4291743438"
+               alignment="left" text="-Inf" itemColour2="0" textColour="4291743438"
                fontSize="34" fontStyle="Regular" editable="0"/>
     <Component type="ScriptLabel" id="lblNameValueLbls1" x="15" y="144" width="68"
                height="28" parentComponent="playMainPanel" fontName="Rajdhani"

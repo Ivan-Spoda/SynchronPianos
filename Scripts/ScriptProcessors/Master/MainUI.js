@@ -72,7 +72,6 @@ include("ControlsCallbacks.js");
 include("Settings.js");
 include("Timers.js");
 
-
 // Declare settings path
 const var SettingsPath = "../PluginSettings.json";
 
@@ -82,46 +81,23 @@ reg SettingsState;
 // Settings file name and container.
 reg PluginSettings;
 
-// Update after init phase declares. 
-function updateByInit()
-{
-	// Set zoom level on init.
-	switch (Engine.doubleToString(Settings.getZoomLevel(), 0))
-	{
-		case 0.75:
-			resizeControl.cmbResize.setValue(1);
-		break;
-		
-		case 0.80:
-			resizeControl.cmbResize.setValue(2);
-		break;
-		
-		case 1:
-			resizeControl.cmbResize.setValue(3);
-		break;
-		
-		case 1.25:
-			resizeControl.cmbResize.setValue(4);
-		break;
-		
-		case 1.50:
-			resizeControl.cmbResize.setValue(5);
-		break;
-		
-		case 1.75:
-			resizeControl.cmbResize.setValue(6);
-		break;
-		
-		case 1.80:
-			resizeControl.cmbResize.setValue(7);
-		break;
-	}
-}
-
-updateByInit();
-
 // Load settings.
 PluginSettings = Engine.loadFromJSON(SettingsPath);
+
+// Check Zoom level.
+resizeControl.cmbResize.set("text", Settings.getZoomLevel());
+for (i = 0; i < 8; i++)
+{
+	resizeControl.cmbResize.setValue(i);
+	if (parseFloat(resizeControl.cmbResize.getItemText().replace("%")) / 100 == resizeControl.cmbResize.get("text"))
+	{
+		
+		break;
+		
+	}
+	
+}
+
 
 // Check container. if contain nothing set Init state.
 if (PluginSettings == "")
