@@ -1,7 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<ExpansionSettings>
-  <UUID value=""/>
-  <Tags value=""/>
-  <Description value=""/>
-</ExpansionSettings>
+<ExpansionInfo Name="Synchron Pianos" Version="1.2.3" Company="It Used CC" CompanyURL="https://t.me/ItUsed_CC"
+               Description="This is a VSL Synchron Pianos port" Tags="" UUID=""
+               HiseVersion="4.1.0" ProjectName="Synchron Pianos" ProjectVersion="1.2.3"/>

@@ -49,12 +49,18 @@ namespace Controls
 	btnAboutClose.set("isMomentary", true);
 	
 	// Add TopHandler ui element.
-	Content.addPanel("pnlTopHandler", 0, 0);
-	const var pnlTopHandler = Content.getComponent("pnlTopHandler");
-	pnlTopHandler.set("width", ScrW);
+	const pnlTopHandler0 = Content.addPanel("pnlTopHandler0", 0, 0);
+	pnlTopHandler0.set("width", 800);
+	pnlTopHandler0.set("height", 40);
+	pnlTopHandler0.set("borderSize", 0);
+	pnlTopHandler0.set("borderRadius", 10);
+	pnlTopHandler0.set("parentComponent", "MainUI");
+	const pnlTopHandler = Content.addPanel("pnlTopHandler", 0, 0);
+	pnlTopHandler.set("width", 800);
 	pnlTopHandler.set("height", 40);
 	pnlTopHandler.set("borderSize", 0);
 	pnlTopHandler.set("borderRadius", 10);
+	pnlTopHandler.set("parentComponent", "pnlTopHandler0");
 	
 	// Add TopHandlerInstrumentLabel and TopHandlerVersionLabel ui element.
 	Content.addLabel("lblTopHandlerInstrumentLabel", 5, 0);
@@ -67,6 +73,7 @@ namespace Controls
 	lblTopHandlerInstrumentLabel.set("alignment", "left");
 	lblTopHandlerInstrumentLabel.set("fontSize", 25);
 	lblTopHandlerInstrumentLabel.set("text", "SYNCHRON PIANOS");
+	lblTopHandlerInstrumentLabel.set("parentComponent", "pnlTopHandler");
 	
 	// Add TopHandlerVersionLabel ui element.
 	Content.addLabel("lblTopHandlerVersionLabel", 5, 0);
@@ -79,8 +86,9 @@ namespace Controls
 	lblTopHandlerVersionLabel.set("alignment", "bottomLeft");
 	lblTopHandlerVersionLabel.set("fontSize", 8);
 	lblTopHandlerVersionLabel.set("text", "1.230");
+	lblTopHandlerVersionLabel.set("parentComponent", "pnlTopHandler");
 	
-	// Init. Declare handler.
+	// Init. Declare bottom handler.
 	const var pnlBottomHandler = Content.addPanel("pnlBottomHandler", 0, 0);
 	pnlBottomHandler.set("width", 800);
 	pnlBottomHandler.set("height", 20);
@@ -136,6 +144,8 @@ namespace VHistogram
     const var pnlVelocityHistogram = Content.addPanel("pnlVelocityHistogram", 190 - 10, 0);
     pnlVelocityHistogram.set("width", 128 + 10);
     pnlVelocityHistogram.set("height", 35);
+    pnlVelocityHistogram.set("parentComponent", "pnlTopHandler");
+    
     
     // Ring buffer for contain velocity values.
     reg velocityBuffer = [];
@@ -226,6 +236,7 @@ namespace VUMeter
     "x": 323 - 10,
     "y": 0,
     "bgColour": 0,
+    "parentComponent": "pnlTopHandler",
     "itemColour": 0,
     "itemColour2": 0,
     "ContentType": "MatrixPeakMeter",
@@ -313,6 +324,7 @@ namespace selectVendorMenu
 	btnShowVendors.set("height", btnShowVendors.get("width"));
 	btnShowVendors.set("enableMidiLearn", false);
 	btnShowVendors.set("saveInPreset", false);
+	btnShowVendors.set("parentComponent", "pnlTopHandler");
 	btnShowVendors.setValue(0);
 		
 }
@@ -388,6 +400,17 @@ namespace mainTabControls
 	
 }
 
+// Main controls0.
+namespace playMainControls0
+{
+	
+	// Declare panel.
+	const playMainPanel0 = Content.addPanel("playMainPanel0", 10 - 5, 35 + 70 - 5); // -5 from xy. (margin for sh).
+	playMainPanel0.set("width", 154 + 10);
+	playMainPanel0.set("height", 278 + 10);
+    		
+}
+
 // Main controls.
 namespace playMainControls
 {
@@ -396,6 +419,7 @@ namespace playMainControls
 	const playMainPanel = Content.addPanel("playMainPanel", 10 - 5, 35 + 70 - 5); // -5 from xy. (margin for sh).
 	playMainPanel.set("width", 154 + 10);
 	playMainPanel.set("height", 278 + 10);
+	//playMainPanel.set("parentComponent", "playMainPanel0");
     		
 }
 
@@ -657,3 +681,68 @@ namespace pedalControls
 		
 }
 
+// Floating preset panel.
+namespace flPPanel
+{
+	
+	// Declare handler panel.
+    const pnlBPresets0 = Content.addPanel("pnlBPresets0", 0, 0);
+    Content.setPropertiesFromJSON("pnlBPresets0", {
+    "width": 800,
+    "parentComponent": "MainUI",
+    "height": 40,
+    "y": 545 - 56 - pnlBPresets0.get("height"),
+    "holdIsRightClick": 0,
+    "popupOnRightClick": 0, 
+    "allowDragging": true});
+    pnlBPresets0.setDraggingBounds([pnlBPresets0.get("x"), pnlBPresets0.get("y") - pnlBPresets0.get("height") + 6, pnlBPresets0.get("width"), pnlBPresets0.get("height") * 2 - 6]);
+    
+    // Declare handler panel.
+    const pnlBPresets = Content.addPanel("pnlBPresets", 0, 6);
+    Content.setPropertiesFromJSON("pnlBPresets", {
+    "width": 800,
+    "parentComponent": "pnlBPresets0",
+    "height": 40 - 6,
+    "holdIsRightClick": 0,
+    "popupOnRightClick": 0});
+    
+    // Declare presets text.
+	const btnText = ["Concert", "Intimate", "Player", "Pop", "Ambience", "Mighty", "More..."];
+	
+	// Declare preset buttons.
+	const btnW = pnlBPresets.get("width") / btnText.length;
+	const btnH = pnlBPresets.get("height") - 6;
+	const btnPresets = [];
+	for (i = 0; i < btnText.length; i++)
+	{
+		btnPresets[i] = Content.addButton("btnPresets" + i, 0 + btnW * i, 6);
+		btnPresets[i].set("width", btnW);
+		btnPresets[i].set("height", btnH);
+		btnPresets[i].set("text", btnText[i]);
+		btnPresets[i].setValue(0);
+		Content.setPropertiesFromJSON("btnPresets" + i, {
+	    "parentComponent": "pnlBPresets",
+	    "bgColour": 0,
+	    "itemColour": 0,
+	    "itemColour2": 0,
+	    "textColour": 0,
+	    "enableMidiLearn": false,
+	    "radioGroup": "4",
+	    "isVertical": false,
+	    "saveInPreset": false});
+	}
+    
+}
+
+
+namespace appSettings
+{
+	const btnSettingsObject = Content.addButton("btnSettingsObject", 540, 0);
+	btnSettingsObject.set("width", 35);
+	btnSettingsObject.set("height", btnSettingsObject.get("width"));
+	btnSettingsObject.set("isMomentary", false);
+	btnSettingsObject.set("enableMidiLearn", false);
+	btnSettingsObject.set("parentComponent", "pnlTopHandler");
+	btnSettingsObject.set("defaultValue", 0);
+	
+}

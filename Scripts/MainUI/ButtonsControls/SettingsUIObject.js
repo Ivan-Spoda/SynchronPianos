@@ -2236,7 +2236,7 @@ inline function onbtnMainSettingsHeaderCloseControl(component, value)
 	{
 		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
 		mainTabControls.pnlTabPanelBG.fadeComponent(true, App.animationFadeTime);
-		btnSettingsObject.setValue(0);
+		appSettings.btnSettingsObject.setValue(0);
 		userSettingsExporter();
 	}
 	

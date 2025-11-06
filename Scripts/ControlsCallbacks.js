@@ -287,4 +287,22 @@ namespace ControlsCallbacks
 		i.setControlCallback(onbtnPlayPedalControlsControl);
 	}
 	
+	// On settim]ngs button.
+	inline function onbtnSettingsObjectControl(component, value)
+	{
+	
+		if (value)
+		{	
+			pnlMainSettingsPanel.fadeComponent(true, App.animationFadeTime);
+			mainTabControls.pnlTabPanelBG.fadeComponent(false, App.animationFadeTime);
+		}
+		else
+		{	
+			pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
+			mainTabControls.pnlTabPanelBG.fadeComponent(true, App.animationFadeTime);
+		}
+		
+	};
+	Content.getComponent("btnSettingsObject").setControlCallback(onbtnSettingsObjectControl);
+	
 }

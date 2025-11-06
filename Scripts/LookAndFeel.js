@@ -830,3 +830,132 @@ namespace playPedalControls
 	
 }
 
+// Draw buttons used at bottom preset panel.
+namespace presetsButtonLaf
+{
+	
+	// Declare Laf object.
+	const btnPresetsLaf = Content.createLocalLookAndFeel();
+	btnPresetsLaf.registerFunction("drawToggleButton", function(g, obj)
+	{
+		 
+		// Declare assistant variables.
+		var a = [obj.area[0] + 3, obj.area[1], obj.area[2] - 6, obj.area[3] - 4];
+		
+		// Set font.
+		g.setFont("Rajdhani", 24);
+		
+		// Draw bg.
+		if (obj.value)
+		{
+			
+			// Draw bg
+			g.setColour(Colours.withAlpha(0xFFFFFF, obj.over ? 0.08 : 0.05));
+			g.fillRoundedRectangle(a, 5);
+			
+			// Draw text.
+			g.setColour(Colours.withAlpha(0xCECECE, obj.over ? 0.9 : 0.8));
+			g.drawText(obj.text, a);
+			
+		}
+		else
+		{
+			
+			// Draw bg
+			g.setColour(Colours.withAlpha(0xFFFFFF, obj.over ? 0.05 : 0));
+			g.fillRoundedRectangle(a, 5);
+			
+			// Draw text.
+			g.setColour(Colours.withAlpha(0xCECECE, obj.over ? 0.6 : 0.5));
+			g.drawText(obj.text, a);
+			
+		}
+
+	});
+	
+	// Apply laf object.
+	for (i in flPPanel.btnPresets)
+	{
+		i.setLocalLookAndFeel(btnPresetsLaf);
+	}
+	
+}
+
+// Settings object Laf.
+namespace settingsObjPaint
+{
+	
+	const btnSettingsObjectLaf = Content.createLocalLookAndFeel();
+	btnSettingsObjectLaf.registerFunction("drawToggleButton", function(g, obj)
+	{
+	
+		// Declare areas.
+		var settingsButtonArea = [obj.area[0] + 5, obj.area[1] + 5, obj.area[2] - 10, obj.area[3] - 10];
+		var settingsButtonResizeIconWH = 23;
+		var settingsButtonResizeIconXY = settingsButtonResizeIconWH / 2;
+		var settingsButtonPathArea = [obj.area[0] + settingsButtonResizeIconXY, obj.area[1] + settingsButtonResizeIconXY, obj.area[2] - settingsButtonResizeIconWH, obj.area[3] - settingsButtonResizeIconWH];
+	
+		// Declare shadow path.
+		var settingsButtonShadowPath = Content.createPath();
+		settingsButtonShadowPath.addRoundedRectangle(obj.area, 5);
+		
+		// Draw shadow.
+		g.beginLayer(false);
+		g.drawDropShadowFromPath(settingsButtonShadowPath, settingsButtonArea, Colours.withAlpha(Colours.black, 0.25), 2, [0, 0]);
+		g.applyMask(settingsButtonShadowPath, settingsButtonArea, true);
+		g.endLayer();
+		
+		
+		if (obj.value == false)
+		{
+		
+			// Draw button bg.
+			g.setColour(Colours.withAlpha(0xcecece, 0.20));
+			g.fillRoundedRectangle(settingsButtonArea, 5);
+			
+			// Draw button icon.
+			g.setColour(Colours.withAlpha(0x000000, 0.50));
+			g.fillPath(settingsPathIcon.settingsIconPathData, settingsButtonPathArea);
+		}
+		
+		if (obj.over && obj.value == false)
+		{
+			
+			// Draw button bg.
+			g.setColour(Colours.withAlpha(0xcecece, 0.25));
+			g.fillRoundedRectangle(settingsButtonArea, 5);
+			
+			// Draw button icon.
+			g.setColour(Colours.withAlpha(0x000000, 0.55));
+			g.fillPath(settingsPathIcon.settingsIconPathData, settingsButtonPathArea);
+		}
+		
+		if (obj.value == true)
+		{
+			
+			// Draw button bg.
+			g.setColour(Colours.withAlpha(0xcecece, 0.70));
+			g.fillRoundedRectangle(settingsButtonArea, 5);
+			
+			// Draw button icon.
+			g.setColour(Colours.withAlpha(0x000000, 0.70));
+			g.fillPath(settingsPathIcon.settingsIconPathData, settingsButtonPathArea);
+		}
+		
+		if (obj.over && obj.value == true)
+		{
+			
+			// Draw button bg.
+			g.setColour(Colours.withAlpha(0xcecece, 0.25));
+			g.fillRoundedRectangle(settingsButtonArea, 5);
+			
+			// Draw button icon.
+			g.setColour(Colours.withAlpha(0x000000, 0.55));
+			g.fillPath(settingsPathIcon.settingsIconPathData, settingsButtonPathArea);
+		}
+		
+	});
+	
+	appSettings.btnSettingsObject.setLocalLookAndFeel(btnSettingsObjectLaf);
+	
+}

@@ -6,6 +6,7 @@ namespace App
     // Notice: Radio group 1 is used into settings switch tab,
     Radio group 2 is used into vendor select tab,
     Radio group 3 used into tab switch.
+    Radio group 4 used into bottom preset floating tab.
     
     */
     
@@ -15,7 +16,10 @@ namespace App
 	const AllComponents = Content.getAllComponents("");
    	
    	// Declare master.
-   	const var Master = Synth.getChildSynth("Master");
+   	const Master = Synth.getChildSynth("Master");
+   	
+   	// Cutoff voices amount.
+   	Settings.setVoiceMultiplier(2);
     
    	// Bg settings.
 	var BGImgPath = ["{PROJECT_FOLDER}YCFX/YCFX_bg.png", "{PROJECT_FOLDER}ConcertD/ConcertD_bg.png", "{PROJECT_FOLDER}None.png"]; // "{PROJECT_FOLDER}BG/".

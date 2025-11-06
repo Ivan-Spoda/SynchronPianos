@@ -52,6 +52,151 @@ Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Italic.ttf", "Inria Sans Ital
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-Light.ttf", "Inria Sans Light");
 Engine.loadFontAs("{PROJECT_FOLDER}Fonts/InriaSans-LightItalic.ttf", "Inria Sans LightItalic");
 
+// Setup module tree.
+namespace ModuleTree
+{
+	
+	// Setup architecture. (Module tree).
+	const numMics = 11;
+	const arcBuilder = Synth.createBuilder();
+	
+	// Clear build.
+	arcBuilder.clear();
+	
+	// Create global mod. (Half-Pedal).
+	var GlobalMod = arcBuilder.create(arcBuilder.SoundGenerators.GlobalModulatorContainer, "GlobalMod", 0, arcBuilder.ChainIndexes.Direct);
+	var HPRelMod = arcBuilder.create(arcBuilder.Modulators.KeyNumber, "HPRelMod", GlobalMod, arcBuilder.ChainIndexes.GlobalMod);
+	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 0, 0, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.475, 0.20); // Add point. 1.
+	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.875, 0.20); // Add point. 2.
+	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 3, 1, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	
+	// Create global mod. (Smooth Attack).
+	var SAAttMod = arcBuilder.create(arcBuilder.Modulators.Velocity, "SAAttMod", GlobalMod, arcBuilder.ChainIndexes.GlobalMod);
+	arcBuilder.setAttributes(SAAttMod, {"UseTable": 1});
+	Synth.getTableProcessor("SAAttMod").setTablePoint(0, 0, 0, 0, 0.50); // tIDX, pIDX, X, Y, C.
+	Synth.getTableProcessor("SAAttMod").setTablePoint(0, 1, 1, 0, 0.50); // tIDX, pIDX, X, Y, C.
+	
+	// Add Pre-Mixer Container.
+	var PreMaster = arcBuilder.create(arcBuilder.SoundGenerators.SynthChain, "PreMaster", 0, arcBuilder.ChainIndexes.Direct);
+	
+	// Create Instrument Holder Container.
+	var instrumentHolder = arcBuilder.create(arcBuilder.SoundGenerators.SynthChain, "Instrument Holder", PreMaster, arcBuilder.ChainIndexes.Direct);
+	
+	// Create 3 Sound state containers.
+	var Mics = arcBuilder.create(arcBuilder.SoundGenerators.SynthChain, "Mics", instrumentHolder, arcBuilder.ChainIndexes.Direct); // Root index 5.
+	var Releases = arcBuilder.create(arcBuilder.SoundGenerators.SynthChain, "Releases", instrumentHolder, arcBuilder.ChainIndexes.Direct); // Root index 6.
+	var Noises = arcBuilder.create(arcBuilder.SoundGenerators.SynthChain, "Noises", instrumentHolder, arcBuilder.ChainIndexes.Direct); // Root index 7.
+	for (i = 0; i < numMics; i++)
+	{
+		
+		// --- Mics state --- \\
+		{
+	
+			// Create sampler. (Mics).
+			var Mic = arcBuilder.create(arcBuilder.SoundGenerators.StreamingSampler, "Mic" + (i + 1), Mics, arcBuilder.ChainIndexes.Direct);
+			arcBuilder.setAttributes(Mic, {"SamplerRepeatMode": 2, "VoiceLimit": 128});
+			
+			// Remove the simple envelope.
+			arcBuilder.clearChildren(Mic, arcBuilder.ChainIndexes.Gain);
+			
+			// Add the AHDSR.
+			var MicEnv = arcBuilder.create(arcBuilder.Modulators.AHDSR, "MicEnv" + (i + 1), Mic, arcBuilder.ChainIndexes.Gain);
+			arcBuilder.setAttributes(MicEnv, {"Attack": 1, "Release": 1500});
+			var MicEnvMod = arcBuilder.create(arcBuilder.Modulators.GlobalVoiceStartModulator, "MicEnvMod" + (i + 1), MicEnv, 4);
+			Synth.getModulator("MicEnvMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "HalfPedalMod"); // Connect to half pedal mod.
+			var MicSAttackMod = arcBuilder.create(arcBuilder.Modulators.GlobalVoiceStartModulator, "MicSAttackMod" + (i + 1), MicEnv, "Attack Time");
+			Synth.getModulator("MicSAttackMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "SAttackMod"); // Connect to smooth attack mod.
+			
+			// Add dynamic controller.
+			var micVmod = arcBuilder.create(arcBuilder.Modulators.Velocity, "micVmod" + (i + 1), Mic, arcBuilder.ChainIndexes.Gain);
+			arcBuilder.setAttributes(micVmod, {"UseTable": 1});
+			
+			// Add reverb send effect.
+			var MicReverbSend = arcBuilder.create(arcBuilder.Effects.SendFX, "MicReverbSend" + (i + 1), Mic, arcBuilder.ChainIndexes.FX);
+			arcBuilder.setAttributes(MicReverbSend, {"SendIndex": 2});
+		
+			// Add sympathetic send effect.
+			var MicSympatheticSend = arcBuilder.create(arcBuilder.Effects.SendFX, "MicSympatheticSend" + (i + 1), Mic, arcBuilder.ChainIndexes.FX);
+			arcBuilder.setAttributes(MicSympatheticSend, {"SendIndex": 1});
+			
+		}
+		
+		// --- Releases state --- \\
+		{
+			
+			// Create sampler (Releases).
+			var RT = arcBuilder.create(arcBuilder.SoundGenerators.StreamingSampler, "RT" + (i + 1), Releases, arcBuilder.ChainIndexes.Direct);
+			arcBuilder.setAttributes(RT, {"SamplerRepeatMode": 3, "VoiceLimit": 64});
+			
+			// Remove the simple envelope.
+			arcBuilder.clearChildren(RT, arcBuilder.ChainIndexes.Gain);
+			
+			// Add the AHDSR.
+			var RTEnv = arcBuilder.create(arcBuilder.Modulators.AHDSR, "RTEnv" + (i + 1), RT, arcBuilder.ChainIndexes.Gain);
+			arcBuilder.setAttributes(RTEnv, {"Attack": 150, "Release": 1500});
+			
+			// Add dynamic controller.
+			var RTVelMod = arcBuilder.create(arcBuilder.Modulators.Velocity, "RTVelMod" + (i + 1), RT, arcBuilder.ChainIndexes.Gain);
+			arcBuilder.setAttributes(RTVelMod, {"UseTable": 1});
+			
+			// Add reverb send effect.
+			var RTReverbSend = arcBuilder.create(arcBuilder.Effects.SendFX, "RTReverbSend" + (i + 1), RT, arcBuilder.ChainIndexes.FX);
+			arcBuilder.setAttributes(RTReverbSend, {"SendIndex": 2});
+			
+		}
+		
+	}
+	
+	// --- Noise state --- \\
+	{
+		
+		// Create sampler (Noise).
+		var NS = arcBuilder.create(arcBuilder.SoundGenerators.StreamingSampler, "NS", Noises, arcBuilder.ChainIndexes.Direct);
+		arcBuilder.setAttributes(NS, {"VoiceLimit": 4, "VoiceAmount": 4, "SamplerRepeatMode": 3, "OneShot": 1});
+		
+		// Remove the simple envelope.
+		arcBuilder.clearChildren(NS, arcBuilder.ChainIndexes.Gain);
+		
+		// Add the AHDSR.
+		var NSEnv = arcBuilder.create(arcBuilder.Modulators.AHDSR, "NSEnv", NS, arcBuilder.ChainIndexes.Gain);
+		arcBuilder.setAttributes(NSEnv, {"Attack": 1, "Release": 500});
+		
+		// Create gain effect.
+		var NSGain = arcBuilder.create(arcBuilder.Effects.SimpleGain, "NSGain", NS, arcBuilder.ChainIndexes.FX);
+		
+	}
+	
+	// --- Sympathehic Resonance --- \\
+	{
+		
+		// Create send container.
+		var Sympathetic = arcBuilder.create(arcBuilder.SoundGenerators.SendContainer, "Sympathetic", 0, arcBuilder.ChainIndexes.Direct);
+		
+		// Add IR reverb.
+		var SympatheticIR = arcBuilder.create(arcBuilder.Effects.Convolution, "SympatheticIR", Sympathetic, arcBuilder.ChainIndexes.FX);
+		
+	}
+	
+	// --- Reverb --- \\
+	{
+		
+		// Create send container.
+		var Reverb = arcBuilder.create(arcBuilder.SoundGenerators.SendContainer, "Reverb", 0, arcBuilder.ChainIndexes.Direct);
+		
+		// Add reverb settings.
+		var ReverbSettings = arcBuilder.create(arcBuilder.Effects.SimpleGain, "ReverbSettings", Reverb, arcBuilder.ChainIndexes.FX);
+		
+		// Add IR reverb.
+		var ReverbFX = arcBuilder.create(arcBuilder.Effects.SimpleReverb, "ReverbFX", Reverb, arcBuilder.ChainIndexes.FX);
+		
+	}
+	
+	// Update Module tree.
+	arcBuilder.flush();
+	
+}
+
 // Temp incl.
 //include("VUMeter.js"); // Temporary.
 

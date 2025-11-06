@@ -11,46 +11,6 @@
       <Component type="ScriptImage" id="imgBg" x="0.0" y="0.0" width="830.0" height="455.0"
                  parentComponent="MainBG" visible="0" popupOnRightClick="0"/>
     </Component>
-    <Component type="ScriptPanel" id="pnlTopHandler" x="0" y="0" width="800"
-               height="40" itemColour="0" itemColour2="0" borderSize="0" bgColour="0"
-               textColour="0" holdIsRightClick="0" popupOnRightClick="0" borderRadius="10"
-               parentComponent="MainUI">
-      <Component type="ScriptFloatingTile" id="fltPM" x="313" y="0" ContentType="MatrixPeakMeter"
-                 width="116" height="35" bgColour="0" itemColour="0" itemColour2="0"
-                 Data="{&#10;  &quot;ProcessorId&quot;: &quot;Master&quot;,&#10;  &quot;Index&quot;: -1,&#10;  &quot;FollowWorkspace&quot;: false,&#10;  &quot;SegmentLedSize&quot;: 0.0,&#10;  &quot;UpDecayTime&quot;: 100.0,&#10;  &quot;DownDecayTime&quot;: 1500.0,&#10;  &quot;UseSourceChannels&quot;: false,&#10;  &quot;SkewFactor&quot;: 0.40,&#10;  &quot;PaddingSize&quot;: 3.0,&#10;  &quot;ShowMaxPeak&quot;: 0.0,&#10;  &quot;ChannelIndexes&quot;: [&#10;    0,&#10;    1&#10;  ]&#10;}"
-                 parentComponent="pnlTopHandler"/>
-      <Component type="ScriptButton" id="btnShowVendors" x="571" y="0" width="35"
-                 height="35" enableMidiLearn="0" saveInPreset="0" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptPanel" id="pnlVelocityHistogram" x="180" y="0" width="138"
-                 height="35" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptLabel" id="lblTopHandlerInstrumentLabel" x="5" y="0"
-                 text="SYNCHRON PIANOS" fontName="Boxed Round Book" fontStyle="Book"
-                 fontSize="25" width="180" height="32" alignment="left" editable="0"
-                 textColour="-872415232" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptLabel" id="lblTopHandlerVersionLabel" x="5" y="0"
-                 width="30" height="35" editable="0" fontName="Inria Sans Light"
-                 fontStyle="Light" alignment="bottomLeft" fontSize="8" text="1.230"
-                 textColour="1275068416" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" itemColour="-2133930290"
-                 itemColour2="-2133930290" width="70" height="35" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
-                 useCustomPopup="1" fontName="Rajdhani" fontSize="17" fontStyle="Regular"
-                 bgColour="0" textColour="0" text="1.0" defaultValue="3" parentComponent="pnlTopHandler"
-                 max="8"/>
-      <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
-                 height="35" enableMidiLearn="0" parentComponent="pnlTopHandler"/>
-      <Component type="ScriptSlider" id="knbThVol" x="425" y="0" width="35" height="35"
-                 parentComponent="pnlTopHandler" showTextBox="0" enableMidiLearn="0"
-                 bgColour="0" itemColour="0" itemColour2="0" textColour="0" middlePosition="-12.0"
-                 min="-100" max="0" stepSize="0.1"/>
-    </Component>
-    <Component type="ScriptPanel" id="pnlKeyboardBG" x="0" y="455" width="800"
-               height="70" borderSize="0.0" borderRadius="0.0" itemColour="4278190080"
-               itemColour2="4278190080" parentComponent="MainUI">
-      <Component type="ScriptFloatingTile" id="fltKeyboard" x="1" y="0" width="798.0"
-                 height="70.0" ContentType="Keyboard" bgColour="4284769380" itemColour="452984831"
-                 itemColour2="4294967295" textColour="0" Data="{&#10;  &quot;KeyWidth&quot;: 14.0,&#10;  &quot;DisplayOctaveNumber&quot;: false,&#10;  &quot;LowKey&quot;: 12,&#10;  &quot;HiKey&quot;: 108,&#10;  &quot;CustomGraphics&quot;: false,&#10;  &quot;DefaultAppearance&quot;: false,&#10;  &quot;BlackKeyRatio&quot;: 0.6,&#10;  &quot;ToggleMode&quot;: false,&#10;  &quot;MidiChannel&quot;: 1,&#10;  &quot;UseVectorGraphics&quot;: true,&#10;  &quot;UseFlatStyle&quot;: false,&#10;  &quot;MPEKeyboard&quot;: false,&#10;  &quot;MPEStartChannel&quot;: 2,&#10;  &quot;MPEEndChannel&quot;: 16&#10;}"
-                 FontSize="0.0" parentComponent="pnlKeyboardBG"/>
-    </Component>
     <Component type="ScriptPanel" id="pnlBottomHandler" x="0" y="525" height="20"
                width="800" parentComponent="MainUI">
       <Component type="ScriptLabel" id="lblPostVendorLabel" x="2" y="0" width="140"
@@ -69,6 +29,71 @@
         <Component type="ScriptSlider" id="knbLoadingProgress" x="50" y="0" stepSize="0.009999999776482582"
                    width="130" height="10" parentComponent="pnlLoadingProgress"
                    enabled="0"/>
+      </Component>
+    </Component>
+    <Component type="ScriptPanel" id="pnlTopHandler0" x="0" y="0" width="800"
+               height="40" borderSize="0" borderRadius="10" parentComponent="MainUI">
+      <Component type="ScriptPanel" id="pnlTopHandler" x="0" y="0" width="800"
+                 height="40" borderSize="0" borderRadius="10" parentComponent="pnlTopHandler0">
+        <Component type="ScriptLabel" id="lblTopHandlerInstrumentLabel" x="5" y="0"
+                   textColour="-872415232" width="180" height="32" editable="0"
+                   fontName="Boxed Round Book" alignment="left" fontSize="25" text="SYNCHRON PIANOS"
+                   parentComponent="pnlTopHandler"/>
+        <Component type="ScriptLabel" id="lblTopHandlerVersionLabel" x="5" y="0"
+                   textColour="1275068416" width="30" height="35" editable="0" fontName="Inria Sans Light"
+                   alignment="bottomLeft" fontSize="8" text="1.230" parentComponent="pnlTopHandler"/>
+        <Component type="ScriptSlider" id="knbThVol" x="425" y="0" middlePosition="-12.0"
+                   stepSize="0.1" min="-100" max="0" width="35" height="35" bgColour="0"
+                   itemColour="0" itemColour2="0" textColour="0" parentComponent="pnlTopHandler"
+                   showTextBox="0" enableMidiLearn="0"/>
+        <Component type="ScriptPanel" id="pnlVelocityHistogram" x="180" y="0" width="138"
+                   height="35" parentComponent="pnlTopHandler"/>
+        <Component type="ScriptFloatingTile" id="fltPM" x="313" y="0" ContentType="MatrixPeakMeter"
+                   width="116" height="35" bgColour="0" itemColour="0" itemColour2="0"
+                   parentComponent="pnlTopHandler" Data="{&#10;  &quot;ProcessorId&quot;: &quot;Master&quot;,&#10;  &quot;Index&quot;: -1,&#10;  &quot;FollowWorkspace&quot;: false,&#10;  &quot;SegmentLedSize&quot;: 0.0,&#10;  &quot;UpDecayTime&quot;: 100.0,&#10;  &quot;DownDecayTime&quot;: 1500.0,&#10;  &quot;UseSourceChannels&quot;: false,&#10;  &quot;SkewFactor&quot;: 0.40,&#10;  &quot;PaddingSize&quot;: 3.0,&#10;  &quot;ShowMaxPeak&quot;: 0.0,&#10;  &quot;ChannelIndexes&quot;: [&#10;    0,&#10;    1&#10;  ]&#10;}"/>
+        <Component type="ScriptButton" id="btnShowVendors" x="571" y="0" width="35"
+                   height="35" enableMidiLearn="0" saveInPreset="0" parentComponent="pnlTopHandler"/>
+        <Component type="ScriptComboBox" id="cmbResize" x="474" y="0" max="8" itemColour="-2133930290"
+                   itemColour2="-2133930290" width="70" height="35" useCustomPopup="1"
+                   fontName="Rajdhani" fontSize="17" fontStyle="Regular" items="75%&#10;80%&#10;100%&#10;125%&#10;150%&#10;175%&#10;180%&#10;Reset"
+                   parentComponent="pnlTopHandler" defaultValue="3" text="1.0"/>
+        <Component type="ScriptButton" id="btnSettingsObject" x="540" y="0" width="35"
+                   height="35" enableMidiLearn="0" parentComponent="pnlTopHandler"/>
+      </Component>
+    </Component>
+    <Component type="ScriptPanel" id="pnlBPresets0" x="0" y="449.0" width="800"
+               height="40" parentComponent="MainUI" allowDragging="1" popupOnRightClick="0"
+               holdIsRightClick="0" allowCallbacks="All Callbacks">
+      <Component type="ScriptPanel" id="pnlBPresets" x="0" y="6" width="800" height="34"
+                 parentComponent="pnlBPresets0" popupOnRightClick="0" holdIsRightClick="0">
+        <Component type="ScriptButton" id="btnPresets0" x="0" y="6" width="114.2857142857143"
+                   height="28" text="Concert" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets1" x="114" y="6" width="114.2857142857143"
+                   height="28" text="Intimate" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets2" x="228" y="6" width="114.2857142857143"
+                   height="28" text="Player" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets3" x="342" y="6" width="114.2857142857143"
+                   height="28" text="Pop" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets4" x="457" y="6" width="114.2857142857143"
+                   height="28" text="Ambience" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets5" x="571" y="6" width="114.2857142857143"
+                   height="28" text="Mighty" bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
+        <Component type="ScriptButton" id="btnPresets6" x="685" y="6" width="114.2857142857143"
+                   height="28" text="More..." bgColour="0" itemColour="0" itemColour2="0"
+                   textColour="0" saveInPreset="0" parentComponent="pnlBPresets"
+                   isVertical="0" radioGroup="4" enableMidiLearn="0"/>
       </Component>
     </Component>
   </Component>
@@ -92,6 +117,14 @@
                height="20" bgColour="0" itemColour="0" itemColour2="0" textColour="0"
                parentComponent="pnlTabPanelBG" radioGroup="3" enableMidiLearn="0"/>
   </Component>
+  <Component type="ScriptPanel" id="pnlKeyboardBG" x="0" y="455" width="800"
+             height="70" borderSize="0.0" borderRadius="0.0" itemColour="4278190080"
+             itemColour2="4278190080">
+    <Component type="ScriptFloatingTile" id="fltKeyboard" x="1" y="0" width="798.0"
+               height="70.0" ContentType="Keyboard" bgColour="4284769380" itemColour="452984831"
+               itemColour2="4294967295" textColour="0" Data="{&#10;  &quot;KeyWidth&quot;: 14.0,&#10;  &quot;DisplayOctaveNumber&quot;: false,&#10;  &quot;LowKey&quot;: 12,&#10;  &quot;HiKey&quot;: 108,&#10;  &quot;CustomGraphics&quot;: false,&#10;  &quot;DefaultAppearance&quot;: false,&#10;  &quot;BlackKeyRatio&quot;: 0.6,&#10;  &quot;ToggleMode&quot;: false,&#10;  &quot;MidiChannel&quot;: 1,&#10;  &quot;UseVectorGraphics&quot;: true,&#10;  &quot;UseFlatStyle&quot;: false,&#10;  &quot;MPEKeyboard&quot;: false,&#10;  &quot;MPEStartChannel&quot;: 2,&#10;  &quot;MPEEndChannel&quot;: 16&#10;}"
+               FontSize="0.0" parentComponent="pnlKeyboardBG"/>
+  </Component>
   <Component type="ScriptPanel" id="pnlMissingSamples" x="304" y="185" width="192"
              height="94" visible="0">
     <Component type="ScriptButton" id="btnMissingSamplesClose" x="157" y="21"
@@ -105,7 +138,7 @@
                enabled="0" parentComponent="pnlMainVendorSelectorTab"/>
     <Component type="ScriptButton" id="btnVendor1" x="81" y="28" width="83"
                height="42" text="Steinway&#10;D-274" radioGroup="2" enableMidiLearn="0"
-               saveInPreset="0" parentComponent="pnlMainVendorSelectorTab"/>
+               saveInPreset="0" parentComponent="pnlMainVendorSelectorTab" enabled="0"/>
     <Component type="ScriptButton" id="btnVendor2" x="158" y="28" width="83"
                height="42" text="Fazioli&#10;F308" radioGroup="2" enableMidiLearn="0"
                saveInPreset="0" enabled="0" parentComponent="pnlMainVendorSelectorTab"/>
@@ -196,6 +229,8 @@
                  isMomentary="1" saveInPreset="0"/>
     </Component>
   </Component>
+  <Component type="ScriptPanel" id="playMainPanel0" x="5" y="100" width="164"
+             height="288"/>
   <Component type="ScriptPanel" id="playMainPanel" x="5" y="100" width="164"
              height="288">
     <Component type="ScriptSlider" id="knbMainCtrl0" x="83" y="15" middlePosition="-12.0"
@@ -222,7 +257,7 @@
                editable="0"/>
     <Component type="ScriptLabel" id="lblNameValueLbls0" x="15" y="48" width="68"
                height="28" parentComponent="playMainPanel" fontName="Rajdhani"
-               alignment="left" text="-Inf" itemColour2="0" textColour="4291743438"
+               alignment="left" text="-12" itemColour2="0" textColour="4291743438"
                fontSize="34" fontStyle="Regular" editable="0"/>
     <Component type="ScriptLabel" id="lblNameValueLbls1" x="15" y="144" width="68"
                height="28" parentComponent="playMainPanel" fontName="Rajdhani"

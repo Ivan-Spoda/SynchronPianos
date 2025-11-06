@@ -1,5 +1,2 @@
-Samples/
 Binaries/
-AdditionalSourceCode/
-AudioFiles/
-DspNetworks/
+*.ch

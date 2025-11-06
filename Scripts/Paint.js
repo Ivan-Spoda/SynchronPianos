@@ -146,16 +146,18 @@ namespace AboutPanel
    	
 }
 
-namespace TopHandler
+// Draw top handler0.
+namespace TopHandler0
 {
 	
 	// Customize Top handler panel.
-   	Controls.pnlTopHandler.setPaintRoutine(function(g)
+   	Controls.pnlTopHandler0.setPaintRoutine(function(g)
    	{
+   		
    		// Declare shadow path and area.
    		var topHandlerShadowPath = Content.createPath();
    		var topHandlerShadowArea = [this.getLocalBounds(0)[0] * Settings.getZoomLevel(), this.getLocalBounds(0)[1] * Settings.getZoomLevel(), this.getLocalBounds(0)[2] * Settings.getZoomLevel(), this.getLocalBounds(5 / 2)[3] * Settings.getZoomLevel()];
-   		topHandlerShadowPath.addRoundedRectangle(topHandlerShadowArea, 10);
+   		topHandlerShadowPath.addRoundedRectangle(topHandlerShadowArea, {CornerSize: 10, Rounded: [0, 0, 1, 1]});
    		
    		// Draw blur.
    		g.beginLayer(true);
@@ -168,12 +170,23 @@ namespace TopHandler
    		g.drawDropShadowFromPath(topHandlerShadowPath, topHandlerShadowArea, Colours.withAlpha(0x000000, 0.25), 5, [0, 0]);
    		g.applyMask(topHandlerShadowPath, topHandlerShadowArea, true);
    		g.endLayer();
-   	
+   		
+   	});
+	
+}
+
+// Draw top handler.
+namespace TopHandler
+{
+	
+	// Customize Top handler panel.
+   	Controls.pnlTopHandler.setPaintRoutine(function(g)
+   	{
+   		
    		// Draw top handler bg.
-   		g.beginLayer(false);
-   		g.setColour(Colours.withAlpha(0xFFFFFF, 0.50));
+   		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
    		g.fillRoundedRectangle([0, 0, this.getWidth(), this.getHeight() - 5], {CornerSize: 10, Rounded: [0, 0, 1, 1]});
-   		g.endLayer();
+   		
    	});
    	
    	// Paint bottom panel
@@ -266,7 +279,11 @@ namespace vSelectorPaint
 		// Declare assistant variables.
 		var a = this.getLocalBounds(5);
 		var a2 = [5 + 4, 5 + 4, 304, 20];
-		var a_mul = [this.getLocalBounds(5)[0] * Settings.getZoomLevel(), this.getLocalBounds(5)[1] * Settings.getZoomLevel(), this.getLocalBounds(5)[2] * Settings.getZoomLevel(), this.getLocalBounds(5)[3] * Settings.getZoomLevel()];
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
 		var CSize = 5;
 		var Shpath = Content.createPath();
 		Shpath.addRoundedRectangle(a, CSize);
@@ -281,9 +298,10 @@ namespace vSelectorPaint
 		
 		// Draw 1st sh.
 		g.beginLayer(false);
-		g.drawDropShadowFromPath(Shpath, a_mul, Colours.withAlpha(0x000000, 0.25), 2, [0, 0]);
-		g.applyMask(Shpath, a_mul, true);
+		g.drawDropShadowFromPath(Shpath, a, Colours.withAlpha(0x000000, 0.25), 2, [0, 0]);
+		g.applyMask(Shpath, a, true);
 		g.endLayer();
+		
 		
 		// Draw 1st bg.
 		g.setColour(Colours.withAlpha(0xCECECE, 0.5));
@@ -343,12 +361,11 @@ namespace paintMainTabBG
 	
 }
 
-// Draw main controls panel.
-namespace mainCPanel
+// Draw main controls panel0.
+namespace mainCPanel0
 {
 	
-	// Draw bg.
-	playMainControls.playMainPanel.setPaintRoutine(function(g)
+	playMainControls0.playMainPanel0.setPaintRoutine(function(g)
 	{
 		
 		// Declare assistant variables.
@@ -374,7 +391,35 @@ namespace mainCPanel
 		g.endLayer();
 		
 		// Draw sh1.
-		g.drawDropShadowFromPath(ShPath, a, Colours.withAlpha(0x000000, 0.50), 5, [0, 0]);
+		g.drawDropShadowFromPath(ShPath, a, Colours.withAlpha(0x000000, 0.25), 5, [0, 0]);
+		 
+	});
+	
+}
+
+// Draw main controls panel.
+namespace mainCPanel
+{
+	
+	// Draw bg.
+	playMainControls.playMainPanel.setPaintRoutine(function(g)
+	{
+		
+		// Declare assistant variables.
+		var a = this.getLocalBounds(5);
+		var a2 = this.getLocalBounds(10);
+		var CSize = 12;
+		var a_mul = [];
+		for (i in a)
+		{
+			
+			a_mul.push(i * Settings.getZoomLevel());
+			
+		}
+		var ShPath = Content.createPath();
+		var ShPath2 = Content.createPath();
+		ShPath.addRoundedRectangle(a, CSize);
+		ShPath2.addRoundedRectangle(a2, CSize / 2);
 		
 		// Draw bg1.
 		g.beginLayer(true);
@@ -389,10 +434,8 @@ namespace mainCPanel
 		g.endLayer();
 		
 		// Draw bg2.
-		g.beginLayer(true);
 		g.setColour(Colours.withAlpha(0xCECECE, 0.10));
 		g.fillRoundedRectangle(a2, CSize / 2);
-		g.endLayer();
 				 
 	});
 	
@@ -468,4 +511,68 @@ namespace pedalPanel
 		
 	});
 	
+}
+
+// Floating bottom preset panel draw.
+namespace paintPPanel0
+{
+	
+	// Set paint function on panel.
+	flPPanel.pnlBPresets0.setPaintRoutine(function(g)
+	{
+		
+		// Declare assistant variables.
+		var CSize = 2;
+		var a = this.getLocalBounds(0);
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
+		var mPath = Content.createPath();
+		mPath.addRoundedRectangleCustomisable([a[2] / 2 - 88 / 2, a[0], 88, 6], [CSize, CSize], [1, 1, 0, 0]);
+		mPath.startNewSubPath(0, 6);
+		mPath.addRectangle([a[0], 6, a[2], a[3]]);
+		
+		// Draw blur.
+		g.beginLayer(true);
+		g.gaussianBlur(App.blurAm);
+		g.applyMask(mPath, a_mul, false);
+		g.endLayer();
+		
+		// Draw bg.
+		g.setColour(Colours.withAlpha(0x000000, 0.20));
+		g.fillPath(mPath, this.getLocalBounds(0));
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.50));
+		g.fillRoundedRectangle([a[2] / 2 - 88 / 2 + 2, a[1] + 2, 84, 2], CSize / 2);	
+		
+		// Draw stroke.
+		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));
+		g.fillRect([a[0], 6, a[2], 1]);
+		
+	});
+}
+
+// Floating bottom preset panel draw.
+namespace paintPPanel
+{
+	
+	// Set paint function on panel.
+	flPPanel.pnlBPresets.setPaintRoutine(function(g)
+	{
+		
+		// Declare assistant variables.
+		var CSize = 2;
+		var a = this.getLocalBounds(0);
+		var a_mul = [];
+		for (i in a)
+		{
+			a_mul.push(i * Settings.getZoomLevel());
+		}
+		var mPath = Content.createPath();
+		mPath.addRoundedRectangleCustomisable([a[2] / 2 - 88 / 2, a[0], 88, 6], [CSize, CSize], [1, 1, 0, 0]);
+		mPath.startNewSubPath(0, 6);
+		mPath.addRectangle([a[0], 6, a[2], a[3]]);
+		
+	});
 }
