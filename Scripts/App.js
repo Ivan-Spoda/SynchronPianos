@@ -3,9 +3,10 @@ namespace App
 	
 	/*
 
-    // Notice: Radio group 1 is used into settings switch tab,
+    // Notice:
+    Radio group 1 is used into settings switch tab,
     Radio group 2 is used into vendor select tab,
-    Radio group 3 used into tab switch.
+    Radio group 3 used into tab switch,
     Radio group 4 used into bottom preset floating tab.
     
     */
@@ -43,7 +44,7 @@ namespace App
 	
 	// Dynamic mod.
 	const var Dynamic = [];
-	for (i = 0; i < 1; i++)
+	for (i = 0; i < 11; i++)
 	{
 		Dynamic.push(Synth.getModulator("micVmod" + (i + 1)));
 	}
@@ -60,15 +61,12 @@ namespace App
 	SAAttMod.setTablePoint(0, 0, 0, 0, 0.50); // tIDX, pIDX, X, Y, C.
 
 	// Declare Mics sampler.
-	const var MicSamples = [];
+	const MicSamples = [];
 	for (i = 0; i < 1; i++)
 	{
 		MicSamples.push(Synth.getChildSynth("Mic" + (i + 1)));
 		MicSamples[i].asSampler().clearSampleMap();
 	}
-	
-	// Declare Releases sampler.
-	//const var RTSamples = Synth.getChildSynth("RT1");
 	
 	// Declare animation time control value.
 	reg animationFadeTime = 100;
@@ -116,7 +114,7 @@ namespace App
 	inline function loadInstr(Index)
 	{
 	
-		// Set vallpapers. 2 - Index.
+		// Set wallpapers. 2 - Index.
 		Controls.MainBG.unloadAllImages();
 		Controls.MainBG.loadImage(BGImgPath[Index], BGImgName[Index]);
 		setImgIndex = Index;

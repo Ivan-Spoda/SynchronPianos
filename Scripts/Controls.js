@@ -114,6 +114,8 @@ namespace Controls
 	
 }
 
+
+// Top header volume knob.
 namespace thVolKnb
 {
 	
@@ -138,6 +140,7 @@ namespace thVolKnb
 	
 }
 
+// Velocity histogram.
 namespace VHistogram
 {
     // Declare histogram panel.
@@ -246,36 +249,7 @@ namespace VUMeter
   
 }
 
-/*
-
-// Tab panels.
-namespace tabPanels
-{
-	
-	// Declare panels.
-	const pnlTab = [];
-	for (i = 0; i < 3; i++)
-	{
-		
-		pnlTab[i] = Content.addPanel("pnlTab" + i, 0, 35);
-		pnlTab[i].set("width", 800);
-		pnlTab[i].set("height", 420);
-		Content.setPropertiesFromJSON("pnlTab" + i, {
-		"bgColour": 0,
-		"itemColour": 0,
-		"itemColour2": 0,
-		"textColour": 0,
-		"borderSize": 0.0,
-		"borderRadius": 0.0,
-		"popupOnRightClick": false,
-		"holdIsRightClick": false});
-		
-	}
-	
-}
-
-*/
-
+// Vendor selector.
 namespace vSelector
 {
 	
@@ -298,9 +272,8 @@ namespace vSelector
 		btnVendor[i].set("text", btnText[i]);
 		btnVendor[i].set("radioGroup", 2);
 		btnVendor[i].set("enableMidiLearn", false);
-		btnVendor[i].set("saveInPreset", false);
+		btnVendor[i].set("saveInPreset", true);
 		btnVendor[i].set("parentComponent", "pnlMainVendorSelectorTab");
-		btnVendor[i].setValue(0);
 		
 	}
 	
@@ -734,9 +707,10 @@ namespace flPPanel
     
 }
 
-
+// Plugin settings.
 namespace appSettings
 {
+	
 	const btnSettingsObject = Content.addButton("btnSettingsObject", 540, 0);
 	btnSettingsObject.set("width", 35);
 	btnSettingsObject.set("height", btnSettingsObject.get("width"));

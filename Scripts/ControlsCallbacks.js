@@ -34,6 +34,7 @@ namespace ControlsCallbacks
     	{
     		Controls.pnlAbout.fadeComponent(false, App.animationFadeTime);
     		Controls.MainUI.set("enabled", true);
+    		mainTabControls.pnlTabPanelBG.fadeComponent(true, App.animationFadeTime);
     	}
     	
     };
@@ -108,16 +109,9 @@ namespace ControlsCallbacks
 		{
 			resizeControl.cmbResize.setValue(3);
 			Settings.setZoomLevel(parseFloat(resizeControl.cmbResize.getItemText().replace("%")) / 100);
-		}
+		}	
 		
-		//Controls.pnlMissingSamples.repaint();
-		
-		//Controls.pnlAbout.repaint();
-		
-		//Controls.pnlTopHandler.repaint();
-		
-		//pnlMainSettingsPanel.repaint();		
-		
+		// Repaint all panel components on change size.
 		for (i in App.AllComponents)
 		{
 			if (i.get("type") == "ScriptPanel")
@@ -255,10 +249,10 @@ namespace ControlsCallbacks
 		
 		if (idx == 2)
 		{
-			App.HPRelMod.setTablePoint(0, 0, 0, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
-			App.HPRelMod.setTablePoint(0, 1, 0.475, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
-			App.HPRelMod.setTablePoint(0, 2, 0.850, 0.2 + (component.getValueNormalized() * 0.8), 0.50); // tIDX, pIDX, X, Y, C.
-			App.HPRelMod.setTablePoint(0, 3, 1, 0.2 + (component.getValueNormalized() * 0.8), 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 0, 0, 0.4, 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 1, 0.475, 0.4, 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 2, 0.850, 0.4 + (component.getValueNormalized() * 0.6), 0.50); // tIDX, pIDX, X, Y, C.
+			App.HPRelMod.setTablePoint(0, 3, 1, 0.4 + (component.getValueNormalized() * 0.6), 0.50); // tIDX, pIDX, X, Y, C.
 		}
 		
 	};

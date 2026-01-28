@@ -165,12 +165,6 @@ namespace TopHandler0
    		g.applyMask(topHandlerShadowPath, topHandlerShadowArea, false);
    		g.endLayer();
    		
-   		// Draw shadows.
-   		g.beginLayer(false);
-   		g.drawDropShadowFromPath(topHandlerShadowPath, topHandlerShadowArea, Colours.withAlpha(0x000000, 0.25), 5, [0, 0]);
-   		g.applyMask(topHandlerShadowPath, topHandlerShadowArea, true);
-   		g.endLayer();
-   		
    	});
 	
 }
@@ -182,6 +176,17 @@ namespace TopHandler
 	// Customize Top handler panel.
    	Controls.pnlTopHandler.setPaintRoutine(function(g)
    	{
+   		
+   		// Declare shadow path and area.
+   		var topHandlerShadowPath = Content.createPath();
+   		var topHandlerShadowArea = [this.getLocalBounds(0)[0] * Settings.getZoomLevel(), this.getLocalBounds(0)[1] * Settings.getZoomLevel(), this.getLocalBounds(0)[2] * Settings.getZoomLevel(), this.getLocalBounds(5 / 2)[3] * Settings.getZoomLevel()];
+   		topHandlerShadowPath.addRoundedRectangle(topHandlerShadowArea, {CornerSize: 10, Rounded: [0, 0, 1, 1]});
+   		
+   		// Draw shadows.
+   		g.beginLayer(false);
+   		g.drawDropShadowFromPath(topHandlerShadowPath, topHandlerShadowArea, Colours.withAlpha(0x000000, 0.25), 5, [0, 0]);
+   		g.applyMask(topHandlerShadowPath, topHandlerShadowArea, true);
+   		g.endLayer();
    		
    		// Draw top handler bg.
    		g.setColour(Colours.withAlpha(0xFFFFFF, 0.20));

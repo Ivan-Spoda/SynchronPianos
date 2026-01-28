@@ -2246,13 +2246,17 @@ Content.getComponent("btnMainSettingsHeaderClose").setControlCallback(onbtnMainS
 // On About button.
 inline function onbtnMainSettingsHeaderAboutControl(component, value)
 {
+
 	if (value)
 	{
+
 		pnlMainSettingsPanel.fadeComponent(false, App.animationFadeTime);
-		btnSettingsObject.setValue(0.0);
+		appSettings.btnSettingsObject.setValue(0.0);
 		Controls.MainUI.set("enabled", false);
 		Controls.pnlAbout.fadeComponent(true, App.animationFadeTime);
+		
 	}
+	
 };
 Content.getComponent("btnMainSettingsHeaderAbout").setControlCallback(onbtnMainSettingsHeaderAboutControl);
 

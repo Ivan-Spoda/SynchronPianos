@@ -15,17 +15,21 @@
             <Control type="ScriptButton" id="btnSettingsObject" value="0.0"/>
             <Control type="ScriptButton" id="btnSendReport" value="0.0"/>
             <Control type="ScriptButton" id="btnAboutClose" value="0.0"/>
-            <Control type="ScriptButton" id="btnTab0" value="1.0"/>
-            <Control type="ScriptButton" id="btnTab1" value="0.0"/>
-            <Control type="ScriptButton" id="btnTab2" value="0.0"/>
+            <Control type="ScriptButton" id="btnTab0" value="0"/>
+            <Control type="ScriptButton" id="btnTab1" value="0"/>
+            <Control type="ScriptButton" id="btnTab2" value="1.0"/>
             <Control type="ScriptButton" id="btnMissingSamplesClose" value="0.0"/>
+            <Control type="ScriptButton" id="btnVendor0" value="0.0"/>
+            <Control type="ScriptButton" id="btnVendor1" value="0.0"/>
+            <Control type="ScriptButton" id="btnVendor2" value="0.0"/>
+            <Control type="ScriptButton" id="btnVendor3" value="0.0"/>
             <Control type="ScriptButton" id="btnVendorSClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderAbout" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderClose" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderInterface" value="1.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderEngine" value="0.0"/>
             <Control type="ScriptButton" id="btnMainSettingsHeaderData" value="0.0"/>
-            <Control type="ScriptSlider" id="knbMainCtrl0" value="-12.0"/>
+            <Control type="ScriptSlider" id="knbMainCtrl0" value="0.0"/>
             <Control type="ScriptSlider" id="knbMainCtrl2" value="100.0"/>
             <Control type="ScriptSlider" id="knbSecondCtrls0" value="0.0"/>
             <Control type="ScriptSlider" id="knbSecondCtrls1" value="0.0"/>
@@ -61,7 +65,7 @@
         <Processor Type="ModulatorChain" ID="Global Modulators" Bypassed="0" Intensity="1.0">
           <ChildProcessors>
             <Processor Type="KeyNumber" ID="HPRelMod" Bypassed="0" Intensity="1.0" Bipolar="0"
-                       MidiTableData="72......zLyL4C...vOyLy79zLyL4C...vOZlYV+nYlY7C...vO...f+nYlY7C...vO...f+zLyL4C...vO...f+zLyL4C...vO">
+                       MidiTableData="48......zLyL6C...vOyLy79zLyL6C...vOZlYV+LyLy7C...vO...f+LyLy7C...vO">
               <ChildProcessors/>
             </Processor>
             <Processor Type="Velocity" ID="SAAttMod" Bypassed="0" Intensity="1.0" Bipolar="0"
@@ -127,7 +131,7 @@
                 </Processor>
                 <Processor Type="StreamingSampler" ID="Mic1" Bypassed="0" Gain="1.0" Balance="0.0"
                            VoiceLimit="128.0" KillFadeTime="20.0" IconColour="0" PreloadSize="8192.0"
-                           BufferSize="4096.0" VoiceAmount="256.0" SamplerRepeatMode="2.0"
+                           BufferSize="4096.0" VoiceAmount="256.0" SamplerRepeatMode="1.0"
                            RRGroupAmount="1.0" PitchTracking="1.0" OneShot="0.0" CrossfadeGroups="0.0"
                            Purged="0.0" Reversed="0.0" NumChannels="1" UseStaticMatrix="0.0"
                            Group0Table="" Group1Table="" Group2Table="" Group3Table="" Group4Table=""
@@ -140,13 +144,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv1" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod1" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -163,7 +167,7 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod1" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -181,6 +185,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq1" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings1" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend1" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -228,13 +254,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv2" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod2" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -251,14 +277,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod2" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod2" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod2" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -269,6 +295,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq2" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings2" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend2" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -316,13 +364,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv3" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod3" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -339,14 +387,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod3" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod3" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod3" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -357,6 +405,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq3" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings3" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend3" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -404,13 +474,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv4" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod4" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -427,14 +497,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod4" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod4" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod4" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -445,6 +515,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq4" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings4" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend4" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -492,13 +584,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv5" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod5" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -515,14 +607,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod5" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod5" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod5" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -533,6 +625,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq5" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings5" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend5" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -580,13 +694,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv6" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod6" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -603,14 +717,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod6" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod6" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod6" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -621,6 +735,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq6" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings6" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend6" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -668,13 +804,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv7" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod7" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -691,14 +827,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod7" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod7" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod7" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -709,6 +845,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq7" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings7" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend7" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -756,13 +914,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv8" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod8" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -779,14 +937,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod8" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod8" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod8" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -797,6 +955,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq8" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings8" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend8" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -844,13 +1024,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv9" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod9" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -867,14 +1047,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod9" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod9" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod9" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -885,6 +1065,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq9" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings9" Bypassed="0" Gain="0.0" Delay="0.0"
+                                   Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend9" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -932,13 +1134,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv10" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod10" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -955,14 +1157,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod10" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod10" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod10" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -973,6 +1175,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq10" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings10" Bypassed="0" Gain="0.0"
+                                   Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend10" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -1020,13 +1244,13 @@
                       <ChildProcessors>
                         <Processor Type="AHDSR" ID="MicEnv11" Bypassed="0" Monophonic="0.0" Retrigger="1.0"
                                    Intensity="1.0" AttackCurve="0.0" DecayCurve="0.0" Attack="1.0"
-                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="1500.0"
+                                   AttackLevel="0.0" Hold="10.0" Decay="300.0" Sustain="0.0" Release="8000.0"
                                    EcoMode="1.0">
                           <ChildProcessors>
                             <Processor Type="ModulatorChain" ID="Attack Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicSAttackMod11" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:SAAttMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
@@ -1043,14 +1267,14 @@
                             <Processor Type="ModulatorChain" ID="Release Time" Bypassed="0" Intensity="1.0">
                               <ChildProcessors>
                                 <Processor Type="GlobalVoiceStartModulator" ID="MicEnvMod11" Bypassed="0"
-                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="">
+                                           Intensity="1.0" UseTable="0" Inverted="0" TableData="" Connection="GlobalMod:HPRelMod">
                                   <ChildProcessors/>
                                 </Processor>
                               </ChildProcessors>
                             </Processor>
                           </ChildProcessors>
                         </Processor>
-                        <Processor Type="Velocity" ID="micVmod11" Bypassed="0" Intensity="1.0" UseTable="1.0"
+                        <Processor Type="Velocity" ID="micVmod11" Bypassed="0" Intensity="0.5" UseTable="1.0"
                                    Inverted="0.0" DecibelMode="0.0" VelocityTableData="">
                           <ChildProcessors/>
                         </Processor>
@@ -1061,6 +1285,28 @@
                     </Processor>
                     <Processor Type="EffectChain" ID="FX" Bypassed="0">
                       <ChildProcessors>
+                        <Processor Type="CurveEq" ID="MicEq11" Bypassed="0" NumFilters="0" FFTEnabled="0">
+                          <ChildProcessors/>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
+                        <Processor Type="SimpleGain" ID="MicSettings11" Bypassed="0" Gain="0.0"
+                                   Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
+                          <ChildProcessors>
+                            <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Delay Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Width Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                            <Processor Type="ModulatorChain" ID="Pan Modulation" Bypassed="0" Intensity="1.0">
+                              <ChildProcessors/>
+                            </Processor>
+                          </ChildProcessors>
+                          <RoutingMatrix NumSourceChannels="2" Channel0="0" Send0="-1" Channel1="1" Send1="-1"/>
+                        </Processor>
                         <Processor Type="SendFX" ID="MicReverbSend11" Bypassed="0" Gain="-100.0"
                                    ChannelOffset="0.0" SendIndex="2.0" Smoothing="1.0">
                           <ChildProcessors>
@@ -1120,7 +1366,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction1" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1189,7 +1460,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction2" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1258,7 +1554,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction3" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1327,7 +1648,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction4" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1396,7 +1742,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction5" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1465,7 +1836,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction6" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1534,7 +1930,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction7" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1603,7 +2024,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction8" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1672,7 +2118,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction9" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1741,7 +2212,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction10" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -1810,7 +2306,32 @@
                            Group5Table="" Group6Table="" Group7Table="" SampleMapID="">
                   <ChildProcessors>
                     <Processor Type="MidiProcessorChain" ID="Midi Processor" Bypassed="0">
-                      <ChildProcessors/>
+                      <ChildProcessors>
+                        <Processor Type="ScriptProcessor" ID="RTFunction11" Bypassed="0">
+                          <ChildProcessors/>
+                          <Content>
+                            <Control type="ScriptButton" id="Mute" value="0.0"/>
+                            <Control type="ScriptButton" id="Legato" value="0.0"/>
+                            <Control type="ScriptButton" id="Attenuate" value="1.0"/>
+                            <Control type="ScriptSlider" id="Time" value="30.0"/>
+                            <Control type="ScriptTable" id="tblTime" value="0.0" data=""/>
+                            <Control type="ScriptSlider" id="Length" value="0.0"/>
+                          </Content>
+                          <UIData>
+                            <ContentProperties DeviceType="Desktop">
+                              <Component type="ScriptButton" id="Mute" x="0" y="10"/>
+                              <Component type="ScriptButton" id="Legato" x="150" y="10" tooltip="When enabled release samples will only be triggered when no other keys are held."/>
+                              <Component type="ScriptButton" id="Attenuate" x="300" y="10"/>
+                              <Component type="ScriptSlider" id="Time" x="450" y="0" stepSize="0.1" max="60.0"
+                                         visible="0.0"/>
+                              <Component type="ScriptTable" id="tblTime" x="0" y="60" width="250" height="100"
+                                         visible="0.0"/>
+                              <Component type="ScriptSlider" id="Length" x="600" y="0" middlePosition="1000.0"
+                                         stepSize="1.0" max="20000.0" suffix=" ms" mode="Time" min="50"/>
+                            </ContentProperties>
+                          </UIData>
+                        </Processor>
+                      </ChildProcessors>
                     </Processor>
                     <Processor Type="ModulatorChain" ID="GainModulation" Bypassed="0" Intensity="1.0">
                       <ChildProcessors>
@@ -2011,7 +2532,7 @@
         </Processor>
         <Processor Type="EffectChain" ID="FX" Bypassed="0">
           <ChildProcessors>
-            <Processor Type="SimpleGain" ID="ReverbSettings" Bypassed="0" Gain="-12.0"
+            <Processor Type="SimpleGain" ID="ReverbSettings" Bypassed="0" Gain="0.0"
                        Delay="0.0" Width="100.0" Balance="0.0" InvertPolarity="0.0">
               <ChildProcessors>
                 <Processor Type="ModulatorChain" ID="Gain Modulation" Bypassed="0" Intensity="1.0">

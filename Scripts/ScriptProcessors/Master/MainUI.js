@@ -66,10 +66,10 @@ namespace ModuleTree
 	// Create global mod. (Half-Pedal).
 	var GlobalMod = arcBuilder.create(arcBuilder.SoundGenerators.GlobalModulatorContainer, "GlobalMod", 0, arcBuilder.ChainIndexes.Direct);
 	var HPRelMod = arcBuilder.create(arcBuilder.Modulators.KeyNumber, "HPRelMod", GlobalMod, arcBuilder.ChainIndexes.GlobalMod);
-	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 0, 0, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
-	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.475, 0.20); // Add point. 1.
-	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.875, 0.20); // Add point. 2.
-	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 3, 1, 0.20, 0.50); // tIDX, pIDX, X, Y, C.
+	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 0, 0, 0.40, 0.50); // tIDX, pIDX, X, Y, C.
+	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.475, 0.40); // Add point. 1.
+	Synth.getTableProcessor("HPRelMod").addTablePoint(0, 0.875, 0.40); // Add point. 2.
+	Synth.getTableProcessor("HPRelMod").setTablePoint(0, 3, 1, 0.40, 0.50); // tIDX, pIDX, X, Y, C.
 	
 	// Create global mod. (Smooth Attack).
 	var SAAttMod = arcBuilder.create(arcBuilder.Modulators.Velocity, "SAAttMod", GlobalMod, arcBuilder.ChainIndexes.GlobalMod);
@@ -102,15 +102,21 @@ namespace ModuleTree
 			
 			// Add the AHDSR.
 			var MicEnv = arcBuilder.create(arcBuilder.Modulators.AHDSR, "MicEnv" + (i + 1), Mic, arcBuilder.ChainIndexes.Gain);
-			arcBuilder.setAttributes(MicEnv, {"Attack": 1, "Release": 1500});
+			arcBuilder.setAttributes(MicEnv, {"Attack": 1, "Release": 8000});
 			var MicEnvMod = arcBuilder.create(arcBuilder.Modulators.GlobalVoiceStartModulator, "MicEnvMod" + (i + 1), MicEnv, 4);
-			Synth.getModulator("MicEnvMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "HalfPedalMod"); // Connect to half pedal mod.
+			Synth.getModulator("MicEnvMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "HPRelMod"); // Connect to half pedal mod.
 			var MicSAttackMod = arcBuilder.create(arcBuilder.Modulators.GlobalVoiceStartModulator, "MicSAttackMod" + (i + 1), MicEnv, "Attack Time");
-			Synth.getModulator("MicSAttackMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "SAttackMod"); // Connect to smooth attack mod.
+			Synth.getModulator("MicSAttackMod" + (i + 1)).connectToGlobalModulator("GlobalMod", "SAAttMod"); // Connect to smooth attack mod.
 			
 			// Add dynamic controller.
 			var micVmod = arcBuilder.create(arcBuilder.Modulators.Velocity, "micVmod" + (i + 1), Mic, arcBuilder.ChainIndexes.Gain);
 			arcBuilder.setAttributes(micVmod, {"UseTable": 1});
+			
+			// Add mic eq.
+			var MicEq = arcBuilder.create(arcBuilder.Effects.CurveEq, "MicEq" + (i + 1), Mic, arcBuilder.ChainIndexes.FX);
+			
+			// Add mic settings effect.
+			var MicSettings = arcBuilder.create(arcBuilder.Effects.SimpleGain, "MicSettings" + (i + 1), Mic, arcBuilder.ChainIndexes.FX);
 			
 			// Add reverb send effect.
 			var MicReverbSend = arcBuilder.create(arcBuilder.Effects.SendFX, "MicReverbSend" + (i + 1), Mic, arcBuilder.ChainIndexes.FX);
@@ -127,7 +133,11 @@ namespace ModuleTree
 			
 			// Create sampler (Releases).
 			var RT = arcBuilder.create(arcBuilder.SoundGenerators.StreamingSampler, "RT" + (i + 1), Releases, arcBuilder.ChainIndexes.Direct);
-			arcBuilder.setAttributes(RT, {"SamplerRepeatMode": 3, "VoiceLimit": 64});
+			arcBuilder.setAttributes(RT, {"SamplerRepeatMode": 3, "VoiceLimit": 64});			
+			
+			// Add a release trigger function.
+			var RTFunction = arcBuilder.create(arcBuilder.MidiProcessors.ScriptProcessor, "RTFunction" + (i + 1), RT, arcBuilder.InterfaceTypes.MidiProcessor);
+			Synth.getMidiProcessor("RTFunction" + (i + 1)).restoreState("1508.3ocmWsraabCEclDOFUJHEn+ALZQvnVEWI23jh57vwV10FwufkiSABBJFogRhviHEFxwNpIYe20cEn8Kn+Bca+E5ORW2U8dI47RVxxMyBAM79fGdtmKImiiE8nRoH1wcoSmLl539Edc5EyFqNNyxdscbuq2ImtSBumhI3sb1bx3.ojF535dai2N25Oti2VBthxUqHopWyBUC8e7ZMqud0BCuKkMXnxu0iWCFuZLc.IhNHPI1ZnHNj7TR+fHIccig.o5T1nBucnPQAeZBQ1SvkJxV6dzIs+wS28js6r6Q62Frs5ZqaswAm2KTBisMe.iSWoWLMPQOfEx1mIU90Sc7BZjnGSM4rfnD5MveEfIzs271LbzUwOHQiszkZPX3lIJkf6WCsTqAoYCRKjLxCYe8Je1AYrAg0ZsqF3KTf6IAyaByLCg+MMmJ7y4cQRsbjujK55WCGGB4g3LhQXcEKamDvGP8gweDZakV44S0M5p46zftQT+ZVa3p3g1bZGBy4wBICUSoocUyJsLV2mxGnFNKzZrTCiMGulAwr6WajHDmZyxZFlYbvpVeVkwifJNouUeSFGEL4DZDMPRQMmOpkNLYTWZbiL4R8puuZE3uAQjd.9N.ZUBFPWY.UskHHVRaSUIbJJard0urW6.yXtOUIviUxh3SKFKMuclvAniHaJHQ9pho8z3.tbrPRewHQBGjsEPLLO3zXxDPjGyT8FtSPnIa3LO3pybcszsWCR+oC+LQTxH5MK9BH76CXb+Trn+g0m3WTVmml500N7d8u3igJCo.MfzY.fDnP566aaZgHe0XrC0uN4AlV02jik2Vm70oc.EmDP2sRSKhxmk.KdPEwSSE5ZNFk2lX0HoN4KgFs7v+jXnGTX5rP4iUKP3n+G0ueabBogaNY6Kf1g8BWPhyokNAiFGQk6HhOfEEw5PgdrPoedWQA9.Eso4sGzFDqkwk2nL2P0OVMqyQvQ04QPAFaOvB68raNVpnVALVIUSvFvEwT85wWEmPw4x1yvK2ybX1RyufSWT1oyrvrnKp7s0KnPP6Ssnxa8f9FsCVMzaQIfNgy57JXbqH1rwcgEK492m36q.0X5AZnbA1mqI4ISe.FxLH0joCKMWH2fH.jEZOJbjHe87graGif8iynzzu+0VaP3NEmjYbNUh5jmQZhwcOiRkI6jHUPW9wzvfn1hK42jR90QgOENzm7gOTlOLDBN7b4cKfP7lL53XJdkkWRmHQLClyUDf4yDL35N95EisLnozoOKXNjPi+2rVcSsTWjJVkvS5hEQQnSUee1FjkNfI0izjgrwid3BpAn44RHFN95IEyVwl5z7VsohxLQwhc7IjVq9sFJOU3WYZVO06FKNeVd0rAZI8O1YXH0JfAxU4bed5g7XJ0NJuDOjjXsXkw8.XkdouuypUl61iUr6gTZjtvkKOOsYNKeYm.lkzB2Ayu1ELICN4oVJ9L4N+FUywiBykVrA2ze6PlRD2QASkzw0aSQ3jNCAQhi6s8Z4blIKlW5HhD3+Z5zybErBNJ36wYpiFSsu6r0PVTX1GNHcfQLA433trkjAWU5Oz3yseng4dqNL3qIV1CoTGM3cbqrjS5yMH1OyyrGvmVz2wKi7mNA+yymaB5DwBowVnikgoi8YajG6RlXuqMV8sHzgVwyVDuJzCCTANt2xy4l.AjAvixmAC7p8ZiYB9dMaAAJRiowJFV+caSu.5yMe9WEu1T44JwXcEazXAGKeofe90r2A5HWbplf+opg1yB2awkMcB90hIPIDQJF.jS7d8PJmP4HkERhMaLPjlqzPtDtPCzDGMgzkBGJvFLfFCtcIFCWPDpgvsjOG1liDDSICoQgqTBbKciTEZ70vcNKvkWjvPG9ekFNFsTQG2g8S5B0u+a3ye97QAuKutc3FyXFtN4S4ZvSf+bI9Y33K+K7xP8GeiuENE5qtXMkN2+vsJf+QrvvHZ5mwkA6M9kMJtxR6gJtx94+dCYR+9LLmdjQRG7a0xXJ3B8fmKuZp18+.bz.8eA");
 			
 			// Remove the simple envelope.
 			arcBuilder.clearChildren(RT, arcBuilder.ChainIndexes.Gain);
@@ -236,13 +246,10 @@ for (i = 0; i < 8; i++)
 	resizeControl.cmbResize.setValue(i);
 	if (parseFloat(resizeControl.cmbResize.getItemText().replace("%")) / 100 == resizeControl.cmbResize.get("text"))
 	{
-		
 		break;
-		
 	}
 	
 }
-
 
 // Check container. if contain nothing set Init state.
 if (PluginSettings == "")
